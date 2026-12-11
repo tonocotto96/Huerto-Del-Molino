@@ -40,10 +40,10 @@
        ===================================================================== -->
   <script>
     /**
-     * Pega aquí el link directo de tu foto real de la abuelita cuando la tengas.
-     * Mientras esté vacío (""), se mostrará el cartel vintage de heladería como pista.
+     * Archivo de imagen de la Tita en el mismo repositorio/carpeta.
+     * Asegúrate de subir "titahelados.jpg" junto a este archivo HTML.
      */
-    const GRANDMA_IMAGE_URL = "";
+    const GRANDMA_IMAGE_URL = "titahelados.jpg";
 
     // Firma numérica oculta del producto llave (evita mostrar la respuesta en el código)
     const SECRET_KEY_SIGNATURE = [881, 847, 818, 826, 890, 978, 986];
@@ -364,20 +364,20 @@
   <!-- =====================================================================
        MODAL PISTA: FOTO / CARTEL DE HELADOS DE LA ABUELITA
        ===================================================================== -->
-  <div id="clue-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 backdrop-blur-sm p-4">
+  <div id="clue-modal" onclick="handleClueBackdropClick(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 backdrop-blur-sm p-4">
     <div class="bg-amber-50 border-2 border-amber-900/20 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-fade-in">
       <div class="p-4 bg-amber-900 text-amber-50 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span>📸</span>
-          <span class="text-xs font-mono uppercase tracking-wider">Archivo_Abuela_Clara.jpg</span>
+          <span class="text-xs font-mono uppercase tracking-wider">titahelados.jpg</span>
         </div>
         <button type="button" onclick="closeModal('clue-modal')" class="text-amber-200 hover:text-white px-2 cursor-pointer">✕</button>
       </div>
 
       <div class="p-5">
         <div id="grandma-clue-container"></div>
-        <p class="text-xs text-stone-600 italic text-center mt-4">
-          "La abuelita vendió helados artesanales toda su vida, pero en su cartel siempre dejó claro cuál era el único sabor que jamás preparó..."
+        <p class="text-xs sm:text-sm text-stone-700 text-center mt-4 font-medium leading-relaxed">
+          Los Sabores de los Helados de la Tita siempre serán unicos, bueno tal vez no todos jaja.
         </p>
       </div>
 
@@ -453,36 +453,126 @@
        JAVASCRIPT COMPLETO (CATÁLOGO DE 24 ÍTEMS + BLOQUEO ESTRICTO DE 1 ÍTEM)
        ===================================================================== -->
   <script>
-    // Catálogo de 24 productos agrícolas
+    // Catálogo de los 24 sabores de los helados de la Tita (con frutas/verduras de huerto)
     const PRODUCTS = [
-      { id: "manzana", name: "Manzana Gala", price: 18.00, unit: "Bolsa 1 kg", emoji: "🍎" },
-      { id: "banano", name: "Banano Criollo", price: 10.00, unit: "Mano (6 uds)", emoji: "🍌" },
-      { id: "zanahoria", name: "Zanahoria Orgánica", price: 12.00, unit: "Manojo 500 g", emoji: "🥕" },
-      { id: "aguacate", name: "Aguacate Hass", price: 24.00, unit: "Malla 4 uds", emoji: "🥑" },
-      { id: "tomate", name: "Tomate Manzano", price: 14.00, unit: "Bolsa 1 kg", emoji: "🍅" },
-      { id: "papa", name: "Papa Blanca", price: 15.00, unit: "Bolsa 1.5 kg", emoji: "🥔" },
-      { id: "cebolla", name: "Cebolla Morada", price: 13.00, unit: "Malla 1 kg", emoji: "🧅" },
-      { id: "limon", name: "Limón Pérsico", price: 11.00, unit: "Bolsa 1 kg", emoji: "🍋" },
-      { id: "fresa", name: "Fresa Fresca", price: 22.00, unit: "Caja 400 g", emoji: "🍓" },
-      { id: "mango", name: "Mango Tommy", price: 19.00, unit: "Paquete 3 uds", emoji: "🥭" },
-      { id: "papaya", name: "Papaya Maradol", price: 16.00, unit: "1 pieza grande", emoji: "🍈" },
-      { id: "pina", name: "Piña Miel", price: 17.50, unit: "1 unidad", emoji: "🍍" },
-      { id: "nispero", name: "Níspero Fresco", price: 25.00, unit: "Canasta 500 g", emoji: "🟠" },
-      { id: "jocote", name: "Jocote de Corona", price: 16.50, unit: "Canasta 500 g", emoji: "🍒" },
-      { id: "elote", name: "Elote Dulce", price: 12.50, unit: "Bandeja 4 uds", emoji: "🌽" },
-      { id: "guisquil", name: "Güisquil Tierno", price: 9.50, unit: "Bolsa 3 uds", emoji: "🥬" },
-      { id: "pepino", name: "Pepino Fresco", price: 10.50, unit: "Paquete 3 uds", emoji: "🥒" },
-      { id: "pimiento", name: "Chile Pimiento", price: 14.50, unit: "Paquete 3 uds", emoji: "🫑" },
-      { id: "brocoli", name: "Brócoli Verde", price: 13.50, unit: "1 cabeza grande", emoji: "🥦" },
-      { id: "espinaca", name: "Espinaca Baby", price: 15.50, unit: "Bolsa 250 g", emoji: "🌿" },
-      { id: "sandia", name: "Sandía Rayada", price: 26.00, unit: "1 pieza mediana", emoji: "🍉" },
-      { id: "melon", name: "Melón Cantaloupe", price: 18.50, unit: "1 unidad", emoji: "🍈" },
-      { id: "uva", name: "Uva Roja", price: 28.00, unit: "Bolsa 500 g", emoji: "🍇" },
-      { id: "naranja", name: "Naranja Valencia", price: 14.00, unit: "Malla 1.5 kg", emoji: "🍊" }
+      { id: "sandia", name: "Sandía", price: 12.00, unit: "Unidad", emoji: "🍉", bg: "#fef2f2", border: "#fecaca" },
+      { id: "coco", name: "Coco", price: 12.00, unit: "Unidad", emoji: "🥥", bg: "#fffbeb", border: "#fde68a" },
+      { id: "papaya", name: "Papaya", price: 14.00, unit: "Unidad", emoji: "🥭", bg: "#fff7ed", border: "#fed7aa" },
+      { id: "aguacate", name: "Aguacate", price: 13.00, unit: "Unidad", emoji: "🥑", bg: "#f7fee7", border: "#d9f99d" },
+      { id: "fresa", name: "Fresa", price: 13.00, unit: "Unidad", emoji: "🍓", bg: "#fff1f2", border: "#fecdd3" },
+      { id: "mora", name: "Mora", price: 13.00, unit: "Unidad", emoji: "🫐", bg: "#faf5ff", border: "#e9d5ff" },
+      { id: "pina", name: "Piña", price: 12.00, unit: "Unidad", emoji: "🍍", bg: "#fefce8", border: "#fef08a" },
+      { id: "limon", name: "Limón", price: 12.00, unit: "Unidad", emoji: "🍋", bg: "#f7fee7", border: "#bef264" },
+      { id: "nispero", name: "Níspero", price: 15.00, unit: "Unidad", svgType: "nispero", color: "#b45309", bg: "#fffbeb", border: "#fcd34d" },
+      { id: "banano", name: "Banano", price: 12.00, unit: "Unidad", emoji: "🍌", bg: "#fefce8", border: "#fde047" },
+      { id: "tomate", name: "Tomate", price: 14.00, unit: "Unidad", emoji: "🍅", bg: "#fef2f2", border: "#fca5a5" },
+      { id: "mania", name: "Manía", price: 13.00, unit: "Unidad", emoji: "🥜", bg: "#fffbeb", border: "#f59e0b" },
+      { id: "naranja", name: "Naranja", price: 12.00, unit: "Unidad", emoji: "🍊", bg: "#fff7ed", border: "#fdba74" },
+      { id: "camote", name: "Camote", price: 13.00, unit: "Unidad", emoji: "🍠", bg: "#ffedd5", border: "#fdba74" },
+      { id: "zapote", name: "Zapote", price: 14.00, unit: "Unidad", svgType: "zapote", color: "#5c2d16", bg: "#faf5f0", border: "#d6b8a3" },
+      { id: "zanahoria", name: "Zanahoria", price: 13.00, unit: "Unidad", emoji: "🥕", bg: "#fff7ed", border: "#fb923c" },
+      { id: "tamarindo", name: "Tamarindo", price: 12.50, unit: "Unidad", emoji: "🫘", bg: "#fefce8", border: "#d97706" },
+      { id: "mango", name: "Mango", price: 13.00, unit: "Unidad", emoji: "🥭", bg: "#fffbeb", border: "#fcd34d" },
+      { id: "nance", name: "Nance", price: 13.50, unit: "Unidad", svgType: "nance", color: "#ca8a04", bg: "#fefce8", border: "#facc15" },
+      { id: "jocote", name: "Jocote", price: 13.00, unit: "Unidad", svgType: "jocote", color: "#be123c", bg: "#fff1f2", border: "#fda4af" },
+      { id: "maranon", name: "Marañón", price: 13.50, unit: "Unidad", svgType: "maranon", color: "#dc2626", bg: "#fef2f2", border: "#fca5a5" },
+      { id: "jocotedecorona", name: "Jocote de corona", price: 14.00, unit: "Unidad", svgType: "jocoteCorona", color: "#9f1239", bg: "#fff1f2", border: "#fb7185" },
+      { id: "mamey", name: "Mamey", price: 14.50, unit: "Unidad", svgType: "mamey", color: "#c2410c", bg: "#fff7ed", border: "#fb923c" },
+      { id: "guanaba", name: "Guanaba", price: 14.00, unit: "Unidad", emoji: "🍈", bg: "#f0fdf4", border: "#86efac" }
     ];
+
+    function renderCustomFruitSvg(type, color) {
+      switch (type) {
+        case "nispero":
+          return `
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+              <path d="M24 9C26.5 6 30 6 31 9C28 10 26 11 24 13C22 11 20 10 17 9C18 6 21.5 6 24 9Z" fill="#16a34a"/>
+              <ellipse cx="24" cy="26" rx="11.5" ry="13.5" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2.4"/>
+              <circle cx="24" cy="38" r="2.2" fill="${color}"/>
+              <path d="M20 21C22 19 25 19 27 21" stroke="#fffbeb" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          `;
+        case "zapote":
+          return `
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+              <path d="M24 8L27 13H21L24 8Z" fill="#15803d"/>
+              <ellipse cx="24" cy="26" rx="13" ry="13.5" fill="${color}" fill-opacity="0.24" stroke="${color}" stroke-width="2.4"/>
+              <path d="M18 22C21 19 26 19 29 22" stroke="#faf5f0" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="21" cy="28" r="1.4" fill="${color}"/>
+              <circle cx="27" cy="28" r="1.4" fill="${color}"/>
+            </svg>
+          `;
+        case "nance":
+          return `
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+              <path d="M24 7V15" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="17.5" cy="26" r="7.5" fill="${color}" fill-opacity="0.28" stroke="${color}" stroke-width="2.2"/>
+              <circle cx="30.5" cy="27" r="7" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2.2"/>
+              <circle cx="15.5" cy="23.5" r="1.5" fill="#fefce8"/>
+              <circle cx="28.5" cy="24.5" r="1.4" fill="#fefce8"/>
+            </svg>
+          `;
+        case "jocote":
+          return `
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+              <path d="M24 7C26 10 29 10 31 8" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M24 12C31 12 35 19 35 27C35 34.5 30 39 24 39C18 39 13 34.5 13 27C13 19 17 12 24 12Z" fill="${color}" fill-opacity="0.24" stroke="${color}" stroke-width="2.4"/>
+              <path d="M19 20C21 18 24 18 26 20" stroke="#fff1f2" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          `;
+        case "maranon":
+          return `
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+              <path d="M24 7C26.5 9.5 29 9.5 31 8" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M24 12C31.5 12 35.5 18.5 35.5 26C35.5 32.5 30.5 36.5 24 36.5C17.5 36.5 12.5 32.5 12.5 26C12.5 18.5 16.5 12 24 12Z" fill="${color}" fill-opacity="0.24" stroke="${color}" stroke-width="2.4"/>
+              <path d="M21 36.5C20 40.5 23 43 26.5 41.5C28.5 40.5 28.5 38 27 36.5" fill="#92400e" fill-opacity="0.3" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          `;
+        case "jocoteCorona":
+          return `
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+              <path d="M19 12L21.5 7L24 11L26.5 7L29 12" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 12C31.2 12 35 19 35 27C35 34.5 30 39 24 39C18 39 13 34.5 13 27C13 19 16.8 12 24 12Z" fill="${color}" fill-opacity="0.24" stroke="${color}" stroke-width="2.4"/>
+              <circle cx="20" cy="24" r="1.5" fill="#fff1f2"/>
+              <circle cx="28" cy="24" r="1.5" fill="#fff1f2"/>
+            </svg>
+          `;
+        case "mamey":
+          return `
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none">
+              <path d="M24 8L26.5 13H21.5L24 8Z" fill="#15803d"/>
+              <ellipse cx="24" cy="26.5" rx="12.5" ry="13" fill="${color}" fill-opacity="0.25" stroke="${color}" stroke-width="2.4"/>
+              <ellipse cx="24" cy="26.5" rx="5" ry="6.5" fill="#7c2d12" fill-opacity="0.35" stroke="#7c2d12" stroke-width="1.8"/>
+            </svg>
+          `;
+        default:
+          return `<span>🍎</span>`;
+      }
+    }
+
+    function getProductIconHTML(product, sizeClass = "w-11 h-11 sm:w-12 sm:h-12", textSizeClass = "text-2xl") {
+      const content = product.svgType
+        ? renderCustomFruitSvg(product.svgType, product.color)
+        : `<span class="${textSizeClass} leading-none select-none">${product.emoji}</span>`;
+
+      return `
+        <div
+          class="${sizeClass} rounded-xl flex items-center justify-center shrink-0 border shadow-2xs"
+          style="background-color: ${product.bg}; border-color: ${product.border};"
+          aria-hidden="true"
+        >
+          ${content}
+        </div>
+      `;
+    }
 
     // Estado del carrito (solo 1 artículo o null)
     let currentCartItem = null;
+    let isZoomed = false;
+    let panOffset = { x: 0, y: 0 };
+    let isDraggingPan = false;
+    let panStart = { x: 0, y: 0 };
+    let movedDuringPointer = false;
 
     // Renderizar la cuadrícula de 24 productos
     function renderCatalog() {
@@ -520,9 +610,7 @@
           <div class="rounded-2xl border ${cardBorder} p-3 sm:p-4 flex flex-col justify-between shadow-xs transition-all">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-stone-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
-                  ${product.emoji}
-                </div>
+                ${getProductIconHTML(product)}
                 <span class="text-[10px] sm:text-xs font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md text-right leading-tight">
                   ${product.unit}
                 </span>
@@ -610,16 +698,16 @@
 
         // Mostrar barra flotante en móvil
         mobileBar.classList.remove("hidden");
-        mobileEmoji.textContent = currentCartItem.emoji;
+        mobileEmoji.innerHTML = currentCartItem.svgType
+          ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md" style="background-color:${currentCartItem.bg};">${renderCustomFruitSvg(currentCartItem.svgType, currentCartItem.color)}</span>`
+          : `<span class="text-base leading-none">${currentCartItem.emoji}</span>`;
         mobileLabel.textContent = currentCartItem.name;
         mobilePrice.textContent = `Q${currentCartItem.price.toFixed(2)}`;
 
         cartBody.innerHTML = `
           <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-14 h-14 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-3xl shrink-0">
-                ${currentCartItem.emoji}
-              </div>
+              ${getProductIconHTML(currentCartItem, "w-14 h-14")}
               <div>
                 <h5 class="font-bold text-stone-900 text-sm sm:text-base">${currentCartItem.name}</h5>
                 <p class="text-xs text-stone-500">${currentCartItem.unit}</p>
@@ -691,6 +779,93 @@
       if (!el) return;
       el.classList.add("hidden");
       el.classList.remove("flex");
+      if (modalId === "clue-modal") {
+        resetImageZoom();
+      }
+    }
+
+    function handleClueBackdropClick(event) {
+      if (event.target && event.target.id === "clue-modal") {
+        closeModal("clue-modal");
+      }
+    }
+
+    function resetImageZoom() {
+      isZoomed = false;
+      isDraggingPan = false;
+      panOffset = { x: 0, y: 0 };
+      const img = document.getElementById("grandma-zoom-img");
+      const badge = document.getElementById("zoom-state-badge");
+      if (img) {
+        img.style.transform = "scale(1) translate(0px, 0px)";
+        img.classList.remove("cursor-grab", "cursor-grabbing");
+        img.classList.add("cursor-zoom-in");
+      }
+      if (badge) {
+        badge.textContent = "Toca la imagen para zoom 2.2x";
+      }
+    }
+
+    function applyZoomTransform() {
+      const img = document.getElementById("grandma-zoom-img");
+      const badge = document.getElementById("zoom-state-badge");
+      if (!img) return;
+
+      if (isZoomed) {
+        img.style.transform = `scale(2.2) translate(${panOffset.x}px, ${panOffset.y}px)`;
+        img.classList.remove("cursor-zoom-in");
+        img.classList.add(isDraggingPan ? "cursor-grabbing" : "cursor-grab");
+        if (badge) badge.textContent = "Zoom activo • Arrastra o toca para volver";
+      } else {
+        panOffset = { x: 0, y: 0 };
+        img.style.transform = "scale(1) translate(0px, 0px)";
+        img.classList.remove("cursor-grab", "cursor-grabbing");
+        img.classList.add("cursor-zoom-in");
+        if (badge) badge.textContent = "Toca la imagen para zoom 2.2x";
+      }
+    }
+
+    function handleZoomPointerDown(event) {
+      if (!isZoomed) {
+        movedDuringPointer = false;
+        return;
+      }
+      isDraggingPan = true;
+      movedDuringPointer = false;
+      panStart = {
+        x: event.clientX - panOffset.x,
+        y: event.clientY - panOffset.y
+      };
+      applyZoomTransform();
+    }
+
+    function handleZoomPointerMove(event) {
+      if (!isZoomed || !isDraggingPan) return;
+      const nextX = event.clientX - panStart.x;
+      const nextY = event.clientY - panStart.y;
+      if (Math.abs(nextX - panOffset.x) > 3 || Math.abs(nextY - panOffset.y) > 3) {
+        movedDuringPointer = true;
+      }
+      panOffset = {
+        x: Math.max(-75, Math.min(75, nextX)),
+        y: Math.max(-95, Math.min(95, nextY))
+      };
+      applyZoomTransform();
+    }
+
+    function handleZoomPointerUp() {
+      if (!isZoomed) return;
+      isDraggingPan = false;
+      applyZoomTransform();
+    }
+
+    function toggleImageZoom() {
+      if (isZoomed && movedDuringPointer) {
+        movedDuringPointer = false;
+        return;
+      }
+      isZoomed = !isZoomed;
+      applyZoomTransform();
     }
 
     // Cerrar todos los modales abiertos
@@ -701,45 +876,29 @@
     // Abrir pista de la abuelita heladera desde Privacy Policy
     function openGrandmaClue() {
       closeModal("privacy-modal");
+      resetImageZoom();
       const container = document.getElementById("grandma-clue-container");
 
-      if (GRANDMA_IMAGE_URL && GRANDMA_IMAGE_URL.trim() !== "") {
-        container.innerHTML = `
-          <div class="rounded-xl overflow-hidden border-2 border-amber-900/20 shadow-md bg-white">
-            <img 
-              src="${GRANDMA_IMAGE_URL}" 
-              alt="Archivo histórico de sabores de la abuelita" 
-              class="w-full h-auto object-cover"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x450/fef3c7/78350f?text=Error+al+cargar+foto+de+la+abuelita';"
-            />
-          </div>
-        `;
-      } else {
-        // Cartel vintage de respaldo mientras el usuario sube su propia imagen
-        container.innerHTML = `
-          <div class="bg-[#241c18] text-amber-50 p-5 rounded-xl border-4 border-amber-800/80 shadow-inner text-center">
-            <div class="text-4xl mb-2">👵🍨</div>
-            <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Heladería Artesanal Doña Clara • Est. 1978</p>
-            <h5 class="font-serif text-xl font-bold text-white border-b border-amber-700/60 pb-2 mb-3 mt-1">
-              Cartel Oficial de Sabores
-            </h5>
-            <div class="grid grid-cols-2 gap-1.5 text-xs text-amber-100/90 text-left px-3 mb-4 font-mono">
-              <span>• Fresa de Altura</span>
-              <span>• Mango Maduro</span>
-              <span>• Banano con Leche</span>
-              <span>• Piña Colada</span>
-              <span>• Coco Tierno</span>
-              <span>• Mora Silvestre</span>
-              <span>• Manzana Canela</span>
-              <span>• Limón Criollo</span>
-            </div>
-            <div class="bg-red-950/80 border border-red-500/50 rounded-lg p-2.5 text-xs text-red-200">
-              <strong class="block text-red-300 uppercase tracking-wider mb-0.5">⚠️ Nota de la Abuela:</strong>
-              "Se hacen helados de todas las frutas de temporada, EXCEPTO de <span class="underline font-bold text-white">NÍSPERO</span> (ese sabor NUNCA lo hice)."
-            </div>
-          </div>
-        `;
-      }
+      container.innerHTML = `
+        <div class="relative rounded-xl overflow-hidden border-2 border-amber-900/20 shadow-md bg-stone-900 select-none touch-none">
+          <img 
+            id="grandma-zoom-img"
+            src="${GRANDMA_IMAGE_URL}" 
+            alt="Helados de la Tita" 
+            draggable="false"
+            onpointerdown="handleZoomPointerDown(event)"
+            onpointermove="handleZoomPointerMove(event)"
+            onpointerup="handleZoomPointerUp()"
+            onpointercancel="handleZoomPointerUp()"
+            onclick="toggleImageZoom()"
+            class="w-full h-auto object-cover cursor-zoom-in transition-transform duration-200 ease-out origin-center"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x800/fef3c7/78350f?text=Sube+titahelados.jpg+al+repo';"
+          />
+          <span id="zoom-state-badge" class="pointer-events-none absolute bottom-2.5 right-2.5 bg-stone-950/80 text-amber-100 text-[11px] font-medium px-2.5 py-1 rounded-lg backdrop-blur-xs">
+            Toca la imagen para zoom 2.2x
+          </span>
+        </div>
+      `;
 
       openModal("clue-modal");
     }
