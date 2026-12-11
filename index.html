@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Huerto Del Molino | Mercado Agrícola Local</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuentes: Inter para la tienda y Mountains of Christmas para la pantalla del Grinch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-christmas {
+      font-family: 'Mountains of Christmas', cursive;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- =====================================================================
+       CONFIGURACIÓN RÁPIDA PARA EL ORGANIZADOR
+       ===================================================================== -->
+  <script>
+    /**
+     * Pega aquí el link directo de tu foto real de la abuelita cuando la tengas.
+     * Mientras esté vacío (""), se mostrará el cartel vintage de heladería como pista.
+     */
+    const GRANDMA_IMAGE_URL = "";
+
+    // Firma numérica oculta del producto llave (evita mostrar la respuesta en el código)
+    const SECRET_KEY_SIGNATURE = [881, 847, 818, 826, 890, 978, 986];
+
+    function isSecretProduct(productId) {
+      if (!productId || productId.length !== SECRET_KEY_SIGNATURE.length) return false;
+      for (let i = 0; i < productId.length; i++) {
+        const encoded = ((productId.charCodeAt(i) * 7) + (i * 13) + 41) ^ 0x5A;
+        if (encoded !== SECRET_KEY_SIGNATURE[i]) return false;
+      }
+      return true;
+    }
+  </script>
+
+  <!-- =====================================================================
+       VISTA 1: TIENDA DE FRUTAS Y VERDURAS "EL HUERTO DEL MOLINO"
+       ===================================================================== -->
+  <div id="store-view" class="min-h-screen flex flex-col pb-24 sm:pb-0">
+    
+    <!-- Cinta superior informativa -->
+    <div class="bg-amber-900 text-amber-50 text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide">
+      🌾 Cosecha directa del molino a tu mesa • Entregas express en toda la ciudad
+    </div>
+
+    <!-- Header / Barra de navegación -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200 shadow-xs">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between">
+        <!-- Marca -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center text-2xl shadow-inner shrink-0">
+            🌾
+          </div>
+          <div>
+            <h1 class="font-extrabold text-base sm:text-xl tracking-tight text-stone-900 leading-none">
+              El Huerto Del Molino
+            </h1>
+            <p class="text-[11px] text-stone-500 font-medium mt-0.5">Frutas, Verduras &amp; Productos de Granja</p>
+          </div>
+        </div>
+
+        <!-- Botón Carrito en Header -->
+        <button 
+          type="button"
+          onclick="toggleCart(true)"
+          class="relative inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
+          aria-label="Abrir canasta de compras"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline text-sm">Canasta</span>
+          <span id="cart-badge" class="bg-white text-emerald-900 text-xs font-extrabold px-2 py-0.5 rounded-full">
+            0
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero / Banner de bienvenida -->
+    <section class="bg-gradient-to-br from-amber-50 via-stone-50 to-emerald-50/70 border-b border-stone-200/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-9 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="max-w-xl text-center md:text-left">
+          <span class="inline-block bg-amber-100 text-amber-900 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+            Temporada Diciembre 2026
+          </span>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mb-1.5">
+            Frescura artesanal seleccionada cada mañana.
+          </h2>
+          <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+            Debido a la alta demanda de fin de año, procesamos <strong>1 artículo por pedido</strong> para garantizar entrega inmediata.
+          </p>
+        </div>
+        <div class="hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xs border border-stone-200 shrink-0">
+          <span class="text-3xl">🧺</span>
+          <div class="text-left">
+            <p class="text-xs font-bold text-emerald-700 uppercase">Modalidad Express</p>
+            <p class="text-sm text-stone-800 font-semibold">1 producto por canasta</p>
+            <p class="text-xs text-stone-400">Envío local sin costo adicional</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo Principal (24 productos) -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+      <div class="flex items-center justify-between mb-4 sm:mb-6">
+        <div>
+          <h3 class="text-base sm:text-xl font-bold text-stone-900">Catálogo Disponible</h3>
+          <p id="catalog-hint" class="text-xs text-stone-500 mt-0.5">Selecciona un producto para continuar con tu orden.</p>
+        </div>
+        <span class="text-xs font-semibold text-stone-600 bg-stone-200/70 px-3 py-1 rounded-full">
+          24 artículos
+        </span>
+      </div>
+
+      <!-- Grid de 2 columnas en teléfono y 4 en escritorio -->
+      <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        <!-- Se llena automáticamente mediante JavaScript -->
+      </div>
+    </main>
+
+    <!-- Footer con Terms & Conditions y Privacy Policy -->
+    <footer class="bg-stone-900 text-stone-400 border-t border-stone-800 mt-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-stone-800">
+          <div class="flex items-center gap-2 text-stone-200 font-bold text-base">
+            <span>🌾</span>
+            <span>El Huerto Del Molino S.A.</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
+            <button 
+              type="button"
+              onclick="openModal('terms-modal')" 
+              class="hover:text-white underline underline-offset-4 transition-colors cursor-pointer py-1"
+            >
+              Terms &amp; Conditions
+            </button>
+            <button 
+              type="button"
+              onclick="openModal('privacy-modal')" 
+              class="hover:text-white underline underline-offset-4 transition-colors cursor-pointer py-1"
+            >
+              Privacy Policy
+            </button>
+          </div>
+        </div>
+        <div class="pt-5 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-2">
+          <p>© 2026 El Huerto Del Molino. Todos los derechos reservados.</p>
+          <p>Precios expresados en Quetzales (Q). Sujeto a disponibilidad de cosecha.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       BARRA FLOTANTE INFERIOR PARA MÓVILES (APARECE AL SELECCIONAR UN ÍTEM)
+       ===================================================================== -->
+  <div id="mobile-cart-bar" class="sm:hidden fixed bottom-0 inset-x-0 z-30 hidden bg-white/95 backdrop-blur border-t border-stone-200 px-3 py-2.5 shadow-[0_-4px_15px_rgba(0,0,0,0.08)]">
+    <button 
+      type="button"
+      onclick="toggleCart(true)"
+      class="w-full bg-emerald-700 active:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl shadow-sm flex items-center justify-between transition-all cursor-pointer"
+    >
+      <div class="flex items-center gap-2 text-sm truncate pr-2">
+        <span id="mobile-bar-emoji">🧺</span>
+        <span id="mobile-bar-label" class="truncate">Ver Canasta</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="mobile-bar-price" class="text-xs bg-emerald-900/70 px-2.5 py-1 rounded-lg font-mono">Q0.00</span>
+        <span class="text-xs uppercase tracking-wider bg-white text-emerald-900 px-2 py-1 rounded-lg font-extrabold">Ir →</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       PANEL LATERAL DEL CARRITO (DRAWER)
+       ===================================================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-40 hidden" aria-modal="true" role="dialog">
+    <!-- Backdrop -->
+    <div onclick="toggleCart(false)" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs transition-opacity"></div>
+    
+    <!-- Panel derecho -->
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col justify-between z-50 animate-fade-in">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg text-stone-900">Tu Canasta</h3>
+          <p class="text-xs text-stone-500">Límite: 1 artículo por compra express</p>
+        </div>
+        <button type="button" onclick="toggleCart(false)" class="p-2 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cuerpo dinámico del carrito -->
+      <div id="cart-body" class="flex-1 p-5 overflow-y-auto flex flex-col justify-center">
+      </div>
+
+      <!-- Footer del carrito con botón Checkout -->
+      <div id="cart-footer" class="p-5 border-t border-stone-200 bg-stone-50 hidden">
+        <div class="flex items-center justify-between text-sm text-stone-600 mb-2">
+          <span>Envío a domicilio</span>
+          <span class="text-emerald-700 font-semibold">Gratis</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-extrabold text-stone-900 mb-4">
+          <span>Total a pagar</span>
+          <span id="cart-total">Q0.00</span>
+        </div>
+        <button 
+          type="button"
+          onclick="processCheckout()"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>Finalizar Compra (Checkout)</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE CARGA ("PROCESANDO COMPRA...")
+       ===================================================================== -->
+  <div id="loading-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/75 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl animate-fade-in">
+      <div class="w-12 h-12 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mx-auto mb-4"></div>
+      <h4 class="font-bold text-lg text-stone-900 mb-1">Procesando compra...</h4>
+      <p class="text-sm text-stone-500">Validando inventario en bodega y conectando con el procesador de pagos.</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE ERROR 503 (CUANDO EL ARTÍCULO NO ES EL NÍSPERO)
+       ===================================================================== -->
+  <div id="error-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/75 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl border border-red-100 animate-fade-in">
+      <div class="w-14 h-14 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4">
+        🔌
+      </div>
+      <span class="inline-block bg-red-50 text-red-700 text-xs font-mono font-bold px-2.5 py-1 rounded-md mb-2">
+        HTTP ERROR 503 • SERVICE UNAVAILABLE
+      </span>
+      <h4 class="font-extrabold text-xl text-stone-900 mb-2">
+        Nuestros servicios no están funcionando
+      </h4>
+      <p class="text-sm text-stone-600 leading-relaxed mb-6">
+        Nuestros servidores de pago están temporalmente fuera de servicio para el producto seleccionado. Por favor intenta más tarde o revisa nuestras políticas de disponibilidad.
+      </p>
+      <button 
+        type="button"
+        onclick="closeModal('error-modal')"
+        class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 px-4 rounded-xl transition-colors cursor-pointer"
+      >
+        Regresar a la tienda
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: TERMS & CONDITIONS
+       ===================================================================== -->
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/75 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl animate-fade-in">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <h4 class="font-bold text-lg text-stone-900">Terms &amp; Conditions</h4>
+        <button type="button" onclick="closeModal('terms-modal')" class="p-2 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto text-xs sm:text-sm text-stone-600 space-y-4 leading-relaxed">
+        <p><strong>Última actualización:</strong> Diciembre 2026.</p>
+        <p>
+          Bienvenido a <strong>El Huerto Del Molino S.A.</strong> Al navegar y utilizar este portal comercial para la solicitud de productos agrícolas frescos, usted acepta los siguientes Términos y Condiciones de Servicio.
+        </p>
+        <p>
+          <strong>1. Restricción de Canasta Única:</strong> Para garantizar el despacho inmediato en rutas locales y mantener la cadena de frescura, cada orden está estrictamente limitada a un (1) solo artículo del catálogo. Para cambiar su selección, deberá retirar el producto activo antes de elegir otro.
+        </p>
+        <p>
+          <strong>2. Disponibilidad de Pasarela y Cosecha:</strong> Los artículos publicados dependen de la recolección diaria en nuestras parcelas asociadas. El Huerto Del Molino no se responsabiliza por interrupciones temporales en los servidores de pago asociadas a productos fuera de cuota operativa.
+        </p>
+        <p>
+          <strong>3. Recepción y Garantía de Frescura:</strong> Toda entrega es inspeccionada antes de salir del molino. Las variaciones naturales de peso, tono o tamaño son propias de cultivos orgánicos y artesanales.
+        </p>
+        <p>
+          <strong>4. Propiedad Intelectual:</strong> El nombre comercial El Huerto Del Molino, sus logotipos y el diseño de esta tienda digital son propiedad exclusiva de sus titulares.
+        </p>
+      </div>
+      <div class="p-4 border-t border-stone-200 bg-stone-50 text-right rounded-b-2xl">
+        <button type="button" onclick="closeModal('terms-modal')" class="bg-stone-800 text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-stone-700 cursor-pointer">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: PRIVACY POLICY (CON LA PISTA OCULTA EN EL PÁRRAFO 4)
+       ===================================================================== -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/75 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl animate-fade-in">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <h4 class="font-bold text-lg text-stone-900">Privacy Policy</h4>
+        <button type="button" onclick="closeModal('privacy-modal')" class="p-2 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto text-xs sm:text-sm text-stone-600 space-y-4 leading-relaxed">
+        <p><strong>Política de Privacidad y Protección de Datos</strong></p>
+        <p>
+          En <strong>El Huerto Del Molino S.A.</strong> valoramos la confidencialidad de nuestros clientes y protegemos la información procesada durante su visita a nuestra tienda en línea.
+        </p>
+        <p>
+          <strong>1. Datos Recopilados:</strong> Únicamente almacenamos de forma temporal en la sesión del navegador el artículo seleccionado en su canasta de compras, sin recolectar datos bancarios ni información sensible de ubicación.
+        </p>
+        <p>
+          <strong>2. Uso de Almacenamiento Local:</strong> Utilizamos memoria temporal de sesión para habilitar o bloquear las opciones del catálogo conforme a nuestra política de pedido único por cliente.
+        </p>
+        <!-- PÁRRAFO 4 CON EL ENLACE SUTIL A LA FOTO DE LA ABUELITA -->
+        <p>
+          <strong>3. Herencia Agrícola y Trazabilidad:</strong> Para preservar la autenticidad de nuestras frutas locales, auditamos el origen de cada cosecha comparando las variedades actuales con el 
+          <button 
+            type="button"
+            onclick="openGrandmaClue()" 
+            class="text-stone-800 underline decoration-stone-400 hover:text-emerald-700 hover:decoration-emerald-600 font-medium cursor-pointer transition-colors"
+            title="Consultar archivo histórico"
+          >
+            archivo histórico de recetas y sabores tradicionales
+          </button> 
+          documentado por los fundadores de nuestra comunidad.
+        </p>
+        <p>
+          <strong>4. Seguridad Técnica:</strong> Implementamos medidas estándar para resguardar la integridad de la plataforma frente a accesos no autorizados.
+        </p>
+      </div>
+      <div class="p-4 border-t border-stone-200 bg-stone-50 text-right rounded-b-2xl">
+        <button type="button" onclick="closeModal('privacy-modal')" class="bg-stone-800 text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-stone-700 cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL PISTA: FOTO / CARTEL DE HELADOS DE LA ABUELITA
+       ===================================================================== -->
+  <div id="clue-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 backdrop-blur-sm p-4">
+    <div class="bg-amber-50 border-2 border-amber-900/20 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-fade-in">
+      <div class="p-4 bg-amber-900 text-amber-50 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span>📸</span>
+          <span class="text-xs font-mono uppercase tracking-wider">Archivo_Abuela_Clara.jpg</span>
+        </div>
+        <button type="button" onclick="closeModal('clue-modal')" class="text-amber-200 hover:text-white px-2 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5">
+        <div id="grandma-clue-container"></div>
+        <p class="text-xs text-stone-600 italic text-center mt-4">
+          "La abuelita vendió helados artesanales toda su vida, pero en su cartel siempre dejó claro cuál era el único sabor que jamás preparó..."
+        </p>
+      </div>
+
+      <div class="px-5 pb-5">
+        <button 
+          type="button"
+          onclick="closeAllModals()"
+          class="w-full bg-amber-900 hover:bg-amber-800 text-amber-50 font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors cursor-pointer"
+        >
+          Volver a El Huerto Del Molino
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VISTA 2: REVELACIÓN FINAL DEL RETO NAVIDEÑO DEL GRINCH 2026
+       ===================================================================== -->
+  <div id="grinch-reveal-view" class="hidden min-h-screen bg-gradient-to-b from-[#061c10] via-[#0c301c] to-[#1c080c] text-white flex flex-col items-center justify-center p-5 sm:p-8 relative overflow-hidden">
+    
+    <!-- Decoración navideña flotante -->
+    <div class="absolute inset-0 pointer-events-none opacity-25 select-none overflow-hidden">
+      <div class="absolute top-8 left-8 text-5xl animate-float">🎄</div>
+      <div class="absolute top-14 right-10 text-4xl animate-float" style="animation-delay: 1s;">❄️</div>
+      <div class="absolute bottom-14 left-10 text-4xl animate-float" style="animation-delay: 1.5s;">🎁</div>
+      <div class="absolute bottom-10 right-8 text-5xl animate-float" style="animation-delay: 0.5s;">🟢</div>
+    </div>
+
+    <div class="max-w-xl w-full bg-black/50 backdrop-blur-md border-2 border-lime-500/40 rounded-3xl p-6 sm:p-10 text-center shadow-[0_0_50px_rgba(132,204,22,0.2)] relative z-10 animate-fade-in">
+      
+      <div class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 shadow-md">
+        <span>🚨</span>
+        <span>Paso 1 Completado</span>
+      </div>
+
+      <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-lime-500/20 border-2 border-lime-400 flex items-center justify-center text-5xl shadow-inner animate-float">
+        😈
+      </div>
+
+      <h1 class="font-christmas text-3xl sm:text-5xl text-lime-400 leading-tight mb-4 drop-shadow">
+        No sé cómo lo lograste y al Grinch no le gusta,
+      </h1>
+      
+      <p class="text-lg sm:text-2xl font-extrabold text-white mb-6 leading-snug">
+        pero acabas de llegar al <span class="text-red-400 underline decoration-lime-400 decoration-wavy underline-offset-4">Reto Navideño del Grinch 2026</span>
+      </p>
+
+      <!-- Espacio reservado para conectar con el Paso 2 -->
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-5 mb-7 text-left">
+        <p class="text-xs font-bold uppercase tracking-wider text-lime-300 mb-1.5">
+          📜 Pista hacia el Paso 2:
+        </p>
+        <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
+          ¡Excelente trabajo encontrando el sabor prohibido de la abuela! Prepárate, porque el Grinch apenas está calentando...
+          <span class="block mt-2 text-xs text-stone-400 italic">
+            (Aquí agregaremos la siguiente pista física o digital cuando definamos el Paso 2).
+          </span>
+        </p>
+      </div>
+
+      <button 
+        type="button"
+        onclick="resetGame()"
+        class="inline-flex items-center gap-2 text-xs font-semibold text-stone-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+      >
+        <span>↺</span>
+        <span>Reiniciar tienda (Modo Prueba)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT COMPLETO (CATÁLOGO DE 24 ÍTEMS + BLOQUEO ESTRICTO DE 1 ÍTEM)
+       ===================================================================== -->
+  <script>
+    // Catálogo de 24 productos agrícolas
+    const PRODUCTS = [
+      { id: "manzana", name: "Manzana Gala", price: 18.00, unit: "Bolsa 1 kg", emoji: "🍎" },
+      { id: "banano", name: "Banano Criollo", price: 10.00, unit: "Mano (6 uds)", emoji: "🍌" },
+      { id: "zanahoria", name: "Zanahoria Orgánica", price: 12.00, unit: "Manojo 500 g", emoji: "🥕" },
+      { id: "aguacate", name: "Aguacate Hass", price: 24.00, unit: "Malla 4 uds", emoji: "🥑" },
+      { id: "tomate", name: "Tomate Manzano", price: 14.00, unit: "Bolsa 1 kg", emoji: "🍅" },
+      { id: "papa", name: "Papa Blanca", price: 15.00, unit: "Bolsa 1.5 kg", emoji: "🥔" },
+      { id: "cebolla", name: "Cebolla Morada", price: 13.00, unit: "Malla 1 kg", emoji: "🧅" },
+      { id: "limon", name: "Limón Pérsico", price: 11.00, unit: "Bolsa 1 kg", emoji: "🍋" },
+      { id: "fresa", name: "Fresa Fresca", price: 22.00, unit: "Caja 400 g", emoji: "🍓" },
+      { id: "mango", name: "Mango Tommy", price: 19.00, unit: "Paquete 3 uds", emoji: "🥭" },
+      { id: "papaya", name: "Papaya Maradol", price: 16.00, unit: "1 pieza grande", emoji: "🍈" },
+      { id: "pina", name: "Piña Miel", price: 17.50, unit: "1 unidad", emoji: "🍍" },
+      { id: "nispero", name: "Níspero Fresco", price: 25.00, unit: "Canasta 500 g", emoji: "🟠" },
+      { id: "jocote", name: "Jocote de Corona", price: 16.50, unit: "Canasta 500 g", emoji: "🍒" },
+      { id: "elote", name: "Elote Dulce", price: 12.50, unit: "Bandeja 4 uds", emoji: "🌽" },
+      { id: "guisquil", name: "Güisquil Tierno", price: 9.50, unit: "Bolsa 3 uds", emoji: "🥬" },
+      { id: "pepino", name: "Pepino Fresco", price: 10.50, unit: "Paquete 3 uds", emoji: "🥒" },
+      { id: "pimiento", name: "Chile Pimiento", price: 14.50, unit: "Paquete 3 uds", emoji: "🫑" },
+      { id: "brocoli", name: "Brócoli Verde", price: 13.50, unit: "1 cabeza grande", emoji: "🥦" },
+      { id: "espinaca", name: "Espinaca Baby", price: 15.50, unit: "Bolsa 250 g", emoji: "🌿" },
+      { id: "sandia", name: "Sandía Rayada", price: 26.00, unit: "1 pieza mediana", emoji: "🍉" },
+      { id: "melon", name: "Melón Cantaloupe", price: 18.50, unit: "1 unidad", emoji: "🍈" },
+      { id: "uva", name: "Uva Roja", price: 28.00, unit: "Bolsa 500 g", emoji: "🍇" },
+      { id: "naranja", name: "Naranja Valencia", price: 14.00, unit: "Malla 1.5 kg", emoji: "🍊" }
+    ];
+
+    // Estado del carrito (solo 1 artículo o null)
+    let currentCartItem = null;
+
+    // Renderizar la cuadrícula de 24 productos
+    function renderCatalog() {
+      const grid = document.getElementById("products-grid");
+      const hint = document.getElementById("catalog-hint");
+      if (!grid) return;
+
+      const hasSelection = currentCartItem !== null;
+
+      if (hint) {
+        hint.textContent = hasSelection
+          ? `Tienes "${currentCartItem.name}" en tu canasta. Quítalo si deseas elegir otro.`
+          : "Selecciona un producto para continuar con tu orden.";
+      }
+
+      grid.innerHTML = PRODUCTS.map((product) => {
+        const isSelected = hasSelection && currentCartItem.id === product.id;
+        const isDisabled = hasSelection && !isSelected;
+
+        let cardBorder = "border-stone-200 bg-white";
+        let btnClass = "bg-emerald-700 hover:bg-emerald-800 text-white active:scale-95 cursor-pointer";
+        let btnText = "+ Agregar";
+
+        if (isSelected) {
+          cardBorder = "border-emerald-600 ring-2 ring-emerald-500/25 bg-emerald-50/30";
+          btnClass = "bg-red-600 hover:bg-red-700 text-white active:scale-95 cursor-pointer shadow-xs";
+          btnText = "✕ Quitar";
+        } else if (isDisabled) {
+          cardBorder = "border-stone-200/70 bg-stone-50/70 opacity-60";
+          btnClass = "bg-stone-200 text-stone-400 cursor-not-allowed opacity-50";
+          btnText = "+ Agregar";
+        }
+
+        return `
+          <div class="rounded-2xl border ${cardBorder} p-3 sm:p-4 flex flex-col justify-between shadow-xs transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-stone-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
+                  ${product.emoji}
+                </div>
+                <span class="text-[10px] sm:text-xs font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md text-right leading-tight">
+                  ${product.unit}
+                </span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-stone-900 leading-snug mb-2">
+                ${product.name}
+              </h4>
+            </div>
+
+            <div class="pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
+              <span class="font-extrabold text-sm sm:text-base text-stone-900">
+                Q${product.price.toFixed(2)}
+              </span>
+              <button
+                type="button"
+                ${isDisabled ? 'disabled aria-disabled="true"' : ''}
+                onclick="toggleProduct('${product.id}')"
+                class="${btnClass} font-semibold text-xs px-3 py-2 rounded-xl transition-all shrink-0"
+              >
+                ${btnText}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Agregar o quitar producto desde el catálogo
+    function toggleProduct(productId) {
+      if (currentCartItem && currentCartItem.id === productId) {
+        clearCart();
+        return;
+      }
+
+      if (currentCartItem !== null) {
+        return;
+      }
+
+      const found = PRODUCTS.find((p) => p.id === productId);
+      if (!found) return;
+
+      currentCartItem = found;
+      renderCatalog();
+      updateCartUI();
+    }
+
+    // Vaciar el carrito y reactivar todos los botones
+    function clearCart() {
+      currentCartItem = null;
+      renderCatalog();
+      updateCartUI();
+    }
+
+    // Actualizar contador del header, barra móvil y contenido del carrito
+    function updateCartUI() {
+      const badge = document.getElementById("cart-badge");
+      const cartBody = document.getElementById("cart-body");
+      const cartFooter = document.getElementById("cart-footer");
+      const cartTotal = document.getElementById("cart-total");
+
+      // Barra flotante móvil
+      const mobileBar = document.getElementById("mobile-cart-bar");
+      const mobileEmoji = document.getElementById("mobile-bar-emoji");
+      const mobileLabel = document.getElementById("mobile-bar-label");
+      const mobilePrice = document.getElementById("mobile-bar-price");
+
+      if (!currentCartItem) {
+        badge.textContent = "0";
+        cartFooter.classList.add("hidden");
+        mobileBar.classList.add("hidden");
+
+        cartBody.innerHTML = `
+          <div class="text-center py-10">
+            <div class="text-5xl mb-3 opacity-40">🧺</div>
+            <p class="font-bold text-stone-700 mb-1">Tu canasta está vacía</p>
+            <p class="text-xs text-stone-500 max-w-xs mx-auto">
+              Elige 1 fruta o verdura del catálogo de El Huerto Del Molino para continuar.
+            </p>
+          </div>
+        `;
+      } else {
+        badge.textContent = "1";
+        cartFooter.classList.remove("hidden");
+        cartTotal.textContent = `Q${currentCartItem.price.toFixed(2)}`;
+
+        // Mostrar barra flotante en móvil
+        mobileBar.classList.remove("hidden");
+        mobileEmoji.textContent = currentCartItem.emoji;
+        mobileLabel.textContent = currentCartItem.name;
+        mobilePrice.textContent = `Q${currentCartItem.price.toFixed(2)}`;
+
+        cartBody.innerHTML = `
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-3xl shrink-0">
+                ${currentCartItem.emoji}
+              </div>
+              <div>
+                <h5 class="font-bold text-stone-900 text-sm sm:text-base">${currentCartItem.name}</h5>
+                <p class="text-xs text-stone-500">${currentCartItem.unit}</p>
+                <p class="text-sm font-extrabold text-emerald-700 mt-1">Q${currentCartItem.price.toFixed(2)}</p>
+              </div>
+            </div>
+            <button 
+              type="button"
+              onclick="clearCart()"
+              class="text-xs font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 px-3 py-2 rounded-lg transition-colors cursor-pointer"
+            >
+              Quitar
+            </button>
+          </div>
+          <p class="text-[11px] text-stone-400 text-center mt-4">
+            Pedido limitado a 1 artículo por cliente.
+          </p>
+        `;
+      }
+    }
+
+    // Abrir / Cerrar panel del carrito
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    // Procesar Checkout
+    function processCheckout() {
+      if (!currentCartItem) return;
+
+      toggleCart(false);
+      const loadingModal = document.getElementById("loading-modal");
+      loadingModal.classList.remove("hidden");
+      loadingModal.classList.add("flex");
+
+      setTimeout(() => {
+        loadingModal.classList.add("hidden");
+        loadingModal.classList.remove("flex");
+
+        if (isSecretProduct(currentCartItem.id)) {
+          // ¡Éxito! Revelar pantalla del Reto Navideño del Grinch 2026
+          document.getElementById("store-view").classList.add("hidden");
+          document.getElementById("mobile-cart-bar").classList.add("hidden");
+          document.getElementById("grinch-reveal-view").classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          // Mostrar Error 503
+          openModal("error-modal");
+        }
+      }, 1200);
+    }
+
+    // Abrir modales generales
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    // Cerrar un modal específico
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    // Cerrar todos los modales abiertos
+    function closeAllModals() {
+      ["terms-modal", "privacy-modal", "clue-modal", "error-modal"].forEach(closeModal);
+    }
+
+    // Abrir pista de la abuelita heladera desde Privacy Policy
+    function openGrandmaClue() {
+      closeModal("privacy-modal");
+      const container = document.getElementById("grandma-clue-container");
+
+      if (GRANDMA_IMAGE_URL && GRANDMA_IMAGE_URL.trim() !== "") {
+        container.innerHTML = `
+          <div class="rounded-xl overflow-hidden border-2 border-amber-900/20 shadow-md bg-white">
+            <img 
+              src="${GRANDMA_IMAGE_URL}" 
+              alt="Archivo histórico de sabores de la abuelita" 
+              class="w-full h-auto object-cover"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x450/fef3c7/78350f?text=Error+al+cargar+foto+de+la+abuelita';"
+            />
+          </div>
+        `;
+      } else {
+        // Cartel vintage de respaldo mientras el usuario sube su propia imagen
+        container.innerHTML = `
+          <div class="bg-[#241c18] text-amber-50 p-5 rounded-xl border-4 border-amber-800/80 shadow-inner text-center">
+            <div class="text-4xl mb-2">👵🍨</div>
+            <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Heladería Artesanal Doña Clara • Est. 1978</p>
+            <h5 class="font-serif text-xl font-bold text-white border-b border-amber-700/60 pb-2 mb-3 mt-1">
+              Cartel Oficial de Sabores
+            </h5>
+            <div class="grid grid-cols-2 gap-1.5 text-xs text-amber-100/90 text-left px-3 mb-4 font-mono">
+              <span>• Fresa de Altura</span>
+              <span>• Mango Maduro</span>
+              <span>• Banano con Leche</span>
+              <span>• Piña Colada</span>
+              <span>• Coco Tierno</span>
+              <span>• Mora Silvestre</span>
+              <span>• Manzana Canela</span>
+              <span>• Limón Criollo</span>
+            </div>
+            <div class="bg-red-950/80 border border-red-500/50 rounded-lg p-2.5 text-xs text-red-200">
+              <strong class="block text-red-300 uppercase tracking-wider mb-0.5">⚠️ Nota de la Abuela:</strong>
+              "Se hacen helados de todas las frutas de temporada, EXCEPTO de <span class="underline font-bold text-white">NÍSPERO</span> (ese sabor NUNCA lo hice)."
+            </div>
+          </div>
+        `;
+      }
+
+      openModal("clue-modal");
+    }
+
+    // Reiniciar tienda (para pruebas del organizador)
+    function resetGame() {
+      currentCartItem = null;
+      document.getElementById("grinch-reveal-view").classList.add("hidden");
+      document.getElementById("store-view").classList.remove("hidden");
+      renderCatalog();
+      updateCartUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Inicializar tienda al cargar la página
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCatalog();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
