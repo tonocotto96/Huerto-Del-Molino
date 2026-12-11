@@ -34,6 +34,14 @@
     .animate-fade-in {
       animation: fadeInUp 0.35s ease-out forwards;
     }
+    @keyframes clueAttention {
+      0% { opacity: 0; transform: translateY(6px) scale(0.97); }
+      45% { opacity: 1; transform: translateY(0) scale(1.03); text-shadow: 0 0 12px rgba(163, 230, 53, 0.55); }
+      100% { opacity: 1; transform: translateY(0) scale(1); text-shadow: none; }
+    }
+    .animate-clue-reveal {
+      animation: clueAttention 0.85s ease-out forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-gradient-to-b from-[#06160d] via-[#0b2617] to-[#19070b] text-stone-100 antialiased selection:bg-lime-400 selection:text-stone-950">
@@ -258,7 +266,7 @@
       <p class="text-[11px] text-center text-stone-500 mt-3 select-none">
         🔊 Sube el volumen de tu teléfono para escuchar la señal.
       </p>
-      <p id="three-tap-hint" class="hidden text-[11px] text-center text-stone-500 italic mt-1 select-none animate-fade-in">
+      <p id="three-tap-hint" class="hidden text-[11px] text-center text-lime-300/90 font-medium italic mt-1.5 select-none animate-clue-reveal">
         ¿Sin salida? Golpea tres veces la señal.
       </p>
     </section>
@@ -382,6 +390,7 @@
     let isSlowModeDiscovered = false;
     let ghostTapCount = 0;
     let ghostTapTimer = null;
+    let threeTapHintDelayTimer = null;
 
     function updateTapLeds(count) {
       for (let i = 1; i <= 3; i++) {
@@ -605,12 +614,16 @@
         leds.classList.remove("hidden");
         leds.classList.add("flex");
       }
-      if (hint) {
-        hint.classList.remove("hidden");
-      }
       if (trigger) {
         trigger.classList.add("cursor-pointer");
       }
+
+      clearTimeout(threeTapHintDelayTimer);
+      threeTapHintDelayTimer = setTimeout(() => {
+        if (hint) {
+          hint.classList.remove("hidden");
+        }
+      }, 10000);
     }
 
     function pauseAndResetRadio() {
@@ -802,7 +815,7 @@
           activeInterference = item;
           if (!item.triggered) {
             item.triggered = true;
-            if (playbackSpeed === 0.5) {
+            if (playbackSpeed === 0.5 || playbackSpeed === 0.75) {
               item.heardInSlowMode = true;
             }
             triggerClueAudio(item);
@@ -811,10 +824,10 @@
         }
       }
 
-      // Activar los 3 LEDs y la pista oculta solo después de que pasen las 3 interrupciones en 0.5x
+      // Activar primero los 3 LEDs y, tras 5 segundos, la pista oculta después de pasar las 3 interrupciones en 0.5x o 0.75x
       if (
         !isSlowModeDiscovered &&
-        playbackSpeed === 0.5 &&
+        (playbackSpeed === 0.5 || playbackSpeed === 0.75) &&
         INTERFERENCES.every(i => i.heardInSlowMode) &&
         elapsedTime > INTERFERENCES[INTERFERENCES.length - 1].endTime
       ) {
