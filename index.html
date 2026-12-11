@@ -172,7 +172,7 @@
         </div>
         <div class="pt-5 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-2">
           <p>© 2026 El Huerto Del Molino. Todos los derechos reservados.</p>
-          <p>Precios expresados en Quetzales (Q). Sujeto a disponibilidad de cosecha.</p>
+          <span>Precios expresados en Quetzales (Q). Sujeto a disponibilidad de cosecha.</span>
         </div>
       </div>
     </footer>
@@ -180,26 +180,6 @@
 
   <!-- =====================================================================
        BARRA FLOTANTE INFERIOR PARA MÓVILES (APARECE AL SELECCIONAR UN ÍTEM)
-       ===================================================================== -->
-  <div id="mobile-cart-bar" class="sm:hidden fixed bottom-0 inset-x-0 z-30 hidden bg-white/95 backdrop-blur border-t border-stone-200 px-3 py-2.5 shadow-[0_-4px_15px_rgba(0,0,0,0.08)]">
-    <button 
-      type="button"
-      onclick="toggleCart(true)"
-      class="w-full bg-emerald-700 active:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl shadow-sm flex items-center justify-between transition-all cursor-pointer"
-    >
-      <div class="flex items-center gap-2 text-sm truncate pr-2">
-        <span id="mobile-bar-emoji">🧺</span>
-        <span id="mobile-bar-label" class="truncate">Ver Canasta</span>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="mobile-bar-price" class="text-xs bg-emerald-900/70 px-2.5 py-1 rounded-lg font-mono">Q0.00</span>
-        <span class="text-xs uppercase tracking-wider bg-white text-emerald-900 px-2 py-1 rounded-lg font-extrabold">Ir →</span>
-      </div>
-    </button>
-  </div>
-
-  <!-- =====================================================================
-       PANEL LATERAL DEL CARRITO (DRAWER)
        ===================================================================== -->
   <div id="cart-drawer" class="fixed inset-0 z-40 hidden" aria-modal="true" role="dialog">
     <!-- Backdrop -->
@@ -266,24 +246,24 @@
         HTTP ERROR 503 • SERVICE UNAVAILABLE
       </span>
       <h4 class="font-extrabold text-xl text-stone-900 mb-2">
-        Nuestros servicios no están funcionando
+        Ese no es el sabor que busca el Grinch
       </h4>
       <p class="text-sm text-stone-600 leading-relaxed mb-6">
-        Nuestros servidores de pago están temporalmente fuera de servicio para el producto seleccionado. Por favor intenta más tarde o revisa nuestras políticas de disponibilidad.
+        El Grinch intervino esta orden: el producto elegido no abre la puerta del reto. Sigue buscando entre las cosechas de la Tita o revisa los archivos históricos.
       </p>
       <button 
         type="button"
         onclick="closeModal('error-modal')"
         class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 px-4 rounded-xl transition-colors cursor-pointer"
       >
-        Regresar a la tienda
+        Seguir buscando en la tienda
       </button>
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL: TERMS & CONDITIONS
-       ===================================================================== -->
+<!-- =====================================================================
+     MODAL: TERMS & CONDITIONS
+     ===================================================================== -->
   <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/75 backdrop-blur-xs p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl animate-fade-in">
       <div class="p-5 border-b border-stone-200 flex items-center justify-between">
@@ -369,7 +349,6 @@
       <div class="p-4 bg-amber-900 text-amber-50 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span>📸</span>
-          <span class="text-xs font-mono uppercase tracking-wider">titahelados.jpg</span>
         </div>
         <button type="button" onclick="closeModal('clue-modal')" class="text-amber-200 hover:text-white px-2 cursor-pointer">✕</button>
       </div>
@@ -671,16 +650,9 @@
       const cartFooter = document.getElementById("cart-footer");
       const cartTotal = document.getElementById("cart-total");
 
-      // Barra flotante móvil
-      const mobileBar = document.getElementById("mobile-cart-bar");
-      const mobileEmoji = document.getElementById("mobile-bar-emoji");
-      const mobileLabel = document.getElementById("mobile-bar-label");
-      const mobilePrice = document.getElementById("mobile-bar-price");
-
       if (!currentCartItem) {
         badge.textContent = "0";
         cartFooter.classList.add("hidden");
-        mobileBar.classList.add("hidden");
 
         cartBody.innerHTML = `
           <div class="text-center py-10">
@@ -695,14 +667,6 @@
         badge.textContent = "1";
         cartFooter.classList.remove("hidden");
         cartTotal.textContent = `Q${currentCartItem.price.toFixed(2)}`;
-
-        // Mostrar barra flotante en móvil
-        mobileBar.classList.remove("hidden");
-        mobileEmoji.innerHTML = currentCartItem.svgType
-          ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md" style="background-color:${currentCartItem.bg};">${renderCustomFruitSvg(currentCartItem.svgType, currentCartItem.color)}</span>`
-          : `<span class="text-base leading-none">${currentCartItem.emoji}</span>`;
-        mobileLabel.textContent = currentCartItem.name;
-        mobilePrice.textContent = `Q${currentCartItem.price.toFixed(2)}`;
 
         cartBody.innerHTML = `
           <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 flex items-center justify-between gap-3">
@@ -753,13 +717,10 @@
         loadingModal.classList.remove("flex");
 
         if (isSecretProduct(currentCartItem.id)) {
-          // ¡Éxito! Revelar pantalla del Reto Navideño del Grinch 2026
-          document.getElementById("store-view").classList.add("hidden");
-          document.getElementById("mobile-cart-bar").classList.add("hidden");
-          document.getElementById("grinch-reveal-view").classList.remove("hidden");
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          // Redirección directa a reto_grinch.html únicamente al completar checkout con Níspero
+          window.location.href = "reto_grinch.html";
         } else {
-          // Mostrar Error 503
+          // Mostrar mensaje de rechazo/error para artículos distintos al Níspero
           openModal("error-modal");
         }
       }, 1200);

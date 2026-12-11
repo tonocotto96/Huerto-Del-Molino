@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reto Navideño del Grinch 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-christmas {
+      font-family: 'Mountains of Christmas', cursive;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.35s ease-out forwards;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor::after {
+      content: "▋";
+      color: #a3e635;
+      margin-left: 2px;
+      animation: cursorBlink 0.8s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#061c10] via-[#0c301c] to-[#1c080c] text-stone-100 antialiased selection:bg-lime-400 selection:text-stone-950 relative overflow-x-hidden">
+
+  <!-- Decoración navideña flotante -->
+  <div class="fixed inset-0 pointer-events-none opacity-20 select-none overflow-hidden">
+    <div class="absolute top-6 left-6 text-4xl sm:text-5xl animate-float">🎄</div>
+    <div class="absolute top-12 right-8 text-3xl sm:text-4xl animate-float" style="animation-delay: 1s;">❄️</div>
+    <div class="absolute bottom-12 left-8 text-3xl sm:text-4xl animate-float" style="animation-delay: 1.5s;">🎁</div>
+    <div class="absolute bottom-8 right-6 text-4xl sm:text-5xl animate-float" style="animation-delay: 0.5s;">🟢</div>
+  </div>
+
+  <div class="max-w-lg mx-auto px-4 py-6 sm:py-10 flex flex-col gap-6 relative z-10">
+
+    <!-- Cierre del Paso 1 y Bienvenida al Reto Navideño -->
+    <header class="bg-black/50 backdrop-blur-md border-2 border-lime-500/40 rounded-3xl p-5 sm:p-7 text-center shadow-[0_0_45px_rgba(132,204,22,0.18)] space-y-4">
+      <div class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md">
+        <span>🚨</span>
+        <span>Paso 1 Completado</span>
+      </div>
+
+      <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full bg-lime-500/20 border-2 border-lime-400 flex items-center justify-center text-4xl sm:text-5xl shadow-inner animate-float">
+        😈
+      </div>
+
+      <h1 class="font-christmas text-3xl sm:text-5xl text-lime-400 leading-tight drop-shadow">
+        No sé cómo lo lograste y al Grinch no le gusta,
+      </h1>
+
+      <p class="text-base sm:text-xl font-extrabold text-white leading-snug">
+        pero acabas de llegar al <span class="text-red-400 underline decoration-lime-400 decoration-wavy underline-offset-4">Reto Navideño del Grinch 2026</span>
+      </p>
+
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-xs sm:text-sm text-stone-200 leading-relaxed">
+        ¡Excelente trabajo encontrando el sabor prohibido de la abuela! Ya estás listo para la próxima tarea: sal de la pantalla, porque el Grinch acaba de mover el rastro al mundo real.
+      </div>
+    </header>
+
+    <!-- El Acertijo (Paso 2A) -->
+    <section class="bg-[#0e1b14]/95 border border-stone-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-mono-tech uppercase tracking-wider text-lime-400 font-bold">
+          El Acertijo
+        </span>
+        <span class="text-xl" aria-hidden="true">🎄</span>
+      </div>
+
+      <blockquote class="bg-black/45 border-l-4 border-lime-400 rounded-2xl p-4 text-sm sm:text-base text-stone-100 italic leading-relaxed">
+        “Creíste que todo estaba en tu pantalla,<br>
+        pero el frío de afuera también te acompaña.<br>
+        Sube al parque donde el viento domina<br>
+        y busca debajo de aquello que vuela y se inclina.”
+      </blockquote>
+
+      <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+        Obtén el código perdido e ingrésalo en la parte de abajo.
+      </p>
+    </section>
+
+    <!-- Caja para ingresar el código (Paso 2C -> Paso 3) -->
+    <section id="code-2c-section" class="bg-[#0e1b14]/95 border border-stone-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+      <form onsubmit="handleCode2CSubmit(event)" class="space-y-3">
+        <input
+          type="text"
+          id="code-2c-input"
+          autocomplete="off"
+          oninput="this.value = this.value.replace(/\s+/g, '')"
+          placeholder="INGRESA EL CODIGO"
+          class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-600 transition-colors"
+        />
+
+        <div id="code-2c-error" class="hidden bg-red-950/80 border border-red-500/50 text-red-200 text-xs rounded-xl p-3 text-center animate-fade-in">
+          Ese código no es correcto. Revisa bien el punto del recorrido y vuelve a intentarlo.
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-lime-500 hover:bg-lime-400 active:scale-[0.99] text-stone-950 font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition-all cursor-pointer text-sm sm:text-base"
+        >
+          Confirmar Código
+        </button>
+      </form>
+
+      <!-- Paso 3A: Discurso del Grinch hacia La Tita + Botón + Cuestionario 3B -->
+      <div id="step-3-unlocked-box" class="hidden bg-emerald-950/75 border border-lime-400/60 rounded-2xl p-4 sm:p-5 space-y-4 animate-fade-in">
+        <blockquote
+          id="grinch-tita-message"
+          onclick="finishGrinchTypingImmediately()"
+          class="bg-black/45 border-l-4 border-amber-400 rounded-xl p-4 text-xs sm:text-sm text-stone-100 leading-relaxed space-y-3 transition-all duration-300"
+        >
+          <div id="grinch-typed-body" class="space-y-3"></div>
+          <p id="grinch-warning-box" class="hidden text-amber-200 font-medium pt-2 border-t border-white/10 animate-fade-in">
+            ⚠️ <strong>Advertencia del Grinch:</strong> Cada respuesta equivocada despertará mi mal humor y te castigaré con un reto mental que retrasará tu victoria.”
+          </p>
+        </blockquote>
+
+        <button
+          type="button"
+          id="btn-with-tita"
+          onclick="handleWithTitaClick()"
+          class="hidden w-full bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-stone-950 font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition-all cursor-pointer text-sm sm:text-base items-center justify-center gap-2 animate-fade-in"
+        >
+          <span class="w-3.5 h-3.5 rounded-full bg-red-500 animate-pulse"></span>
+          <span>Ya estoy con la Tita</span>
+        </button>
+
+        <!-- Paso 3B: Cuestionario sobre La Tita (5 de 13 al azar + Retos Mentales) -->
+        <div id="tita-quiz-container" class="hidden bg-black/55 border border-lime-400/40 rounded-2xl p-4 sm:p-5 space-y-4 animate-fade-in">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span id="quiz-progress-label" class="font-mono-tech font-bold text-lime-300 uppercase tracking-wider">
+              Pregunta 1 de 5
+            </span>
+            <div class="flex items-center gap-1.5" id="quiz-dots">
+              <span class="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-stone-700"></span>
+            </div>
+          </div>
+
+          <!-- Pregunta actual -->
+          <div id="quiz-question-view" class="space-y-3">
+            <p id="quiz-question-text" class="text-sm sm:text-base font-bold text-white leading-snug"></p>
+            <div id="quiz-options-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Castigo / Reto Mental al equivocarse (bloquea regreso hasta resolverlo) -->
+          <div id="quiz-math-penalty-view" class="hidden bg-red-950/90 border-2 border-red-500/75 rounded-2xl p-4 sm:p-5 space-y-3.5 animate-fade-in">
+            <div class="text-center space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 bg-red-600 text-white text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+                <span>🧠</span>
+                <span>Castigo del Grinch • Reto Mental</span>
+              </div>
+              <h3 id="mental-penalty-title" class="font-mono-tech text-base sm:text-lg font-extrabold text-amber-300 pt-1">
+                Reto Mental #1
+              </h3>
+            </div>
+
+            <!-- Botón / Tooltip de Pista compacta -->
+            <div class="flex flex-col items-center">
+              <button
+                type="button"
+                id="mental-tip-toggle-btn"
+                onclick="toggleMentalTip()"
+                aria-expanded="false"
+                class="inline-flex items-center gap-1.5 bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/40 text-amber-200 text-[11px] font-semibold px-3 py-1 rounded-full transition-colors cursor-pointer"
+              >
+                <span>💡</span>
+                <span id="mental-tip-btn-label">Ver pista</span>
+              </button>
+              <div
+                id="mental-tip-popover"
+                class="hidden mt-2 w-full bg-stone-950/95 border border-amber-300/45 text-amber-100 text-xs rounded-xl p-3 text-center leading-relaxed shadow-lg animate-fade-in"
+              ></div>
+            </div>
+
+            <p id="mental-penalty-prompt" class="text-xs sm:text-sm text-stone-100 font-medium leading-relaxed text-center"></p>
+
+            <!-- Gráfico opcional (ej. triángulo SVG) -->
+            <div id="mental-penalty-visual" class="hidden flex justify-center py-1"></div>
+
+            <!-- Opciones múltiples del reto mental (3 opciones barajadas) -->
+            <div id="mental-penalty-options" class="space-y-2"></div>
+
+            <!-- Select desplegable del reto mental (ej. las 25 zonas de la capital) -->
+            <form id="mental-penalty-select-form" onsubmit="submitMentalSelectAnswer(event)" class="hidden space-y-2.5">
+              <select
+                id="mental-penalty-select"
+                class="w-full bg-stone-950/95 border-2 border-red-400/50 focus:border-amber-300 focus:outline-none rounded-xl px-4 py-3 text-center font-mono-tech text-sm sm:text-base font-bold text-white transition-colors cursor-pointer"
+              >
+                <option value="">-- Selecciona una zona --</option>
+              </select>
+              <button
+                type="submit"
+                class="w-full bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-stone-950 font-extrabold py-3 px-4 rounded-xl shadow-md transition-all cursor-pointer text-xs sm:text-sm"
+              >
+                Comprobar zona seleccionada
+              </button>
+            </form>
+
+            <!-- Feedback de error dentro del reto mental -->
+            <div id="mental-penalty-feedback" class="hidden bg-black/60 border border-amber-400/50 text-amber-200 text-xs rounded-xl p-2.5 text-center animate-fade-in">
+              ❌ Incorrecto. No puedes volver a la pregunta hasta superar este reto mental. ¡Inténtalo de nuevo!
+            </div>
+
+            <!-- Reloj de castigo de 30 segundos si falla el reto mental -->
+            <div id="mental-lockout-box" class="hidden bg-black/75 border border-red-400/60 rounded-xl p-3.5 text-center space-y-1.5 animate-fade-in">
+              <div class="text-xs font-bold uppercase tracking-wider text-red-300">
+                ⏳ Congelado por el Grinch
+              </div>
+              <div id="mental-lockout-timer" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-amber-300">
+                00:30
+              </div>
+              <p class="text-[11px] text-stone-300">
+                Espera a que termine el castigo para volver a intentar este reto mental.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cierre Paso 3C (5 preguntas completadas) -->
+          <div id="quiz-completed-view" class="hidden bg-emerald-950/90 border-2 border-lime-400 rounded-2xl p-5 text-center space-y-3.5 animate-fade-in">
+            <div class="text-4xl">📜💚</div>
+            <h3 class="font-christmas text-2xl sm:text-3xl text-lime-300">
+              ¡Interrogatorio Superado!
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-100 leading-relaxed">
+              Respondiste las 5 preguntas sobre <strong class="text-amber-300">la Tita</strong>.
+            </p>
+            <button
+              type="button"
+              onclick="scrollToGrinchInstruction()"
+              class="w-full bg-lime-500 hover:bg-lime-400 active:scale-[0.99] text-stone-950 font-extrabold py-3 px-4 rounded-xl shadow-md transition-all cursor-pointer text-xs sm:text-sm flex items-center justify-center gap-2"
+            >
+              <span>↑</span>
+              <span>Solicitud del Grinch</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="text-center">
+      <a href="index.html" class="text-xs text-stone-400 hover:text-lime-300 transition-colors">
+        ← Volver a El Huerto Del Molino
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const POINT_2C_CODE = "TACUAZINES2026";
+    let hasAnimatedGrinchIntro = false;
+    let isTypingGrinchIntro = false;
+    let grinchTypingTimer = null;
+
+    const GRINCH_SPEECH_PARAGRAPHS = [
+      {
+        tokens: [
+          { text: "“Mmmm... has llegado demasiado lejos, pequeña Cindy Lou, y hoy tengo la agenda saturada hasta el tope." },
+          { br: true },
+          { text: "Justo a esta hora debería estar encerrado, luchando a muerte con el profundo odio que me tengo..." },
+          { br: true },
+          { text: "Pero si muevo lo de mi crisis existencial para más noche, todavía tenemos tiempo de jugar un poco más." }
+        ]
+      },
+      {
+        tokens: [
+          { text: "Para este reto tu astucia no bastará: necesitarás la sabiduría de la raíz principal de la familia " },
+          { text: "Juárez", cls: "font-bold text-lime-300" },
+          { text: "." },
+          { br: true },
+          { text: "Corre de vuelta a la " },
+          { text: "V13", cls: "font-bold text-lime-300" },
+          { text: " y busca a " },
+          { text: "la Tita", cls: "font-bold text-lime-300" },
+          { text: " antes de que se me acabe la paciencia..." }
+        ]
+      },
+      {
+        tokens: [
+          { text: "Guarda bien este secreto para cuando termines de interrogarla: solo te soltará lo que buscas si le regalas " },
+          { text: "un nudo suave que une dos ritmos distintos", cls: "font-bold text-amber-300" },
+          { text: "." }
+        ]
+      }
+    ];
+
+    // Banco oficial de 13 preguntas sobre La Tita
+    const TITA_QUESTIONS_POOL = [
+      {
+        id: 1,
+        question: "¿Cuál es la fecha exacta de nacimiento de la Tita?",
+        options: [
+          "28 de agosto de 1943",
+          "28 de agosto de 1945",
+          "18 de agosto de 1943",
+          "28 de septiembre de 1943"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 2,
+        question: "¿En qué trabajaba el papá de la Tita?",
+        options: [
+          "En FEGUA (Ferrocarriles de Guatemala)",
+          "En Telégrafos Nacionales (GUATEL)",
+          "En la Dirección General de Caminos",
+          "En la Aduana Central / Fardos Postales"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 3,
+        question: "¿Qué hermana de la Tita nunca le gustaba hacer oficio y siempre decía que se iba a casar con un millonario?",
+        options: [
+          "Leticia",
+          "Aida",
+          "Irma",
+          "Adolfina"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 4,
+        question: "¿De qué parte de Zacapa eran originarios los papás de la Tita?",
+        options: [
+          "La Reforma, Zacapa",
+          "Estanzuela, Zacapa",
+          "Gualán, Zacapa",
+          "Teculután, Zacapa"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 5,
+        question: "¿En qué colegio estudió la Tita?",
+        options: [
+          "Sagrado Corazón de Jesús de la Zona 1",
+          "Colegio Belga Guatemalteco",
+          "Instituto Normal Central para Señoritas Belén",
+          "Colegio Santa Teresita"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 6,
+        question: "¿En qué iglesia contrajeron matrimonio los abuelitos?",
+        options: [
+          "Iglesia Santo Domingo (Zona 1)",
+          "Iglesia La Merced (Zona 1)",
+          "La Divina Providencia (Zona 8)",
+          "Iglesia San Francisco (Zona 1)"
+        ],
+        correctIndex: 3
+      },
+      {
+        id: 7,
+        question: "Selecciona la empresa donde NO trabajó la Tita:",
+        options: [
+          "Seguros El Roble",
+          "Pan-American Life",
+          "Nylontex",
+          "Colegio Sagrado Corazón de Jesús"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 8,
+        question: "¿Dónde fue el primer lugar donde se vendieron los Helados María?",
+        options: [
+          "18 Calle 16-12, Zona 11",
+          "30 Calle B 7-36, Zona 8",
+          "18 Calle 12-16, Zona 1",
+          "3 Calle 19-43, Zona 2 de Mixco"
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 9,
+        question: "¿Cuál es el nombre de la mamá de la Tita?",
+        options: [
+          "Clara Elisa Cordón",
+          "María Elisa Cordón",
+          "Irma del Rosario Cordón",
+          "Ana Leticia Cordón"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 10,
+        question: "¿Cuál es el nombre del papá de la Tita?",
+        options: [
+          "Julio Guillermo González",
+          "Efraín González",
+          "Efraín de Jesús González",
+          "Guillermo Efraín González"
+        ],
+        correctIndex: 3
+      },
+      {
+        id: 11,
+        question: "¿Cuál es el nombre de la comadre de la Tita?",
+        options: [
+          "Rosa María de López",
+          "Ana María Echeverría",
+          "Ana María López",
+          "María Elena de Estrada"
+        ],
+        correctIndex: 1
+      },
+      {
+        id: 12,
+        question: "¿Cuál es el orden correcto de nacimiento de los hermanos González Cordón?",
+        options: [
+          "1. Jesús, 2. Adolfina, 3. Irma, 4. Aníbal, 5. Leti, 6. Ana María, 7. Aída y 8. Julio",
+          "1. Adolfina, 2. Chus, 3. Irma, 4. Leticia, 5. Aníbal, 6. Aída, 7. Tita y 8. Julio",
+          "1. Fina, 2. Jesús, 3. Aníbal, 4. Leticia, 5. Mimi, 6. Ana María, 7. Aída y 8. Julio",
+          "1. Jesús, 2. Adolfina, 3. Irma, 4. Aníbal, 5. Leticia, 6. Ana María, 7. Aída y 8. Julio"
+        ],
+        correctIndex: 2
+      },
+      {
+        id: 13,
+        question: "¿Quién era el novio de la Tita cuando el Tito la empezó a cortejar?",
+        options: [
+          "Toño Pérez",
+          "Adolfo García",
+          "Marco Antonio Guzmán",
+          "Antonio García"
+        ],
+        correctIndex: 3
+      }
+    ];
+
+    // Pila de 10 Retos Mentales con pista sutil (tooltip) en cada uno
+    const MENTAL_CHALLENGES_POOL = [
+      {
+        id: 1,
+        title: "Reto Mental #1 • Constante Infinita",
+        type: "choice",
+        prompt: "¿Cuáles son los primeros 7 dígitos de Pi (π)?",
+        tip: "Es la razón entre la circunferencia de un círculo y su diámetro. Si lo redondeas a cuatro decimales es 3.1416, ahora recuerda qué viene después.",
+        options: ["3.141592", "3.141529", "3.141952"],
+        correctIndex: 0
+      },
+      {
+        id: 2,
+        title: "Reto Mental #2 • Geometría Triangular",
+        type: "choice",
+        prompt: "Observa los dos ángulos internos del triángulo. ¿Cuánto mide el tercer ángulo (?°)?",
+        tip: "La suma de los tres ángulos internos de cualquier triángulo siempre es 180°.",
+        visualSvg: `
+          <svg viewBox="0 0 240 155" class="w-56 h-36 bg-black/50 border border-white/15 rounded-xl p-2" fill="none">
+            <polygon points="35,130 205,130 135,24" fill="rgba(163, 230, 53, 0.14)" stroke="#a3e635" stroke-width="2.5" stroke-linejoin="round" />
+            <text x="54" y="122" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">48°</text>
+            <text x="158" y="122" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">67°</text>
+            <text x="124" y="54" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">?°</text>
+          </svg>
+        `,
+        options: ["65°", "75°", "55°"],
+        correctIndex: 0
+      },
+      {
+        id: 3,
+        title: "Reto Mental #3 • Química del Grinch",
+        type: "choice",
+        prompt: "Según el laboratorio secreto del Grinch, ¿qué compuesto resulta de la fórmula H₂O + Co + Co?",
+        tip: "No busques en la tabla periódica: léelo en voz alta juntando el nombre del agua con los dos símbolos seguidos.",
+        options: [
+          "Agua de Coco",
+          "Dióxido de Cobalto Hidratado",
+          "Óxido Dicobáltico Acuoso"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 4,
+        title: "Reto Mental #4 • Zonas Fantasma",
+        type: "select",
+        prompt: "Selecciona una de las zonas de la Ciudad de Guatemala (del 1 al 25) que NO existe, aunque por correlación debería existir:",
+        tip: "Tres números saltaron directo hacia municipios vecinos.",
+        totalZones: 25,
+        validNumbers: ["20", "22", "23"],
+        wrongHint: "❌ Esa zona sí existe en la Ciudad de Guatemala. El Grinch te congeló 30 segundos."
+      },
+      {
+        id: 5,
+        title: "Reto Mental #5 • Ecuación de Primer Grado",
+        type: "choice",
+        prompt: "Despeja X en la siguiente ecuación: 3X + 7 = 22",
+        tip: "Recuerda lo básico: lo que está sumando pasa restando, y lo que está multiplicando pasa a dividir.",
+        options: ["X = 5", "X = 7", "X = 9"],
+        correctIndex: 0
+      },
+      {
+        id: 6,
+        title: "Reto Mental #6 • Polígonos",
+        type: "choice",
+        prompt: "¿Cuántas aristas (lados) tiene un dodecágono?",
+        tip: "«Dodecágono» viene del griego «dodeca»; la palabra «docena» viene de esa misma raíz.",
+        options: ["12", "10", "20"],
+        correctIndex: 0
+      },
+      {
+        id: 7,
+        title: "Reto Mental #7 • Serie Alternante",
+        type: "choice",
+        prompt: "Encuentra el siguiente número en esta serie alternante: 2, 10, 4, 20, 6, 30, ___",
+        tip: "Son dos series intercaladas.",
+        options: ["8", "40", "12"],
+        correctIndex: 0
+      },
+      {
+        id: 8,
+        title: "Reto Mental #8 • Pesadilla Geométrica",
+        type: "choice",
+        prompt: "😈 Mala suerte, te acaba de tocar bailar con uno de los retos más feos... el Grinch se ríe mucho, mucho. Sin lápiz ni papel: ¿cuánto mide el ángulo X?",
+        tip: "Solo recuerda que los ángulos opuestos por el vértice son iguales.",
+        visualSvg: `
+          <svg viewBox="0 0 280 215" class="w-64 h-48 bg-black/55 border border-white/15 rounded-xl p-2" fill="none">
+            <!-- Líneas principales de los dos triángulos cruzados y prolongación inferior -->
+            <line x1="25" y1="45" x2="175" y2="20" stroke="#e7e5e4" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="25" y1="45" x2="262" y2="188" stroke="#e7e5e4" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="175" y1="20" x2="36" y2="176" stroke="#e7e5e4" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="36" y1="176" x2="242" y2="176" stroke="#e7e5e4" stroke-width="2.6" stroke-linecap="round" />
+
+            <!-- Arcos de ángulos conocidos -->
+            <path d="M 48 41 A 23 23 0 0 1 44 56" stroke="#a3e635" stroke-width="2" />
+            <path d="M 152 24 A 23 23 0 0 0 160 37" stroke="#a3e635" stroke-width="2" />
+            <path d="M 52 158 A 23 23 0 0 1 59 176" stroke="#a3e635" stroke-width="2" />
+
+            <!-- Arco rojo del ángulo exterior X -->
+            <path d="M 222 176 A 20 20 0 0 0 256 184" stroke="#ef4444" stroke-width="2.6" />
+
+            <!-- Etiquetas de grados -->
+            <text x="53" y="57" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">40°</text>
+            <text x="126" y="42" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">40°</text>
+            <text x="64" y="168" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">50°</text>
+            <text x="234" y="203" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">X</text>
+          </svg>
+        `,
+        options: ["150°", "130°", "140°"],
+        correctIndex: 0
+      },
+      {
+        id: 9,
+        title: "Reto Mental #9 • Exponente Infernal",
+        type: "choice",
+        prompt: "😈 ¡Otro golpe de mala suerte! El Grinch está carcajeándose viendo cómo intentas resolver esto sin lápiz ni papel. ¿Cuánto vale X?",
+        tip: "Escribe el 9 como una potencia de base 3 (3²) e iguala ambos exponentes.",
+        visualSvg: `
+          <div class="w-64 bg-black/55 border border-white/15 rounded-xl px-4 py-4 text-center font-mono-tech select-none">
+            <div class="text-[11px] uppercase tracking-widest text-stone-400 mb-2">Sin lápiz ni papel</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide">
+              3<sup class="text-base sm:text-lg text-lime-300">x<sup class="text-xs">2</sup> - 4</sup> = 9
+            </div>
+            <div class="text-sm sm:text-base font-extrabold text-red-400 mt-2">x = ?</div>
+          </div>
+        `,
+        options: ["±√6", "±√2", "±3"],
+        correctIndex: 0
+      },
+      {
+        id: 10,
+        title: "Reto Mental #10 • El Triángulo del Grinch",
+        type: "choice",
+        prompt: "😈 ¡Te cayó el último castigo hardcore del Grinch! Sin lápiz ni papel: observa los ángulos y encuentra cuánto vale X.",
+        tip: "😈 Naah, tampoco te dará ayuda siempre... jajaja.",
+        visualSvg: `
+          <svg viewBox="0 0 270 215" class="w-64 h-48 bg-black/55 border border-white/15 rounded-xl p-2" fill="none">
+            <!-- Ejes del triángulo rectángulo con prolongación superior y derecha -->
+            <line x1="48" y1="20" x2="48" y2="178" stroke="#e7e5e4" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="48" y1="178" x2="245" y2="178" stroke="#e7e5e4" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="48" y1="68" x2="205" y2="178" stroke="#e7e5e4" stroke-width="2.6" stroke-linecap="round" />
+
+            <!-- Símbolo de ángulo recto (90°) -->
+            <polyline points="48,162 64,162 64,178" stroke="#a3e635" stroke-width="2" />
+
+            <!-- Arco superior exterior (130°) -->
+            <path d="M 48 44 A 24 24 0 0 1 67 81" stroke="#fde047" stroke-width="2.2" />
+            <text x="74" y="64" fill="#fde047" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">130°</text>
+
+            <!-- Arco inferior exterior (5x) -->
+            <path d="M 186 165 A 22 22 0 0 1 227 178" stroke="#ef4444" stroke-width="2.6" />
+            <text x="206" y="156" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">5x</text>
+
+            <!-- Pregunta inferior -->
+            <text x="115" y="204" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">x = ?</text>
+          </svg>
+        `,
+        options: ["28", "26", "32"],
+        correctIndex: 0
+      }
+    ];
+
+    let selectedQuizQuestions = [];
+    let currentQuestionIdx = 0;
+    let remainingMentalChallenges = [];
+    let activeMentalChallenge = null;
+    let mentalLockoutInterval = null;
+    let isMentalLocked = false;
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderFullGrinchSpeech() {
+      const container = document.getElementById("grinch-typed-body");
+      const warningBox = document.getElementById("grinch-warning-box");
+      const btnWithTita = document.getElementById("btn-with-tita");
+      const quizContainer = document.getElementById("tita-quiz-container");
+      if (!container) return;
+
+      container.innerHTML = GRINCH_SPEECH_PARAGRAPHS.map((para) => {
+        const inner = para.tokens
+          .map((tok) => {
+            if (tok.br) return "<br>";
+            if (tok.cls) return `<span class="${tok.cls}">${tok.text}</span>`;
+            return tok.text;
+          })
+          .join("");
+        return `<p>${inner}</p>`;
+      }).join("");
+
+      if (warningBox) warningBox.classList.remove("hidden");
+      if (btnWithTita && (!quizContainer || quizContainer.classList.contains("hidden"))) {
+        btnWithTita.classList.remove("hidden");
+        btnWithTita.classList.add("flex");
+      }
+    }
+
+    function finishGrinchTypingImmediately() {
+      if (!isTypingGrinchIntro) return;
+      clearTimeout(grinchTypingTimer);
+      isTypingGrinchIntro = false;
+      renderFullGrinchSpeech();
+    }
+
+    function startGrinchTypingAnimation() {
+      const container = document.getElementById("grinch-typed-body");
+      const warningBox = document.getElementById("grinch-warning-box");
+      const btnWithTita = document.getElementById("btn-with-tita");
+      if (!container) return;
+
+      if (hasAnimatedGrinchIntro) {
+        renderFullGrinchSpeech();
+        return;
+      }
+
+      hasAnimatedGrinchIntro = true;
+      isTypingGrinchIntro = true;
+      container.innerHTML = "";
+      if (warningBox) warningBox.classList.add("hidden");
+      if (btnWithTita) {
+        btnWithTita.classList.add("hidden");
+        btnWithTita.classList.remove("flex");
+      }
+
+      let pIdx = 0;
+      let tIdx = 0;
+      let charIdx = 0;
+      let currentP = null;
+      let currentSpan = null;
+
+      function step() {
+        if (!isTypingGrinchIntro) return;
+
+        if (pIdx >= GRINCH_SPEECH_PARAGRAPHS.length) {
+          if (currentP) currentP.classList.remove("typing-cursor");
+          isTypingGrinchIntro = false;
+          setTimeout(() => {
+            if (warningBox) warningBox.classList.remove("hidden");
+            if (btnWithTita) {
+              btnWithTita.classList.remove("hidden");
+              btnWithTita.classList.add("flex");
+            }
+          }, 260);
+          return;
+        }
+
+        const para = GRINCH_SPEECH_PARAGRAPHS[pIdx];
+        if (!currentP) {
+          if (container.lastElementChild) {
+            container.lastElementChild.classList.remove("typing-cursor");
+          }
+          currentP = document.createElement("p");
+          currentP.classList.add("typing-cursor");
+          container.appendChild(currentP);
+        }
+
+        const token = para.tokens[tIdx];
+        if (token.br) {
+          currentP.appendChild(document.createElement("br"));
+          tIdx++;
+          charIdx = 0;
+          currentSpan = null;
+          if (tIdx >= para.tokens.length) {
+            pIdx++;
+            tIdx = 0;
+            currentP = null;
+            grinchTypingTimer = setTimeout(step, 280);
+          } else {
+            grinchTypingTimer = setTimeout(step, 180);
+          }
+          return;
+        }
+
+        if (!currentSpan) {
+          currentSpan = document.createElement("span");
+          if (token.cls) currentSpan.className = token.cls;
+          currentP.appendChild(currentSpan);
+        }
+
+        const ch = token.text[charIdx];
+        currentSpan.textContent += ch;
+        charIdx++;
+
+        let delay = 22;
+        if (ch === "." || ch === "!" || ch === "?") delay = 140;
+        else if (ch === "," || ch === ":") delay = 85;
+
+        if (charIdx >= token.text.length) {
+          tIdx++;
+          charIdx = 0;
+          currentSpan = null;
+          if (tIdx >= para.tokens.length) {
+            pIdx++;
+            tIdx = 0;
+            currentP = null;
+            delay = 320;
+          }
+        }
+
+        grinchTypingTimer = setTimeout(step, delay);
+      }
+
+      step();
+    }
+
+    function handleCode2CSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById("code-2c-input");
+      const errorBox = document.getElementById("code-2c-error");
+      const unlockedBox = document.getElementById("step-3-unlocked-box");
+      const cleanValue = input.value.replace(/\s+/g, "").toUpperCase();
+
+      if (cleanValue === POINT_2C_CODE) {
+        errorBox.classList.add("hidden");
+        const wasHidden = unlockedBox.classList.contains("hidden");
+        unlockedBox.classList.remove("hidden");
+        if (wasHidden) {
+          startGrinchTypingAnimation();
+        }
+        unlockedBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        unlockedBox.classList.add("hidden");
+        errorBox.classList.remove("hidden");
+      }
+    }
+
+    function handleWithTitaClick() {
+      const btnWithTita = document.getElementById("btn-with-tita");
+      const quizContainer = document.getElementById("tita-quiz-container");
+      if (!quizContainer) return;
+
+      selectedQuizQuestions = shuffleArray(TITA_QUESTIONS_POOL)
+        .slice(0, 5)
+        .map((q) => {
+          const taggedOptions = q.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.correctIndex
+          }));
+          return {
+            question: q.question,
+            options: shuffleArray(taggedOptions)
+          };
+        });
+
+      currentQuestionIdx = 0;
+      remainingMentalChallenges = shuffleArray(MENTAL_CHALLENGES_POOL);
+      activeMentalChallenge = null;
+
+      if (btnWithTita) {
+        btnWithTita.classList.add("hidden");
+        btnWithTita.classList.remove("flex");
+      }
+
+      document.getElementById("quiz-completed-view").classList.add("hidden");
+      document.getElementById("quiz-math-penalty-view").classList.add("hidden");
+      document.getElementById("quiz-question-view").classList.remove("hidden");
+      quizContainer.classList.remove("hidden");
+
+      renderCurrentQuestion();
+      quizContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderCurrentQuestion() {
+      const current = selectedQuizQuestions[currentQuestionIdx];
+      if (!current) return;
+
+      // Barajar las opciones en orden aleatorio cada vez que se presenta la pregunta
+      current.options = shuffleArray(current.options);
+
+      document.getElementById("quiz-progress-label").textContent = `Pregunta ${currentQuestionIdx + 1} de 5`;
+      const dotsContainer = document.getElementById("quiz-dots");
+      if (dotsContainer) {
+        dotsContainer.innerHTML = Array.from({ length: 5 }, (_, i) => {
+          if (i < currentQuestionIdx) {
+            return `<span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span>`;
+          }
+          if (i === currentQuestionIdx) {
+            return `<span class="w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-amber-300/40"></span>`;
+          }
+          return `<span class="w-2.5 h-2.5 rounded-full bg-stone-700"></span>`;
+        }).join("");
+      }
+
+      document.getElementById("quiz-question-text").textContent = current.question;
+
+      const optionsList = document.getElementById("quiz-options-list");
+      const letters = ["A", "B", "C", "D"];
+
+      optionsList.innerHTML = current.options
+        .map(
+          (opt, idx) => `
+          <button
+            type="button"
+            onclick="submitQuizAnswer(${idx})"
+            class="w-full text-left bg-stone-900/90 hover:bg-stone-800 border border-stone-700 hover:border-lime-400/70 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-stone-100 transition-all cursor-pointer flex items-center gap-3 active:scale-[0.99]"
+          >
+            <span class="w-6 h-6 rounded-lg bg-stone-800 border border-stone-600 text-lime-300 font-mono-tech text-xs font-bold flex items-center justify-center shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="leading-snug">${opt.text}</span>
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    function submitQuizAnswer(optionIdx) {
+      const current = selectedQuizQuestions[currentQuestionIdx];
+      if (!current) return;
+
+      const chosen = current.options[optionIdx];
+      if (!chosen) return;
+
+      if (chosen.isCorrect) {
+        currentQuestionIdx++;
+        if (currentQuestionIdx >= selectedQuizQuestions.length) {
+          document.getElementById("quiz-progress-label").textContent = "5 de 5 Completadas";
+          const dotsContainer = document.getElementById("quiz-dots");
+          if (dotsContainer) {
+            dotsContainer.innerHTML = Array.from({ length: 5 }, () => `<span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span>`).join("");
+          }
+          document.getElementById("quiz-question-view").classList.add("hidden");
+          document.getElementById("quiz-math-penalty-view").classList.add("hidden");
+          document.getElementById("quiz-completed-view").classList.remove("hidden");
+        } else {
+          renderCurrentQuestion();
+        }
+      } else {
+        triggerMathPenalty();
+      }
+    }
+
+    function triggerMathPenalty() {
+      if (remainingMentalChallenges.length === 0) {
+        remainingMentalChallenges = shuffleArray(MENTAL_CHALLENGES_POOL);
+      }
+
+      const rawChallenge = remainingMentalChallenges.pop();
+      activeMentalChallenge = {
+        ...rawChallenge,
+        shuffledOptions: rawChallenge.options
+          ? shuffleArray(
+              rawChallenge.options.map((text, idx) => ({
+                text,
+                isCorrect: idx === rawChallenge.correctIndex
+              }))
+            )
+          : []
+      };
+
+      clearMentalLockout();
+      document.getElementById("quiz-question-view").classList.add("hidden");
+      document.getElementById("quiz-math-penalty-view").classList.remove("hidden");
+      renderActiveMentalChallenge();
+    }
+
+    function toggleMentalTip() {
+      const popover = document.getElementById("mental-tip-popover");
+      const btn = document.getElementById("mental-tip-toggle-btn");
+      const label = document.getElementById("mental-tip-btn-label");
+      if (!popover || !btn) return;
+
+      const isHidden = popover.classList.contains("hidden");
+      if (isHidden) {
+        popover.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        if (label) label.textContent = "Ocultar pista";
+      } else {
+        popover.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+        if (label) label.textContent = "Ver pista";
+      }
+    }
+
+    function renderActiveMentalChallenge() {
+      if (!activeMentalChallenge) return;
+
+      document.getElementById("mental-penalty-title").textContent = activeMentalChallenge.title;
+      document.getElementById("mental-penalty-prompt").textContent = activeMentalChallenge.prompt;
+
+      const tipPopover = document.getElementById("mental-tip-popover");
+      const tipBtn = document.getElementById("mental-tip-toggle-btn");
+      const tipLabel = document.getElementById("mental-tip-btn-label");
+      if (tipPopover) {
+        tipPopover.textContent = `💡 ${activeMentalChallenge.tip || "Piensa con calma antes de responder."}`;
+        tipPopover.classList.add("hidden");
+      }
+      if (tipBtn) tipBtn.setAttribute("aria-expanded", "false");
+      if (tipLabel) tipLabel.textContent = "Ver pista";
+
+      const visualBox = document.getElementById("mental-penalty-visual");
+      const optionsBox = document.getElementById("mental-penalty-options");
+      const selectForm = document.getElementById("mental-penalty-select-form");
+      const zoneSelect = document.getElementById("mental-penalty-select");
+      const feedbackBox = document.getElementById("mental-penalty-feedback");
+      const lockoutBox = document.getElementById("mental-lockout-box");
+
+      feedbackBox.classList.add("hidden");
+      if (lockoutBox) lockoutBox.classList.add("hidden");
+
+      if (activeMentalChallenge.visualSvg) {
+        visualBox.innerHTML = activeMentalChallenge.visualSvg;
+        visualBox.classList.remove("hidden");
+      } else {
+        visualBox.innerHTML = "";
+        visualBox.classList.add("hidden");
+      }
+
+      if (activeMentalChallenge.type === "choice") {
+        selectForm.classList.add("hidden");
+        optionsBox.classList.remove("hidden");
+        const letters = ["A", "B", "C"];
+        optionsBox.innerHTML = activeMentalChallenge.shuffledOptions
+          .map(
+            (opt, idx) => `
+            <button
+              type="button"
+              onclick="submitMentalChoiceAnswer(${idx})"
+              class="w-full text-left bg-black/55 hover:bg-black/80 border border-red-400/40 hover:border-amber-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white transition-all cursor-pointer flex items-center gap-3 active:scale-[0.99]"
+            >
+              <span class="w-6 h-6 rounded-lg bg-red-900/70 border border-red-400/50 text-amber-300 font-mono-tech text-xs font-bold flex items-center justify-center shrink-0">
+                ${letters[idx]}
+              </span>
+              <span class="leading-snug">${opt.text}</span>
+            </button>
+          `
+          )
+          .join("");
+      } else {
+        optionsBox.classList.add("hidden");
+        optionsBox.innerHTML = "";
+        selectForm.classList.remove("hidden");
+
+        const total = activeMentalChallenge.totalZones || 25;
+        let optionsHtml = `<option value="">-- Selecciona una zona (1 a ${total}) --</option>`;
+        for (let z = 1; z <= total; z++) {
+          optionsHtml += `<option value="${z}">Zona ${z}</option>`;
+        }
+        zoneSelect.innerHTML = optionsHtml;
+        zoneSelect.disabled = false;
+        zoneSelect.value = "";
+
+        const submitBtn = selectForm.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("opacity-45", "cursor-not-allowed");
+        }
+      }
+    }
+
+    function clearMentalLockout() {
+      if (mentalLockoutInterval) {
+        clearInterval(mentalLockoutInterval);
+        mentalLockoutInterval = null;
+      }
+      isMentalLocked = false;
+      const lockoutBox = document.getElementById("mental-lockout-box");
+      if (lockoutBox) lockoutBox.classList.add("hidden");
+    }
+
+    function startMentalLockout(seconds = 30) {
+      clearMentalLockout();
+      isMentalLocked = true;
+
+      const lockoutBox = document.getElementById("mental-lockout-box");
+      const timerEl = document.getElementById("mental-lockout-timer");
+      const optionsBox = document.getElementById("mental-penalty-options");
+      const selectForm = document.getElementById("mental-penalty-select-form");
+      const zoneSelect = document.getElementById("mental-penalty-select");
+      const submitBtn = selectForm ? selectForm.querySelector('button[type="submit"]') : null;
+
+      if (optionsBox) {
+        optionsBox.querySelectorAll("button").forEach((btn) => {
+          btn.disabled = true;
+          btn.classList.add("opacity-45", "cursor-not-allowed");
+        });
+      }
+      if (zoneSelect) zoneSelect.disabled = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-45", "cursor-not-allowed");
+      }
+
+      let remaining = seconds;
+      if (timerEl) timerEl.textContent = `00:${remaining < 10 ? "0" : ""}${remaining}`;
+      if (lockoutBox) lockoutBox.classList.remove("hidden");
+
+      mentalLockoutInterval = setInterval(() => {
+        remaining--;
+        if (timerEl) {
+          timerEl.textContent = `00:${remaining < 10 ? "0" : ""}${Math.max(0, remaining)}`;
+        }
+
+        if (remaining <= 0) {
+          clearMentalLockout();
+          const feedbackBox = document.getElementById("mental-penalty-feedback");
+          if (activeMentalChallenge && activeMentalChallenge.type === "choice") {
+            activeMentalChallenge.shuffledOptions = shuffleArray(activeMentalChallenge.shuffledOptions);
+            renderActiveMentalChallenge();
+            if (feedbackBox) {
+              feedbackBox.textContent = "⏳ Tiempo cumplido. Ya puedes volver a intentar el reto mental.";
+              feedbackBox.classList.remove("hidden");
+            }
+          } else {
+            if (zoneSelect) {
+              zoneSelect.disabled = false;
+              zoneSelect.value = "";
+            }
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-45", "cursor-not-allowed");
+            }
+            if (feedbackBox) {
+              feedbackBox.textContent = "⏳ Tiempo cumplido. Elige otra zona de la lista.";
+              feedbackBox.classList.remove("hidden");
+            }
+          }
+        }
+      }, 1000);
+    }
+
+    function submitMentalChoiceAnswer(optionIdx) {
+      if (!activeMentalChallenge || isMentalLocked) return;
+      const chosen = activeMentalChallenge.shuffledOptions[optionIdx];
+      if (!chosen) return;
+
+      if (chosen.isCorrect) {
+        clearMentalLockout();
+        resolveMathPenalty();
+      } else {
+        const feedbackBox = document.getElementById("mental-penalty-feedback");
+        feedbackBox.textContent = "❌ Incorrecto. El Grinch te congeló 30 segundos por fallar el reto mental.";
+        feedbackBox.classList.remove("hidden");
+        startMentalLockout(30);
+      }
+    }
+
+    function submitMentalSelectAnswer(event) {
+      event.preventDefault();
+      if (!activeMentalChallenge || isMentalLocked) return;
+
+      const zoneSelect = document.getElementById("mental-penalty-select");
+      const feedbackBox = document.getElementById("mental-penalty-feedback");
+      const selectedZone = (zoneSelect.value || "").trim();
+
+      if (!selectedZone) {
+        feedbackBox.textContent = "⚠️ Selecciona primero una zona de la lista.";
+        feedbackBox.classList.remove("hidden");
+        return;
+      }
+
+      if (activeMentalChallenge.validNumbers.includes(selectedZone)) {
+        clearMentalLockout();
+        resolveMathPenalty();
+      } else {
+        feedbackBox.textContent =
+          activeMentalChallenge.wrongHint ||
+          "❌ Esa zona sí existe. El Grinch te congeló 30 segundos.";
+        feedbackBox.classList.remove("hidden");
+        startMentalLockout(30);
+      }
+    }
+
+    function resolveMathPenalty() {
+      clearMentalLockout();
+      activeMentalChallenge = null;
+      const current = selectedQuizQuestions[currentQuestionIdx];
+      if (current) {
+        current.options = shuffleArray(current.options);
+      }
+      document.getElementById("quiz-math-penalty-view").classList.add("hidden");
+      document.getElementById("quiz-question-view").classList.remove("hidden");
+      renderCurrentQuestion();
+    }
+
+    function scrollToGrinchInstruction() {
+      const msgBox = document.getElementById("grinch-tita-message");
+      if (!msgBox) return;
+      msgBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      msgBox.classList.add("ring-2", "ring-lime-400", "bg-black/75");
+      setTimeout(() => {
+        msgBox.classList.remove("ring-2", "ring-lime-400", "bg-black/75");
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
