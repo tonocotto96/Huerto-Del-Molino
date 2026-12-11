@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Onda Verde 108.9 - Reto Navideño 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-christmas {
+      font-family: 'Mountains of Christmas', cursive;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(132, 204, 22, 0.14); }
+      50% { box-shadow: 0 0 30px rgba(132, 204, 22, 0.28); }
+    }
+    .radio-glow {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#06160d] via-[#0b2617] to-[#19070b] text-stone-100 antialiased selection:bg-lime-400 selection:text-stone-950">
+
+  <!-- =====================================================================
+       CONFIGURACIÓN RÁPIDA DEL ORGANIZADOR
+       ===================================================================== -->
+  <script>
+    // Reemplaza con tu correo real donde recibirás al ganador
+    const ORGANIZER_EMAIL = "[tu-correo@gmail.com]";
+    const WINNING_SUBJECT = "EL GRINCH NO PUDO CONMIGO 2026";
+    const SECRET_RADIO_CODE = "TRINEOVERDE26";
+  </script>
+
+  <div class="max-w-md mx-auto px-4 py-6 sm:py-10 flex flex-col gap-6">
+
+    <!-- Encabezado Temático -->
+    <header class="text-center space-y-2">
+      <div class="inline-flex items-center gap-2 bg-red-950/80 border border-red-500/40 text-red-300 text-[11px] font-mono-tech uppercase tracking-widest px-3.5 py-1 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+        <span>Señal Interceptada</span>
+      </div>
+      <h1 class="font-christmas text-3xl sm:text-5xl text-lime-400 tracking-wide drop-shadow">
+        La Onda Verde 108.9
+      </h1>
+    </header>
+
+    <!-- =====================================================================
+         MÓDULO 1: REPRODUCTOR DE RADIO CON MENÚ OCULTO (⋮)
+         ===================================================================== -->
+    <section class="bg-[#0e1b14]/95 border border-stone-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl radio-glow relative">
+      
+      <!-- Encabezado del reproductor estilo app nativa -->
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div
+          id="ghost-tap-trigger"
+          onclick="handleGhostTap()"
+          class="flex items-center gap-3 min-w-0 select-none group"
+        >
+          <div id="radio-icon-box" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-lime-500/20 to-emerald-900/40 border border-lime-500/30 flex items-center justify-center text-xl shrink-0 transition-transform duration-150">
+            📻
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-bold text-white truncate">
+                108.9 FM
+              </h2>
+              <!-- 3 LEDs reactivos (ocultos hasta decodificar las 3 señales RDS en 0.5x) -->
+              <div id="tap-leds-container" class="hidden items-center gap-1 shrink-0 animate-fade-in" aria-hidden="true">
+                <span id="tap-led-1" class="w-2 h-2 rounded-full bg-stone-700 border border-stone-600 transition-all duration-200"></span>
+                <span id="tap-led-2" class="w-2 h-2 rounded-full bg-stone-700 border border-stone-600 transition-all duration-200"></span>
+                <span id="tap-led-3" class="w-2 h-2 rounded-full bg-stone-700 border border-stone-600 transition-all duration-200"></span>
+              </div>
+            </div>
+            <p class="text-xs text-stone-400 truncate">
+              La Onda Verde • Monte Crumpit
+            </p>
+          </div>
+        </div>
+
+        <!-- Botón discreto de tres puntos verticales (⋮) -->
+        <div class="relative shrink-0">
+          <button
+            type="button"
+            id="menu-dots-btn"
+            onclick="toggleSpeedMenu(event)"
+            aria-label="Opciones de reproducción"
+            aria-expanded="false"
+            class="w-9 h-9 rounded-full flex items-center justify-center text-stone-400 hover:text-white hover:bg-white/10 active:bg-white/15 transition-colors cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2" />
+              <circle cx="12" cy="12" r="2" />
+              <circle cx="12" cy="19" r="2" />
+            </svg>
+          </button>
+
+          <!-- Menú desplegable discreto de velocidad -->
+          <div
+            id="speed-dropdown"
+            class="hidden absolute right-0 mt-1.5 w-52 bg-stone-900 border border-stone-700 rounded-2xl shadow-2xl py-2 z-30 animate-fade-in"
+          >
+            <div class="px-3.5 py-1.5 border-b border-stone-800 text-[11px] font-semibold text-stone-400">
+              Velocidad de reproducción
+            </div>
+            <button
+              type="button"
+              id="opt-1"
+              onclick="selectSpeed(1.0)"
+              class="speed-option w-full px-3.5 py-2.5 text-left text-xs font-medium flex items-center justify-between text-lime-400 bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <span>1.0x (Normal)</span>
+              <span class="check-mark">✓</span>
+            </button>
+            <button
+              type="button"
+              id="opt-0.75"
+              onclick="selectSpeed(0.75)"
+              class="speed-option w-full px-3.5 py-2.5 text-left text-xs font-medium flex items-center justify-between text-stone-300 hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <span>0.75x</span>
+              <span class="check-mark hidden">✓</span>
+            </button>
+            <button
+              type="button"
+              id="opt-0.5"
+              onclick="selectSpeed(0.5)"
+              class="speed-option w-full px-3.5 py-2.5 text-left text-xs font-medium flex items-center justify-between text-stone-300 hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <span>0.5x</span>
+              <span class="check-mark hidden">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualizador de onda y barra de progreso -->
+      <div class="bg-[#060d09] border border-stone-800 rounded-2xl p-3.5 mb-4">
+        <div class="w-full h-24 rounded-xl bg-black/50 overflow-hidden mb-3">
+          <canvas id="visualizer-canvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Barra de progreso completamente limpia (SIN marcas ni indicadores) -->
+        <div class="space-y-1.5">
+          <div class="w-full h-2 bg-stone-800 rounded-full overflow-hidden">
+            <div id="progress-fill" class="h-full bg-lime-400 w-0 transition-all duration-100 rounded-full"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono-tech text-stone-400">
+            <span id="current-time">00:00</span>
+            <span id="total-time">00:24</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles principales: Play/Pause y Reiniciar -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          id="btn-play"
+          onclick="togglePlayPause()"
+          class="flex-1 bg-lime-500 hover:bg-lime-400 active:scale-[0.98] text-stone-950 font-extrabold py-3.5 px-4 rounded-2xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 text-sm"
+        >
+          <span id="play-icon">▶</span>
+          <span id="play-label">Sintonizar Radio</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="restartRadio()"
+          aria-label="Reiniciar pista"
+          class="bg-stone-800 hover:bg-stone-700 active:scale-[0.98] text-stone-200 border border-stone-700 font-semibold py-3.5 px-4 rounded-2xl transition-all cursor-pointer text-sm"
+        >
+          ↺
+        </button>
+      </div>
+
+      <p class="text-[11px] text-center text-stone-500 mt-3 select-none">
+        🔊 Sube el volumen de tu teléfono para escuchar la señal.
+      </p>
+      <p id="three-tap-hint" class="hidden text-[11px] text-center text-stone-500 italic mt-1 select-none animate-fade-in">
+        ¿Sin salida? Golpea tres veces la señal.
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         MÓDULO 2: VALIDACIÓN DEL CÓDIGO DE DESBLOQUEO FINAL (OCULTO HASTA 3 TAPS)
+         ===================================================================== -->
+    <section id="code-verification-section" class="hidden bg-black/50 backdrop-blur-md border border-stone-800 rounded-3xl p-5 sm:p-6 shadow-xl animate-fade-in">
+      <form onsubmit="verifySecretCode(event)" class="space-y-3">
+        <label for="secret-code-input" class="block text-xs font-bold uppercase tracking-wider text-stone-300">
+          Código de desbloqueo final
+        </label>
+        <input
+          type="text"
+          id="secret-code-input"
+          autocomplete="off"
+          placeholder="Ingresa el código..."
+          class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-600 transition-colors"
+        />
+
+        <!-- Mensaje de error -->
+        <div id="code-error-box" class="hidden bg-red-950/80 border border-red-500/50 text-red-200 text-xs sm:text-sm rounded-xl p-3 text-center animate-fade-in">
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition-all cursor-pointer text-sm sm:text-base flex items-center justify-center gap-2"
+        >
+          <span>Desbloquear Meta Final</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- =====================================================================
+         MÓDULO 3: PANTALLA FINAL DE VICTORIA Y CORREO
+         ===================================================================== -->
+    <section id="final-victory-section" class="hidden bg-gradient-to-b from-[#112e1d] to-[#1a0b10] border-2 border-lime-400 rounded-3xl p-6 sm:p-8 shadow-[0_0_50px_rgba(132,204,22,0.3)] animate-fade-in">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 bg-lime-400 text-stone-950 text-xs font-extrabold uppercase tracking-widest px-4 py-1 rounded-full mb-4">
+          <span>🏆</span>
+          <span>¡Código Verificado!</span>
+        </div>
+        <div class="text-5xl mb-3">💚🎄</div>
+        <h2 class="font-christmas text-3xl sm:text-4xl text-lime-300 leading-tight mb-2">
+          ¡Maldición! Mi corazón acaba de crecer tres tallas...
+        </h2>
+        <p class="text-sm text-stone-200 leading-relaxed">
+          Descifraste mi transmisión saboteada y llegaste al final del <strong>Reto Navideño del Grinch 2026</strong>. ¡El primero en enviar el correo gana!
+        </p>
+      </div>
+
+      <!-- Datos exactos para el correo ganador -->
+      <div class="bg-black/50 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-4">
+        
+        <!-- Correo destinatario con botón Copiar -->
+        <div>
+          <span class="block text-[11px] font-mono-tech uppercase text-stone-400 mb-1">Enviar correo a:</span>
+          <div class="flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5">
+            <span id="display-email" class="font-mono-tech text-xs sm:text-sm text-lime-300 font-bold break-all">
+              [tu-correo@gmail.com]
+            </span>
+            <button
+              type="button"
+              onclick="copyFieldText('display-email', this)"
+              class="shrink-0 bg-lime-500 hover:bg-lime-400 text-stone-950 text-xs font-extrabold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+            >
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Asunto exacto con botón Copiar -->
+        <div>
+          <span class="block text-[11px] font-mono-tech uppercase text-stone-400 mb-1">Asunto exacto:</span>
+          <div class="flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5">
+            <span id="display-subject" class="font-mono-tech text-xs sm:text-sm text-white font-bold break-words">
+              EL GRINCH NO PUDO CONMIGO 2026
+            </span>
+            <button
+              type="button"
+              onclick="copyFieldText('display-subject', this)"
+              class="shrink-0 bg-lime-500 hover:bg-lime-400 text-stone-950 text-xs font-extrabold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+            >
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-stone-300 bg-white/5 border border-amber-400/25 rounded-xl p-3 leading-relaxed">
+          📸 <strong>Requisito obligatorio:</strong> Abre tu app de correo, pega ambos datos, escribe tu nombre y <strong>adjunta una selfie navideña</strong> para validar tu victoria.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       MOTOR DE AUDIO (WEB AUDIO API + CLIPS MP3 REALES + VISUALIZADOR)
+       ===================================================================== -->
+  <script>
+    // Lógica de "tap fantasma" (solo habilitado tras decodificar las 3 señales RDS en 0.5x)
+    let isSlowModeDiscovered = false;
+    let ghostTapCount = 0;
+    let ghostTapTimer = null;
+
+    function updateTapLeds(count) {
+      for (let i = 1; i <= 3; i++) {
+        const led = document.getElementById(`tap-led-${i}`);
+        if (!led) continue;
+        if (i <= count) {
+          led.classList.remove("bg-stone-700", "border-stone-600");
+          led.classList.add("bg-lime-400", "border-lime-300", "shadow-[0_0_8px_#a3e635]");
+        } else {
+          led.classList.remove("bg-lime-400", "border-lime-300", "shadow-[0_0_8px_#a3e635]");
+          led.classList.add("bg-stone-700", "border-stone-600");
+        }
+      }
+    }
+
+    function handleGhostTap() {
+      if (!isSlowModeDiscovered) return;
+
+      const codeSection = document.getElementById("code-verification-section");
+      const victorySection = document.getElementById("final-victory-section");
+      if (!codeSection.classList.contains("hidden") || !victorySection.classList.contains("hidden")) {
+        return;
+      }
+
+      ghostTapCount++;
+      updateTapLeds(ghostTapCount);
+      clearTimeout(ghostTapTimer);
+
+      const iconBox = document.getElementById("radio-icon-box");
+      if (iconBox) {
+        iconBox.classList.add("scale-110", "border-lime-400");
+        setTimeout(() => iconBox.classList.remove("scale-110", "border-lime-400"), 160);
+      }
+
+      if (ghostTapCount >= 3) {
+        setTimeout(() => {
+          codeSection.classList.remove("hidden");
+          codeSection.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => document.getElementById("secret-code-input").focus(), 300);
+        }, 180);
+      } else {
+        ghostTapTimer = setTimeout(() => {
+          ghostTapCount = 0;
+          updateTapLeds(0);
+        }, 1800);
+      }
+    }
+
+    // Estado del reproductor y audio
+    let audioCtx = null;
+    let isPlaying = false;
+    let playbackSpeed = 1.0; // 1.0, 0.75, 0.5
+    let elapsedTime = 0;
+    const loopDuration = 24; // 24 segundos por ciclo
+    let lastFrameTime = null;
+    let animFrameId = null;
+    let nextNoteIndex = 0;
+    let noteTimer = 0;
+    let staticBurstTimers = [];
+
+    // Archivos de audio reales en la misma carpeta que el HTML (soporta .m4a y .mp3)
+    const CLUE_AUDIO_CANDIDATES = [
+      ["pista1.m4a", "pista1.mp3"],
+      ["pista2.m4a", "pista2.mp3"],
+      ["pista3.m4a", "pista3.mp3"]
+    ];
+    const rawAudioBuffers = [null, null, null];
+    const decodedAudioBuffers = [null, null, null];
+    let activeClueSource = null;
+
+    // Precargar los 3 audios (.m4a o .mp3) en memoria al abrir la página
+    function preloadClueAudioFiles() {
+      CLUE_AUDIO_CANDIDATES.forEach((candidates, idx) => {
+        const tryLoad = (candidateIdx) => {
+          if (candidateIdx >= candidates.length) return;
+          fetch(candidates[candidateIdx])
+            .then(res => {
+              if (!res.ok) throw new Error("No encontrado");
+              return res.arrayBuffer();
+            })
+            .then(arrayBuf => {
+              rawAudioBuffers[idx] = arrayBuf;
+              if (audioCtx) {
+                decodeSingleClueBuffer(idx);
+              }
+            })
+            .catch(() => tryLoad(candidateIdx + 1));
+        };
+        tryLoad(0);
+      });
+    }
+
+    function decodeSingleClueBuffer(idx) {
+      if (!audioCtx || !rawAudioBuffers[idx] || decodedAudioBuffers[idx]) return;
+      audioCtx.decodeAudioData(rawAudioBuffers[idx].slice(0))
+        .then(audioBuf => {
+          decodedAudioBuffers[idx] = audioBuf;
+        })
+        .catch(() => {});
+    }
+
+    function decodeAllClueBuffers() {
+      for (let i = 0; i < CLUE_AUDIO_CANDIDATES.length; i++) {
+        decodeSingleClueBuffer(i);
+      }
+    }
+
+    // Melodía navideña ("Jingle Bells")
+    const JINGLE_BELLS = [
+      { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.56 },
+      { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.56 },
+      { f: 329.63, d: 0.28 }, { f: 392.00, d: 0.28 }, { f: 261.63, d: 0.42 }, { f: 293.66, d: 0.14 },
+      { f: 329.63, d: 0.90 }, { f: 0, d: 0.22 },
+      { f: 349.23, d: 0.28 }, { f: 349.23, d: 0.28 }, { f: 349.23, d: 0.42 }, { f: 349.23, d: 0.14 },
+      { f: 349.23, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 },
+      { f: 329.63, d: 0.28 }, { f: 293.66, d: 0.28 }, { f: 293.66, d: 0.28 }, { f: 329.63, d: 0.28 },
+      { f: 293.66, d: 0.56 }, { f: 392.00, d: 0.56 }
+    ];
+
+    // Las 3 interferencias ocultas conectadas a pista1.mp3 (Trineo), pista2.mp3 (Verde) y pista3.mp3 (26)
+    const INTERFERENCES = [
+      {
+        triggerTime: 4.0,
+        endTime: 6.6,
+        fileIndex: 0,
+        triggered: false,
+        heardInSlowMode: false
+      },
+      {
+        triggerTime: 11.0,
+        endTime: 13.6,
+        fileIndex: 1,
+        triggered: false,
+        heardInSlowMode: false
+      },
+      {
+        triggerTime: 18.0,
+        endTime: 20.6,
+        fileIndex: 2,
+        triggered: false,
+        heardInSlowMode: false
+      }
+    ];
+
+    // Inicializar visualizador, textos y precarga de audios al cargar
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("display-email").textContent = ORGANIZER_EMAIL;
+      document.getElementById("display-subject").textContent = WINNING_SUBJECT;
+      resizeVisualizer();
+      drawIdleWave();
+      preloadClueAudioFiles();
+    });
+
+    window.addEventListener("resize", () => {
+      resizeVisualizer();
+      if (!isPlaying) drawIdleWave();
+    });
+
+    // Cerrar menú desplegable si tocan fuera de él
+    document.addEventListener("click", (e) => {
+      const dropdown = document.getElementById("speed-dropdown");
+      const btn = document.getElementById("menu-dots-btn");
+      if (dropdown && !dropdown.classList.contains("hidden") && !dropdown.contains(e.target) && !btn.contains(e.target)) {
+        dropdown.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    function toggleSpeedMenu(event) {
+      event.stopPropagation();
+      const dropdown = document.getElementById("speed-dropdown");
+      const btn = document.getElementById("menu-dots-btn");
+      const isHidden = dropdown.classList.contains("hidden");
+      if (isHidden) {
+        dropdown.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        dropdown.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function selectSpeed(speed) {
+      playbackSpeed = speed;
+
+      // Actualizar palomita (✓) en el menú
+      document.querySelectorAll(".speed-option").forEach(el => {
+        el.classList.remove("text-lime-400", "bg-white/5");
+        el.classList.add("text-stone-300");
+        const check = el.querySelector(".check-mark");
+        if (check) check.classList.add("hidden");
+      });
+
+      const activeOpt = document.getElementById(`opt-${speed}`);
+      if (activeOpt) {
+        activeOpt.classList.remove("text-stone-300");
+        activeOpt.classList.add("text-lime-400", "bg-white/5");
+        const check = activeOpt.querySelector(".check-mark");
+        if (check) check.classList.remove("hidden");
+      }
+
+      // Cerrar menú
+      const dropdown = document.getElementById("speed-dropdown");
+      const btn = document.getElementById("menu-dots-btn");
+      dropdown.classList.add("hidden");
+      btn.setAttribute("aria-expanded", "false");
+
+      // Pausar y reiniciar el reproductor a 00:00 automáticamente
+      pauseAndResetRadio();
+    }
+
+    function revealThreeTapClue() {
+      if (isSlowModeDiscovered) return;
+      isSlowModeDiscovered = true;
+
+      const leds = document.getElementById("tap-leds-container");
+      const hint = document.getElementById("three-tap-hint");
+      const trigger = document.getElementById("ghost-tap-trigger");
+
+      if (leds) {
+        leds.classList.remove("hidden");
+        leds.classList.add("flex");
+      }
+      if (hint) {
+        hint.classList.remove("hidden");
+      }
+      if (trigger) {
+        trigger.classList.add("cursor-pointer");
+      }
+    }
+
+    function pauseAndResetRadio() {
+      pauseRadio();
+      elapsedTime = 0;
+      nextNoteIndex = 0;
+      noteTimer = 0;
+      INTERFERENCES.forEach(item => {
+        item.triggered = false;
+        item.heardInSlowMode = false;
+      });
+      updateTimeUI();
+      drawIdleWave();
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      decodeAllClueBuffers();
+    }
+
+    function clearStaticTimers() {
+      staticBurstTimers.forEach(id => clearTimeout(id));
+      staticBurstTimers = [];
+    }
+
+    function stopActiveClueSource() {
+      if (activeClueSource) {
+        try {
+          activeClueSource.stop();
+          activeClueSource.disconnect();
+        } catch (e) {}
+        activeClueSource = null;
+      }
+    }
+
+    function playNote(freq, durationSec) {
+      if (!audioCtx || freq <= 0) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq * (playbackSpeed === 0.5 ? 0.85 : 1.0), now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.92);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + durationSec);
+    }
+
+    function playStaticBurst(durationSec, volume = 0.09) {
+      if (!audioCtx) return;
+      const bufferSize = Math.floor(audioCtx.sampleRate * durationSec);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * volume;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1700;
+      filter.Q.value = 1.4;
+
+      noise.connect(filter);
+      filter.connect(audioCtx.destination);
+      noise.start();
+    }
+
+    function playClueClip(fileIndex, rate, gainValue) {
+      if (!audioCtx) return;
+      const buffer = decodedAudioBuffers[fileIndex];
+      if (!buffer) return;
+
+      stopActiveClueSource();
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.playbackRate.value = rate;
+
+      const gainNode = audioCtx.createGain();
+      gainNode.gain.setValueAtTime(gainValue, audioCtx.currentTime);
+
+      source.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      source.onended = () => {
+        if (activeClueSource === source) {
+          activeClueSource = null;
+        }
+      };
+
+      activeClueSource = source;
+      source.start(0);
+    }
+
+    function triggerClueAudio(item) {
+      clearStaticTimers();
+
+      if (playbackSpeed === 1.0) {
+        // En 1.0x: voz ultra-acelerada y aguda (2.85x) + estática FM encima (incomprensible)
+        playStaticBurst(0.35, 0.12);
+        playClueClip(item.fileIndex, 2.85, 0.95);
+        staticBurstTimers.push(setTimeout(() => playStaticBurst(0.30, 0.11), 220));
+        staticBurstTimers.push(setTimeout(() => playStaticBurst(0.28, 0.10), 520));
+      } else if (playbackSpeed === 0.75) {
+        // En 0.75x: voz rápida (1.75x) con ligera estática (sugiere que hay voz escondida)
+        playStaticBurst(0.22, 0.06);
+        playClueClip(item.fileIndex, 1.75, 1.15);
+      } else {
+        // En 0.5x: velocidad natural/pausada (0.92x), cero estática y volumen reforzado
+        playClueClip(item.fileIndex, 0.92, 1.65);
+      }
+    }
+
+    function togglePlayPause() {
+      ensureAudioContext();
+      if (isPlaying) {
+        pauseRadio();
+      } else {
+        playRadio();
+      }
+    }
+
+    function playRadio() {
+      isPlaying = true;
+      lastFrameTime = performance.now();
+      document.getElementById("play-icon").textContent = "⏸";
+      document.getElementById("play-label").textContent = "Pausar Radio";
+      animFrameId = requestAnimationFrame(updateAudioLoop);
+    }
+
+    function pauseRadio() {
+      isPlaying = false;
+      clearStaticTimers();
+      stopActiveClueSource();
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+      }
+      document.getElementById("play-icon").textContent = "▶";
+      document.getElementById("play-label").textContent = "Sintonizar Radio";
+      drawIdleWave();
+    }
+
+    function restartRadio() {
+      ensureAudioContext();
+      pauseAndResetRadio();
+      playRadio();
+    }
+
+    function updateAudioLoop(now) {
+      if (!isPlaying) return;
+
+      const deltaSec = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+
+      elapsedTime += deltaSec * playbackSpeed;
+
+      // Reiniciar ciclo al llegar a 24s
+      if (elapsedTime >= loopDuration) {
+        elapsedTime = 0;
+        nextNoteIndex = 0;
+        noteTimer = 0;
+        INTERFERENCES.forEach(item => {
+          item.triggered = false;
+        });
+      }
+
+      // Verificar si estamos en alguno de los 3 puntos ocultos
+      let activeInterference = null;
+      for (const item of INTERFERENCES) {
+        if (elapsedTime >= item.triggerTime && elapsedTime <= item.endTime) {
+          activeInterference = item;
+          if (!item.triggered) {
+            item.triggered = true;
+            if (playbackSpeed === 0.5) {
+              item.heardInSlowMode = true;
+            }
+            triggerClueAudio(item);
+          }
+          break;
+        }
+      }
+
+      // Activar los 3 LEDs y la pista oculta solo después de que pasen las 3 interrupciones en 0.5x
+      if (
+        !isSlowModeDiscovered &&
+        playbackSpeed === 0.5 &&
+        INTERFERENCES.every(i => i.heardInSlowMode) &&
+        elapsedTime > INTERFERENCES[INTERFERENCES.length - 1].endTime
+      ) {
+        revealThreeTapClue();
+      }
+
+      // Tocar notas del villancico solo fuera de la ventana de interferencia
+      noteTimer -= deltaSec * playbackSpeed;
+      if (noteTimer <= 0 && !activeInterference) {
+        const note = JINGLE_BELLS[nextNoteIndex];
+        playNote(note.f, note.d / playbackSpeed);
+        noteTimer = note.d;
+        nextNoteIndex = (nextNoteIndex + 1) % JINGLE_BELLS.length;
+      }
+
+      updateTimeUI();
+      drawLiveWave(Boolean(activeInterference));
+
+      animFrameId = requestAnimationFrame(updateAudioLoop);
+    }
+
+    function updateTimeUI() {
+      const sec = Math.floor(elapsedTime);
+      const formatted = `00:${sec < 10 ? "0" : ""}${sec}`;
+      document.getElementById("current-time").textContent = formatted;
+      const pct = Math.min(100, (elapsedTime / loopDuration) * 100);
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    // Visualizador de ondas (compatible con todos los navegadores Android/iOS)
+    function resizeVisualizer() {
+      const canvas = document.getElementById("visualizer-canvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * (window.devicePixelRatio || 1)));
+      canvas.height = Math.max(1, Math.floor(rect.height * (window.devicePixelRatio || 1)));
+    }
+
+    function drawIdleWave() {
+      const canvas = document.getElementById("visualizer-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "#3f6212";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+    }
+
+    function drawLiveWave(isInterference) {
+      const canvas = document.getElementById("visualizer-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const bars = 34;
+      const barWidth = (w / bars) * 0.6;
+      const gap = (w / bars) * 0.4;
+
+      for (let i = 0; i < bars; i++) {
+        let amp;
+        if (isInterference) {
+          amp = 0.25 + Math.random() * 0.72;
+          ctx.fillStyle = "#ef4444";
+        } else {
+          const wave = Math.sin(elapsedTime * 7 * playbackSpeed + i * 0.45);
+          amp = 0.16 + Math.abs(wave) * 0.46;
+          ctx.fillStyle = "#a3e635";
+        }
+
+        const barHeight = h * amp;
+        const x = i * (barWidth + gap) + gap / 2;
+        const y = (h - barHeight) / 2;
+
+        ctx.fillRect(x, y, barWidth, barHeight);
+      }
+    }
+
+    // =====================================================================
+    // VALIDACIÓN DEL CÓDIGO FINAL Y COPIA DE DATOS
+    // =====================================================================
+    function verifySecretCode(event) {
+      event.preventDefault();
+      const input = document.getElementById("secret-code-input");
+      const errorBox = document.getElementById("code-error-box");
+      const typed = input.value.trim().toUpperCase();
+
+      if (typed === SECRET_RADIO_CODE) {
+        errorBox.classList.add("hidden");
+        pauseRadio();
+        document.getElementById("code-verification-section").classList.add("hidden");
+        const victorySection = document.getElementById("final-victory-section");
+        victorySection.classList.remove("hidden");
+        victorySection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        errorBox.textContent = "❌ Código incorrecto. Escucha con atención las 3 señales de La Onda Verde 108.9.";
+        errorBox.classList.remove("hidden");
+        input.focus();
+      }
+    }
+
+    function copyFieldText(elementId, btnEl) {
+      const text = document.getElementById(elementId).textContent.trim();
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+
+      const originalLabel = btnEl.textContent;
+      btnEl.textContent = "¡Copiado!";
+      btnEl.classList.remove("bg-lime-500", "hover:bg-lime-400");
+      btnEl.classList.add("bg-white", "text-stone-950");
+
+      setTimeout(() => {
+        btnEl.textContent = originalLabel;
+        btnEl.classList.remove("bg-white");
+        btnEl.classList.add("bg-lime-500", "hover:bg-lime-400");
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
