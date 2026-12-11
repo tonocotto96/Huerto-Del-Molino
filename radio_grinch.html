@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>La Onda Verde 108.9 - Reto Navideño 2026</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
@@ -38,14 +36,10 @@
 </head>
 <body class="min-h-screen bg-gradient-to-b from-[#06160d] via-[#0b2617] to-[#19070b] text-stone-100 antialiased selection:bg-lime-400 selection:text-stone-950">
 
-  <!-- =====================================================================
-       CONFIGURACIÓN RÁPIDA DEL ORGANIZADOR
-       ===================================================================== -->
+  <!-- Configuración rápida del organizador -->
   <script>
-    // Reemplaza con tu correo real donde recibirás al ganador
     const ORGANIZER_EMAIL = "[tu-correo@gmail.com]";
     const WINNING_SUBJECT = "EL GRINCH NO PUDO CONMIGO 2026";
-    // Firma numérica oculta del código final (evita mostrar la respuesta en el código)
     const SECRET_CODE_SIGNATURE = [559, 558, 536, 552, 538, 713, 651, 573, 661, 544, 724, 588, 613];
 
     function isValidSecretCode(candidate) {
@@ -71,12 +65,9 @@
       </h1>
     </header>
 
-    <!-- =====================================================================
-         MÓDULO 1: REPRODUCTOR DE RADIO CON MENÚ OCULTO (⋮)
-         ===================================================================== -->
+    <!-- Módulo 1: Reproductor de Radio con Menú Oculto (⋮) -->
     <section class="bg-[#0e1b14]/95 border border-stone-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl radio-glow relative">
-      
-      <!-- Encabezado del reproductor estilo app nativa -->
+
       <div class="flex items-start justify-between gap-3 mb-4">
         <div
           id="ghost-tap-trigger"
@@ -91,7 +82,7 @@
               <h2 class="text-sm sm:text-base font-bold text-white truncate">
                 108.9 FM
               </h2>
-              <!-- 3 LEDs reactivos (ocultos hasta decodificar las 3 señales RDS en 0.5x) -->
+              <!-- 3 LEDs reactivos -->
               <div id="tap-leds-container" class="hidden items-center gap-1 shrink-0 animate-fade-in" aria-hidden="true">
                 <span id="tap-led-1" class="w-2 h-2 rounded-full bg-stone-700 border border-stone-600 transition-all duration-200"></span>
                 <span id="tap-led-2" class="w-2 h-2 rounded-full bg-stone-700 border border-stone-600 transition-all duration-200"></span>
@@ -104,7 +95,7 @@
           </div>
         </div>
 
-        <!-- Botón discreto de tres puntos verticales (⋮) -->
+        <!-- Botón de tres puntos verticales (⋮) -->
         <div class="relative shrink-0">
           <button
             type="button"
@@ -121,7 +112,7 @@
             </svg>
           </button>
 
-          <!-- Menú desplegable discreto de velocidad -->
+          <!-- Menú desplegable de velocidad -->
           <div
             id="speed-dropdown"
             class="hidden absolute right-0 mt-1.5 w-52 bg-stone-900 border border-stone-700 rounded-2xl shadow-2xl py-2 z-30 animate-fade-in"
@@ -166,7 +157,6 @@
           <canvas id="visualizer-canvas" class="w-full h-full block"></canvas>
         </div>
 
-        <!-- Barra de progreso completamente limpia (SIN marcas ni indicadores) -->
         <div class="space-y-1.5">
           <div class="w-full h-2 bg-stone-800 rounded-full overflow-hidden">
             <div id="progress-fill" class="h-full bg-lime-400 w-0 transition-all duration-100 rounded-full"></div>
@@ -178,7 +168,7 @@
         </div>
       </div>
 
-      <!-- Controles principales: Play/Pause y Reiniciar -->
+      <!-- Controles principales -->
       <div class="flex items-center gap-3">
         <button
           type="button"
@@ -208,29 +198,23 @@
       </p>
     </section>
 
-    <!-- =====================================================================
-         MÓDULO 2: VALIDACIÓN DEL CÓDIGO DE DESBLOQUEO FINAL (OCULTO HASTA 3 TAPS)
-         ===================================================================== -->
+    <!-- Módulo 2: Validación del Código Final -->
     <section id="code-verification-section" class="hidden bg-black/50 backdrop-blur-md border border-stone-800 rounded-3xl p-5 sm:p-6 shadow-xl animate-fade-in">
       <form onsubmit="verifySecretCode(event)" class="space-y-3">
         <div>
           <label for="secret-code-input" class="block text-xs font-bold uppercase tracking-wider text-stone-300">
             Código de desbloqueo final
           </label>
-          <p class="text-xs text-stone-400 mt-1">
-            Coloca las tres pistas juntas del audio (sin espacios) para continuar.
-          </p>
         </div>
         <input
           type="text"
           id="secret-code-input"
           autocomplete="off"
           oninput="sanitizeCodeInput(this)"
-          placeholder="Escribe las 3 pistas juntas..."
+          placeholder="INGRESA EL CODIGO"
           class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-600 transition-colors"
         />
 
-        <!-- Mensaje de error -->
         <div id="code-error-box" class="hidden bg-red-950/80 border border-red-500/50 text-red-200 text-xs sm:text-sm rounded-xl p-3 text-center animate-fade-in">
         </div>
 
@@ -243,9 +227,7 @@
       </form>
     </section>
 
-    <!-- =====================================================================
-         MÓDULO 3: PANTALLA FINAL DE VICTORIA Y CORREO
-         ===================================================================== -->
+    <!-- Módulo 3: Pantalla Final de Victoria y Correo -->
     <section id="final-victory-section" class="hidden bg-gradient-to-b from-[#112e1d] to-[#1a0b10] border-2 border-lime-400 rounded-3xl p-6 sm:p-8 shadow-[0_0_50px_rgba(132,204,22,0.3)] animate-fade-in">
       <div class="text-center mb-6">
         <div class="inline-flex items-center gap-2 bg-lime-400 text-stone-950 text-xs font-extrabold uppercase tracking-widest px-4 py-1 rounded-full mb-4">
@@ -261,10 +243,7 @@
         </p>
       </div>
 
-      <!-- Datos exactos para el correo ganador -->
       <div class="bg-black/50 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-4">
-        
-        <!-- Correo destinatario con botón Copiar -->
         <div>
           <span class="block text-[11px] font-mono-tech uppercase text-stone-400 mb-1">Enviar correo a:</span>
           <div class="flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5">
@@ -281,7 +260,6 @@
           </div>
         </div>
 
-        <!-- Asunto exacto con botón Copiar -->
         <div>
           <span class="block text-[11px] font-mono-tech uppercase text-stone-400 mb-1">Asunto exacto:</span>
           <div class="flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5">
@@ -306,14 +284,12 @@
 
   </div>
 
-  <!-- =====================================================================
-       MOTOR DE AUDIO (WEB AUDIO API + CLIPS MP3 REALES + VISUALIZADOR)
-       ===================================================================== -->
+  <!-- Motor de Audio y Lógica -->
   <script>
-    // Lógica de "tap fantasma" (solo habilitado tras decodificar las 3 señales RDS en 0.5x)
     let isSlowModeDiscovered = false;
     let ghostTapCount = 0;
     let ghostTapTimer = null;
+    let threeTapHintTimer = null;
 
     function updateTapLeds(count) {
       for (let i = 1; i <= 3; i++) {
@@ -362,19 +338,17 @@
       }
     }
 
-    // Estado del reproductor y audio
     let audioCtx = null;
     let isPlaying = false;
-    let playbackSpeed = 1.0; // 1.0, 0.75, 0.5
+    let playbackSpeed = 1.0;
     let elapsedTime = 0;
-    const loopDuration = 24; // 24 segundos por ciclo
+    const loopDuration = 24;
     let lastFrameTime = null;
     let animFrameId = null;
     let nextNoteIndex = 0;
     let noteTimer = 0;
     let staticBurstTimers = [];
 
-    // Archivos de audio reales en la misma carpeta que el HTML (soporta .m4a y .mp3)
     const CLUE_AUDIO_CANDIDATES = [
       ["pista1.m4a", "pista1.mp3"],
       ["pista2.m4a", "pista2.mp3"],
@@ -384,7 +358,6 @@
     const decodedAudioBuffers = [null, null, null];
     let activeClueSource = null;
 
-    // Precargar los 3 audios (.m4a o .mp3) en memoria al abrir la página
     function preloadClueAudioFiles() {
       CLUE_AUDIO_CANDIDATES.forEach((candidates, idx) => {
         const tryLoad = (candidateIdx) => {
@@ -421,7 +394,6 @@
       }
     }
 
-    // Melodía navideña ("Jingle Bells")
     const JINGLE_BELLS = [
       { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.56 },
       { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.56 },
@@ -433,32 +405,12 @@
       { f: 293.66, d: 0.56 }, { f: 392.00, d: 0.56 }
     ];
 
-    // Las 3 interferencias ocultas conectadas a los 3 clips de audio
     const INTERFERENCES = [
-      {
-        triggerTime: 4.0,
-        endTime: 6.6,
-        fileIndex: 0,
-        triggered: false,
-        heardInSlowMode: false
-      },
-      {
-        triggerTime: 11.0,
-        endTime: 13.6,
-        fileIndex: 1,
-        triggered: false,
-        heardInSlowMode: false
-      },
-      {
-        triggerTime: 18.0,
-        endTime: 20.6,
-        fileIndex: 2,
-        triggered: false,
-        heardInSlowMode: false
-      }
+      { triggerTime: 4.0, endTime: 6.6, fileIndex: 0, triggered: false, heardInSlowMode: false },
+      { triggerTime: 11.0, endTime: 13.6, fileIndex: 1, triggered: false, heardInSlowMode: false },
+      { triggerTime: 18.0, endTime: 20.6, fileIndex: 2, triggered: false, heardInSlowMode: false }
     ];
 
-    // Inicializar visualizador, textos y precarga de audios al cargar
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("display-email").textContent = ORGANIZER_EMAIL;
       document.getElementById("display-subject").textContent = WINNING_SUBJECT;
@@ -472,7 +424,6 @@
       if (!isPlaying) drawIdleWave();
     });
 
-    // Cerrar menú desplegable si tocan fuera de él
     document.addEventListener("click", (e) => {
       const dropdown = document.getElementById("speed-dropdown");
       const btn = document.getElementById("menu-dots-btn");
@@ -499,7 +450,6 @@
     function selectSpeed(speed) {
       playbackSpeed = speed;
 
-      // Actualizar palomita (✓) en el menú
       document.querySelectorAll(".speed-option").forEach(el => {
         el.classList.remove("text-lime-400", "bg-white/5");
         el.classList.add("text-stone-300");
@@ -515,13 +465,11 @@
         if (check) check.classList.remove("hidden");
       }
 
-      // Cerrar menú
       const dropdown = document.getElementById("speed-dropdown");
       const btn = document.getElementById("menu-dots-btn");
       dropdown.classList.add("hidden");
       btn.setAttribute("aria-expanded", "false");
 
-      // Pausar y reiniciar el reproductor a 00:00 automáticamente
       pauseAndResetRadio();
     }
 
@@ -537,15 +485,19 @@
         leds.classList.remove("hidden");
         leds.classList.add("flex");
       }
-      if (hint) {
-        hint.classList.remove("hidden");
-      }
       if (trigger) {
         trigger.classList.add("cursor-pointer");
+      }
+      if (hint) {
+        clearTimeout(threeTapHintTimer);
+        threeTapHintTimer = setTimeout(() => {
+          hint.classList.remove("hidden");
+        }, 3000);
       }
     }
 
     function pauseAndResetRadio() {
+      clearTimeout(threeTapHintTimer);
       pauseRadio();
       elapsedTime = 0;
       nextNoteIndex = 0;
@@ -559,14 +511,18 @@
     }
 
     function ensureAudioContext() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      decodeAllClueBuffers();
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        decodeAllClueBuffers();
+      } catch (e) {}
     }
 
     function clearStaticTimers() {
@@ -586,46 +542,49 @@
 
     function playNote(freq, durationSec) {
       if (!audioCtx || freq <= 0) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
 
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq * (playbackSpeed === 0.5 ? 0.85 : 1.0), now);
 
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq * (playbackSpeed === 0.5 ? 0.85 : 1.0), now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.92);
 
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.92);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
 
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start(now);
-      osc.stop(now + durationSec);
+        osc.start(now);
+        osc.stop(now + durationSec);
+      } catch (e) {}
     }
 
     function playStaticBurst(durationSec, volume = 0.09) {
       if (!audioCtx) return;
-      const bufferSize = Math.floor(audioCtx.sampleRate * durationSec);
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
+      try {
+        const bufferSize = Math.floor(audioCtx.sampleRate * durationSec);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
 
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * volume;
-      }
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * volume;
+        }
 
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
 
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = 1700;
-      filter.Q.value = 1.4;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1700;
+        filter.Q.value = 1.4;
 
-      noise.connect(filter);
-      filter.connect(audioCtx.destination);
-      noise.start();
+        noise.connect(filter);
+        filter.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {}
     }
 
     function playClueClip(fileIndex, rate, gainValue) {
@@ -633,43 +592,41 @@
       const buffer = decodedAudioBuffers[fileIndex];
       if (!buffer) return;
 
-      stopActiveClueSource();
+      try {
+        stopActiveClueSource();
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.playbackRate.value = rate;
 
-      const source = audioCtx.createBufferSource();
-      source.buffer = buffer;
-      source.playbackRate.value = rate;
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.setValueAtTime(gainValue, audioCtx.currentTime);
 
-      const gainNode = audioCtx.createGain();
-      gainNode.gain.setValueAtTime(gainValue, audioCtx.currentTime);
+        source.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
 
-      source.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
+        source.onended = () => {
+          if (activeClueSource === source) {
+            activeClueSource = null;
+          }
+        };
 
-      source.onended = () => {
-        if (activeClueSource === source) {
-          activeClueSource = null;
-        }
-      };
-
-      activeClueSource = source;
-      source.start(0);
+        activeClueSource = source;
+        source.start(0);
+      } catch (e) {}
     }
 
     function triggerClueAudio(item) {
       clearStaticTimers();
 
       if (playbackSpeed === 1.0) {
-        // En 1.0x: voz ultra-acelerada y aguda (2.85x) + estática FM encima (incomprensible)
         playStaticBurst(0.35, 0.12);
         playClueClip(item.fileIndex, 2.85, 0.95);
         staticBurstTimers.push(setTimeout(() => playStaticBurst(0.30, 0.11), 220));
         staticBurstTimers.push(setTimeout(() => playStaticBurst(0.28, 0.10), 520));
       } else if (playbackSpeed === 0.75) {
-        // En 0.75x: voz rápida (1.75x) con ligera estática (sugiere que hay voz escondida)
         playStaticBurst(0.22, 0.06);
         playClueClip(item.fileIndex, 1.75, 1.15);
       } else {
-        // En 0.5x: velocidad natural/pausada (0.92x), cero estática y volumen reforzado
         playClueClip(item.fileIndex, 0.92, 1.65);
       }
     }
@@ -717,7 +674,6 @@
 
       elapsedTime += deltaSec * playbackSpeed;
 
-      // Reiniciar ciclo al llegar a 24s
       if (elapsedTime >= loopDuration) {
         elapsedTime = 0;
         nextNoteIndex = 0;
@@ -727,7 +683,6 @@
         });
       }
 
-      // Verificar si estamos en alguno de los 3 puntos ocultos
       let activeInterference = null;
       for (const item of INTERFERENCES) {
         if (elapsedTime >= item.triggerTime && elapsedTime <= item.endTime) {
@@ -743,7 +698,6 @@
         }
       }
 
-      // Activar los 3 LEDs y la pista oculta después de que pasen las 3 interrupciones en 0.75x o 0.5x
       if (
         !isSlowModeDiscovered &&
         playbackSpeed <= 0.75 &&
@@ -753,7 +707,6 @@
         revealThreeTapClue();
       }
 
-      // Tocar notas del villancico solo fuera de la ventana de interferencia
       noteTimer -= deltaSec * playbackSpeed;
       if (noteTimer <= 0 && !activeInterference) {
         const note = JINGLE_BELLS[nextNoteIndex];
@@ -776,7 +729,6 @@
       document.getElementById("progress-fill").style.width = `${pct}%`;
     }
 
-    // Visualizador de ondas (compatible con todos los navegadores Android/iOS)
     function resizeVisualizer() {
       const canvas = document.getElementById("visualizer-canvas");
       if (!canvas) return;
@@ -833,9 +785,6 @@
       }
     }
 
-    // =====================================================================
-    // VALIDACIÓN DEL CÓDIGO FINAL Y COPIA DE DATOS
-    // =====================================================================
     function sanitizeCodeInput(inputEl) {
       inputEl.value = inputEl.value.replace(/\s+/g, "");
     }
@@ -854,7 +803,7 @@
         victorySection.classList.remove("hidden");
         victorySection.scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
-        errorBox.textContent = "❌ Código incorrecto. Escucha con atención las 3 pistas en velocidad 0.5x y escríbelas juntas sin espacios.";
+        errorBox.textContent = "❌ Código incorrecto. Escucha con atención las 3 pistas en velocidad 0.75x o 0.5x y escríbelas juntas sin espacios.";
         errorBox.classList.remove("hidden");
       }
     }
@@ -883,7 +832,6 @@
           }, 1800);
         }
       } catch (err) {
-        // Silenciar si el navegador bloquea el acceso al portapapeles
       } finally {
         document.body.removeChild(tempArea);
       }
