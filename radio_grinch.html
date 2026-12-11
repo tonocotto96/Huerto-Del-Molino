@@ -734,7 +734,7 @@
           activeInterference = item;
           if (!item.triggered) {
             item.triggered = true;
-            if (playbackSpeed === 0.5) {
+            if (playbackSpeed <= 0.75) {
               item.heardInSlowMode = true;
             }
             triggerClueAudio(item);
@@ -743,10 +743,10 @@
         }
       }
 
-      // Activar los 3 LEDs y la pista oculta solo después de que pasen las 3 interrupciones en 0.5x
+      // Activar los 3 LEDs y la pista oculta después de que pasen las 3 interrupciones en 0.75x o 0.5x
       if (
         !isSlowModeDiscovered &&
-        playbackSpeed === 0.5 &&
+        playbackSpeed <= 0.75 &&
         INTERFERENCES.every(i => i.heardInSlowMode) &&
         elapsedTime > INTERFERENCES[INTERFERENCES.length - 1].endTime
       ) {
