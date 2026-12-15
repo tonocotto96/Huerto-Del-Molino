@@ -450,7 +450,7 @@
           />
         </div>
 
-        <div class="relative">
+        <div id="footer-settings-wrapper" class="relative hidden">
         <button
           type="button"
           id="footer-settings-btn"
@@ -635,9 +635,11 @@
       const introBox = document.getElementById("header-intro-box");
       const acceptBox = document.getElementById("accept-challenge-box");
       const riddleSection = document.getElementById("riddle-2a-section");
+      const settingsWrapper = document.getElementById("footer-settings-wrapper");
       if (step1Tag) step1Tag.classList.add("hidden");
       if (introBox) introBox.classList.add("hidden");
       if (acceptBox) acceptBox.classList.add("hidden");
+      if (settingsWrapper) settingsWrapper.classList.remove("hidden");
       if (riddleSection) {
         riddleSection.classList.remove("hidden");
         riddleSection.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1811,10 +1813,12 @@
       const codeInput = document.getElementById("code-2c-input");
       const collapsedBar = document.getElementById("step-2-collapsed-bar");
       const unlockedBox = document.getElementById("step-3-unlocked-box");
+      const settingsWrapper = document.getElementById("footer-settings-wrapper");
 
       if (step1Tag) step1Tag.classList.add("hidden");
       if (introBox) introBox.classList.add("hidden");
       if (acceptBox) acceptBox.classList.add("hidden");
+      if (settingsWrapper) settingsWrapper.classList.remove("hidden");
 
       if (savedStep === "step2a") {
         if (riddleSection) riddleSection.classList.remove("hidden");
