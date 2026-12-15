@@ -9,13 +9,16 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
     }
     .font-christmas {
       font-family: 'Mountains of Christmas', cursive;
+    }
+    .font-story {
+      font-family: 'Lora', serif;
     }
     .font-mono-tech {
       font-family: 'JetBrains Mono', monospace;
@@ -55,9 +58,10 @@
     const WINNING_SUBJECT = "EL GRINCH NO PUDO CONMIGO 2026";
     const RADIO_ENTRY_PHRASE = "CHAPINAENNUEVAYOL";
     const SECRET_RADIO_CODE = "TRINEOVERDE26";
+    const REPORT_TARGET_EMAIL = "carloscotto@galileo.edu";
   </script>
 
-  <div class="max-w-md mx-auto px-4 py-6 sm:py-10 flex flex-col gap-6">
+  <div class="max-w-lg mx-auto px-4 py-6 sm:py-10 flex flex-col gap-6">
 
     <!-- Encabezado Temático -->
     <header class="text-center space-y-2">
@@ -65,7 +69,7 @@
         <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
         <span>Señal Interceptada</span>
       </div>
-      <h1 class="font-christmas text-3xl sm:text-5xl text-lime-400 tracking-wide drop-shadow">
+      <h1 class="font-christmas text-4xl sm:text-5xl text-lime-400 leading-snug tracking-wide drop-shadow">
         La Onda Verde 108.9
       </h1>
     </header>
@@ -82,14 +86,14 @@
         <span class="text-xl" aria-hidden="true">📞🎄</span>
       </div>
 
-      <blockquote class="bg-black/50 border-l-4 border-amber-400 rounded-2xl p-4 text-xs sm:text-sm text-stone-100 leading-relaxed space-y-2.5">
+      <blockquote class="bg-black/50 border-l-4 border-amber-400 rounded-2xl p-4 font-story text-[15px] sm:text-lg text-stone-100 leading-relaxed space-y-3">
         <p>
-          “<strong class="text-lime-300">¡Transmisión encriptada!</strong> Si quieres llegar al último reto de esta jornada, tendrás que dar con alguien muy especial: una mente brillante que desafió al Grinch, no tardó ni un suspiro en hackear su señal, y guarda en secreto la clave final.
+          <strong class="text-lime-300">¡Transmisión encriptada!</strong> Si quieres llegar al último reto de esta jornada, tendrás que dar con alguien muy especial: una mente brillante que desafió al Grinch, no tardó ni un suspiro en hackear su señal, y guarda en secreto la clave final.
         </p>
         <p>
-          Rastrea su morada en esta coordenada y si el punto exacto te deja en nada, <strong class="text-amber-300">mira las moradas</strong> hasta dar con quien buscabas:”
+          Rastrea su morada en esta coordenada y si el punto exacto te deja en nada, <strong class="text-amber-300">mira las moradas</strong> hasta dar con quien buscabas:
         </p>
-        <div class="bg-stone-950/90 border border-stone-700 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2">
+        <div id="gate-coord-box" class="bg-stone-950/90 border border-stone-700 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 font-sans">
           <span class="font-mono-tech text-sm sm:text-base font-extrabold text-lime-300 tracking-wide">
             📍 <span id="gate-coord-text" class="select-all">40.75634, -73.33431</span>
           </span>
@@ -102,7 +106,7 @@
           </button>
         </div>
         <p class="text-stone-300">
-          ¿Adivinaste ya? <strong>¡Corre a marcarle sin esperar!</strong> Deséale una muy Feliz Navidad, pídele la frase secreta y prométele que compartirás el premio... <em class="text-amber-200">aunque no sea verdad JAJA</em> 🎄✨.”
+          ¿Adivinaste ya? <strong>¡Corre a marcarle sin esperar!</strong> Deséale una muy Feliz Navidad, pídele la frase secreta y prométele que compartirás el premio... <em class="text-amber-200">aunque no sea verdad JAJA</em> 🎄✨.
         </p>
       </blockquote>
 
@@ -117,7 +121,7 @@
             autocomplete="off"
             oninput="this.value = this.value.replace(/\s+/g, '')"
             placeholder="INGRESA LA CLAVE"
-            class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-600 transition-colors"
+            class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-400 transition-colors"
           />
         </div>
 
@@ -203,20 +207,11 @@
             </button>
             <button
               type="button"
-              id="opt-0.75"
-              onclick="selectSpeed(0.75)"
-              class="speed-option w-full px-3.5 py-2.5 text-left text-xs font-medium flex items-center justify-between text-stone-300 hover:bg-white/10 transition-colors cursor-pointer"
-            >
-              <span>0.75x</span>
-              <span class="check-mark hidden">✓</span>
-            </button>
-            <button
-              type="button"
               id="opt-0.5"
               onclick="selectSpeed(0.5)"
               class="speed-option w-full px-3.5 py-2.5 text-left text-xs font-medium flex items-center justify-between text-stone-300 hover:bg-white/10 transition-colors cursor-pointer"
             >
-              <span>0.5x</span>
+              <span>0.5x (Lento)</span>
               <span class="check-mark hidden">✓</span>
             </button>
           </div>
@@ -229,10 +224,24 @@
           <canvas id="visualizer-canvas" class="w-full h-full block"></canvas>
         </div>
 
-        <!-- Barra de progreso completamente limpia (SIN marcas ni indicadores) -->
+        <!-- Barra de progreso interactiva (SIN marcas ni indicadores) -->
         <div class="space-y-1.5">
-          <div class="w-full h-2 bg-stone-800 rounded-full overflow-hidden">
-            <div id="progress-fill" class="h-full bg-lime-400 w-0 transition-all duration-100 rounded-full"></div>
+          <div
+            id="progress-track"
+            role="slider"
+            aria-label="Posición de la transmisión"
+            aria-valuemin="0"
+            aria-valuemax="24"
+            aria-valuenow="0"
+            class="relative w-full py-2 -my-2 cursor-pointer touch-none select-none group"
+          >
+            <div class="w-full h-2 bg-stone-800 rounded-full overflow-hidden">
+              <div id="progress-fill" class="h-full bg-lime-400 w-0 rounded-full"></div>
+            </div>
+            <div
+              id="progress-thumb"
+              class="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-lime-300 border-2 border-stone-950 shadow-md transition-transform group-hover:scale-125 pointer-events-none"
+            ></div>
           </div>
           <div class="flex items-center justify-between text-[11px] font-mono-tech text-stone-400">
             <span id="current-time">00:00</span>
@@ -241,8 +250,8 @@
         </div>
       </div>
 
-      <!-- Controles principales: Play/Pause y Reiniciar -->
-      <div class="flex items-center gap-3">
+      <!-- Controles principales: Play/Pause, Reversa y Reiniciar -->
+      <div class="flex items-center gap-2.5">
         <button
           type="button"
           id="btn-play"
@@ -251,6 +260,18 @@
         >
           <span id="play-icon">▶</span>
           <span id="play-label">Sintonizar Radio</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-reverse"
+          onclick="toggleReverseMode()"
+          aria-pressed="false"
+          aria-label="Invertir señal"
+          title="Invertir señal"
+          class="bg-stone-800 hover:bg-stone-700 active:scale-[0.98] text-stone-200 border border-stone-700 font-semibold py-3.5 px-4 rounded-2xl transition-all cursor-pointer text-sm"
+        >
+          ⇄
         </button>
 
         <button
@@ -284,7 +305,7 @@
           id="secret-code-input"
           autocomplete="off"
           placeholder="Ingresa el código..."
-          class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-600 transition-colors"
+          class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-400 transition-colors"
         />
 
         <!-- Mensaje de error -->
@@ -313,7 +334,7 @@
         <h2 class="font-christmas text-3xl sm:text-4xl text-lime-300 leading-tight mb-2">
           ¡Maldición! Mi corazón acaba de crecer tres tallas...
         </h2>
-        <p class="text-sm text-stone-200 leading-relaxed">
+        <p class="font-story text-[15px] sm:text-lg text-stone-200 leading-relaxed">
           Descifraste mi transmisión saboteada y llegaste al final del <strong>Reto Navideño del Grinch 2026</strong>. ¡El primero en enviar el correo gana!
         </p>
       </div>
@@ -361,12 +382,111 @@
       </div>
     </section>
 
+    <footer class="flex items-center justify-between gap-3 pt-1">
+      <a
+        id="footer-back-link"
+        href="index.html"
+        class="inline-block py-2 px-3 text-xs sm:text-sm text-stone-400 hover:text-lime-300 transition-colors"
+      >
+        ← Volver a El Huerto Del Molino
+      </a>
+
+      <div class="relative">
+        <button
+          type="button"
+          id="footer-settings-btn"
+          onclick="toggleFooterSettingsMenu(event)"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-label="Ajustes"
+          title="Opciones del sitio"
+          class="inline-flex items-center justify-center p-2.5 rounded-xl text-stone-400 hover:text-lime-300 hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
+        <!-- Menú tooltip desplegable hacia arriba -->
+        <div
+          id="footer-settings-menu"
+          class="hidden absolute bottom-full right-0 mb-2 w-56 bg-[#0e1b14]/95 backdrop-blur-md border border-lime-400/35 rounded-2xl p-1.5 shadow-2xl z-30 animate-fade-in"
+        >
+          <button
+            type="button"
+            onclick="openReportModal()"
+            class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm text-stone-200 hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
+          >
+            <span>🚩</span>
+            <span>Reportar esta web</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal: Reportar esta web (FormSubmit) -->
+  <div
+    id="report-site-modal"
+    onclick="if (event.target === this) closeReportModal()"
+    class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+  >
+    <div id="report-modal-card" class="w-full max-w-md bg-[#0e1b14] border border-lime-400/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-mono-tech text-sm sm:text-base font-bold text-lime-300 uppercase tracking-wider">
+          🚩 Buzón de quejas (o halagos)
+        </h2>
+        <button
+          type="button"
+          onclick="closeReportModal()"
+          class="text-stone-400 hover:text-white text-lg leading-none px-2 py-1 cursor-pointer"
+          aria-label="Cerrar"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+        ¿Quieres enviarle un mensaje al creador del reto? Cuéntale si estuvo demasiado fácil, si te sacó canas verdes o si simplemente crees que está loco.
+      </p>
+
+      <form id="report-site-form" onsubmit="submitReportForm(event)" class="space-y-3">
+        <input
+          type="text"
+          id="report-name-input"
+          required
+          placeholder="Tu nombre"
+          class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400"
+        />
+        <textarea
+          id="report-message-input"
+          rows="3"
+          required
+          placeholder="Ej: ¡Este reto estuvo imposible! / ¡Estuvo buenísimo!..."
+          class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400 resize-none"
+        ></textarea>
+
+        <div id="report-form-status" class="hidden text-xs rounded-xl p-2.5 text-center"></div>
+
+        <button
+          type="submit"
+          id="report-submit-btn"
+          class="w-full bg-lime-500 hover:bg-lime-400 active:scale-[0.99] text-stone-950 font-extrabold py-3 px-4 rounded-xl shadow-md transition-all cursor-pointer text-sm"
+        >
+          Enviar al creador
+        </button>
+      </form>
+    </div>
   </div>
 
   <!-- =====================================================================
        MOTOR DE AUDIO (WEB AUDIO API + CLIPS MP3 REALES + VISUALIZADOR)
        ===================================================================== -->
   <script>
+    const RADIO_GATE_UNLOCKED_KEY = "grinch_radio_unlocked";
+
     function verifyRadioGatePhrase(event) {
       event.preventDefault();
       const input = document.getElementById("radio-gate-input");
@@ -376,6 +496,9 @@
       const cleanPhrase = (input.value || "").replace(/\s+/g, "").toUpperCase();
 
       if (cleanPhrase === RADIO_ENTRY_PHRASE) {
+        try {
+          localStorage.setItem(RADIO_GATE_UNLOCKED_KEY, "1");
+        } catch (e) {}
         errorBox.classList.add("hidden");
         gateSection.classList.add("hidden");
         playerSection.classList.remove("hidden");
@@ -453,12 +576,14 @@
 
     // Archivos de audio reales en la misma carpeta que el HTML (soporta .m4a y .mp3)
     const CLUE_AUDIO_CANDIDATES = [
-      ["pista1.m4a", "pista1.mp3"],
-      ["pista2.m4a", "pista2.mp3"],
-      ["pista3.m4a", "pista3.mp3"]
+      ["Audios/pista1.m4a", "Audios/pista1.mp3"],
+      ["Audios/pista2.m4a", "Audios/pista2.mp3"],
+      ["Audios/pista3.m4a", "Audios/pista3.mp3"]
     ];
     const rawAudioBuffers = [null, null, null];
     const decodedAudioBuffers = [null, null, null];
+    const reversedAudioBuffers = [null, null, null];
+    let isReversed = false;
     let activeClueSource = null;
 
     // Precargar los 3 audios (.m4a o .mp3) en memoria al abrir la página
@@ -483,11 +608,29 @@
       });
     }
 
+    function createReversedAudioBuffer(audioBuf) {
+      if (!audioCtx || !audioBuf) return null;
+      const reversed = audioCtx.createBuffer(
+        audioBuf.numberOfChannels,
+        audioBuf.length,
+        audioBuf.sampleRate
+      );
+      for (let ch = 0; ch < audioBuf.numberOfChannels; ch++) {
+        const srcData = audioBuf.getChannelData(ch);
+        const dstData = reversed.getChannelData(ch);
+        for (let i = 0, len = srcData.length; i < len; i++) {
+          dstData[i] = srcData[len - 1 - i];
+        }
+      }
+      return reversed;
+    }
+
     function decodeSingleClueBuffer(idx) {
       if (!audioCtx || !rawAudioBuffers[idx] || decodedAudioBuffers[idx]) return;
       audioCtx.decodeAudioData(rawAudioBuffers[idx].slice(0))
         .then(audioBuf => {
           decodedAudioBuffers[idx] = audioBuf;
+          reversedAudioBuffers[idx] = createReversedAudioBuffer(audioBuf);
         })
         .catch(() => {});
     }
@@ -498,16 +641,16 @@
       }
     }
 
-    // Melodía navideña ("Jingle Bells")
+    // Melodía navideña ("Jingle Bells") con acompañamiento de bajo
     const JINGLE_BELLS = [
-      { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.56 },
-      { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.56 },
-      { f: 329.63, d: 0.28 }, { f: 392.00, d: 0.28 }, { f: 261.63, d: 0.42 }, { f: 293.66, d: 0.14 },
-      { f: 329.63, d: 0.90 }, { f: 0, d: 0.22 },
-      { f: 349.23, d: 0.28 }, { f: 349.23, d: 0.28 }, { f: 349.23, d: 0.42 }, { f: 349.23, d: 0.14 },
-      { f: 349.23, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28 },
-      { f: 329.63, d: 0.28 }, { f: 293.66, d: 0.28 }, { f: 293.66, d: 0.28 }, { f: 329.63, d: 0.28 },
-      { f: 293.66, d: 0.56 }, { f: 392.00, d: 0.56 }
+      { f: 329.63, d: 0.28, b: 130.81 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.56, b: 196.00 },
+      { f: 329.63, d: 0.28, b: 130.81 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.56, b: 196.00 },
+      { f: 329.63, d: 0.28, b: 130.81 }, { f: 392.00, d: 0.28 }, { f: 261.63, d: 0.42, b: 130.81 }, { f: 293.66, d: 0.14 },
+      { f: 329.63, d: 0.90, b: 130.81 }, { f: 0, d: 0.22 },
+      { f: 349.23, d: 0.28, b: 174.61 }, { f: 349.23, d: 0.28 }, { f: 349.23, d: 0.42, b: 174.61 }, { f: 349.23, d: 0.14 },
+      { f: 349.23, d: 0.28, b: 130.81 }, { f: 329.63, d: 0.28 }, { f: 329.63, d: 0.28, b: 130.81 }, { f: 329.63, d: 0.28 },
+      { f: 329.63, d: 0.28, b: 146.83 }, { f: 293.66, d: 0.28 }, { f: 293.66, d: 0.28, b: 196.00 }, { f: 329.63, d: 0.28 },
+      { f: 293.66, d: 0.56, b: 146.83 }, { f: 392.00, d: 0.56, b: 196.00 }
     ];
 
     // Las 3 interferencias ocultas conectadas a pista1.mp3 (Trineo), pista2.mp3 (Verde) y pista3.mp3 (26)
@@ -539,6 +682,16 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("display-email").textContent = ORGANIZER_EMAIL;
       document.getElementById("display-subject").textContent = WINNING_SUBJECT;
+
+      try {
+        if (localStorage.getItem(RADIO_GATE_UNLOCKED_KEY) === "1") {
+          const gateSection = document.getElementById("radio-gate-section");
+          const playerSection = document.getElementById("radio-player-section");
+          if (gateSection) gateSection.classList.add("hidden");
+          if (playerSection) playerSection.classList.remove("hidden");
+        }
+      } catch (e) {}
+
       resizeVisualizer();
       drawIdleWave();
       preloadClueAudioFiles();
@@ -639,6 +792,89 @@
       drawIdleWave();
     }
 
+    let radioBusInput = null;
+    let ambientStaticSource = null;
+    let ambientStaticGain = null;
+
+    function ensureRadioBus() {
+      if (!audioCtx || radioBusInput) return;
+
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = 210;
+
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 3100;
+      lp.Q.value = 0.8;
+
+      const delay = audioCtx.createDelay();
+      delay.delayTime.value = 0.14;
+
+      const feedback = audioCtx.createGain();
+      feedback.gain.value = 0.2;
+
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.22;
+
+      hp.connect(lp);
+      lp.connect(audioCtx.destination);
+
+      lp.connect(delay);
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(wetGain);
+      wetGain.connect(audioCtx.destination);
+
+      radioBusInput = hp;
+    }
+
+    function startAmbientFmNoise() {
+      if (!audioCtx || ambientStaticSource) return;
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1450;
+      filter.Q.value = 1.1;
+
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.0075;
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      source.start();
+
+      ambientStaticSource = source;
+      ambientStaticGain = gain;
+    }
+
+    function stopAmbientFmNoise() {
+      if (ambientStaticSource) {
+        try {
+          ambientStaticSource.stop();
+          ambientStaticSource.disconnect();
+        } catch (e) {}
+        ambientStaticSource = null;
+      }
+      if (ambientStaticGain) {
+        try {
+          ambientStaticGain.disconnect();
+        } catch (e) {}
+        ambientStaticGain = null;
+      }
+    }
+
     function ensureAudioContext() {
       if (!audioCtx) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -647,6 +883,7 @@
       if (audioCtx.state === "suspended") {
         audioCtx.resume();
       }
+      ensureRadioBus();
       decodeAllClueBuffers();
     }
 
@@ -665,25 +902,61 @@
       }
     }
 
-    function playNote(freq, durationSec) {
-      if (!audioCtx || freq <= 0) return;
-
+    function playNote(freq, durationSec, bassFreq = 0) {
+      if (!audioCtx) return;
+      ensureRadioBus();
+      const targetOut = radioBusInput || audioCtx.destination;
+      const pitchScale = playbackSpeed === 0.5 ? 0.85 : 1.0;
       const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
 
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq * (playbackSpeed === 0.5 ? 0.85 : 1.0), now);
+      if (freq > 0) {
+        const f = freq * pitchScale;
 
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.92);
+        // Timbre principal cálido + armónico tipo campanilla navideña
+        const oscMain = audioCtx.createOscillator();
+        const gainMain = audioCtx.createGain();
+        oscMain.type = "triangle";
+        oscMain.frequency.setValueAtTime(f, now);
 
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
+        gainMain.gain.setValueAtTime(0.001, now);
+        gainMain.gain.exponentialRampToValueAtTime(0.11, now + 0.018);
+        gainMain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.94);
 
-      osc.start(now);
-      osc.stop(now + durationSec);
+        oscMain.connect(gainMain);
+        gainMain.connect(targetOut);
+        oscMain.start(now);
+        oscMain.stop(now + durationSec);
+
+        const oscBell = audioCtx.createOscillator();
+        const gainBell = audioCtx.createGain();
+        oscBell.type = "sine";
+        oscBell.frequency.setValueAtTime(f * 2, now);
+
+        gainBell.gain.setValueAtTime(0.001, now);
+        gainBell.gain.exponentialRampToValueAtTime(0.04, now + 0.01);
+        gainBell.gain.exponentialRampToValueAtTime(0.001, now + Math.min(durationSec * 0.65, 0.35));
+
+        oscBell.connect(gainBell);
+        gainBell.connect(targetOut);
+        oscBell.start(now);
+        oscBell.stop(now + durationSec);
+      }
+
+      if (bassFreq > 0) {
+        const oscBass = audioCtx.createOscillator();
+        const gainBass = audioCtx.createGain();
+        oscBass.type = "sine";
+        oscBass.frequency.setValueAtTime(bassFreq * pitchScale, now);
+
+        gainBass.gain.setValueAtTime(0.001, now);
+        gainBass.gain.exponentialRampToValueAtTime(0.075, now + 0.025);
+        gainBass.gain.exponentialRampToValueAtTime(0.001, now + Math.max(durationSec * 1.4, 0.45));
+
+        oscBass.connect(gainBass);
+        gainBass.connect(targetOut);
+        oscBass.start(now);
+        oscBass.stop(now + Math.max(durationSec * 1.45, 0.48));
+      }
     }
 
     function playStaticBurst(durationSec, volume = 0.09) {
@@ -709,9 +982,31 @@
       noise.start();
     }
 
+    function toggleReverseMode() {
+      isReversed = !isReversed;
+      const btn = document.getElementById("btn-reverse");
+      if (btn) {
+        btn.setAttribute("aria-pressed", isReversed ? "true" : "false");
+        if (isReversed) {
+          btn.classList.remove("bg-stone-800", "hover:bg-stone-700", "text-stone-200", "border-stone-700");
+          btn.classList.add("bg-lime-500/20", "text-lime-300", "border-lime-400", "ring-2", "ring-lime-400/30");
+        } else {
+          btn.classList.remove("bg-lime-500/20", "text-lime-300", "border-lime-400", "ring-2", "ring-lime-400/30");
+          btn.classList.add("bg-stone-800", "hover:bg-stone-700", "text-stone-200", "border-stone-700");
+        }
+      }
+      stopActiveClueSource();
+      INTERFERENCES.forEach(item => {
+        item.heardInSlowMode = false;
+      });
+    }
+
     function playClueClip(fileIndex, rate, gainValue) {
       if (!audioCtx) return;
-      const buffer = decodedAudioBuffers[fileIndex];
+      // Por defecto las pistas suenan al revés; al activar Reversa (⇄) se enderezan
+      const buffer = isReversed
+        ? decodedAudioBuffers[fileIndex]
+        : (reversedAudioBuffers[fileIndex] || decodedAudioBuffers[fileIndex]);
       if (!buffer) return;
 
       stopActiveClueSource();
@@ -740,15 +1035,11 @@
       clearStaticTimers();
 
       if (playbackSpeed === 1.0) {
-        // En 1.0x: voz ultra-acelerada y aguda (2.85x) + estática FM encima (incomprensible)
-        playStaticBurst(0.35, 0.12);
-        playClueClip(item.fileIndex, 2.85, 0.95);
-        staticBurstTimers.push(setTimeout(() => playStaticBurst(0.30, 0.11), 220));
-        staticBurstTimers.push(setTimeout(() => playStaticBurst(0.28, 0.10), 520));
-      } else if (playbackSpeed === 0.75) {
-        // En 0.75x: voz rápida (1.75x) con ligera estática (sugiere que hay voz escondida)
-        playStaticBurst(0.22, 0.06);
-        playClueClip(item.fileIndex, 1.75, 1.15);
+        // En 1.0x: voz ultra-acelerada (3.5x) + estática FM encima (incomprensible)
+        playStaticBurst(0.35, 0.13);
+        playClueClip(item.fileIndex, 3.5, 0.9);
+        staticBurstTimers.push(setTimeout(() => playStaticBurst(0.30, 0.12), 200));
+        staticBurstTimers.push(setTimeout(() => playStaticBurst(0.28, 0.11), 460));
       } else {
         // En 0.5x: velocidad natural/pausada (0.92x), cero estática y volumen reforzado
         playClueClip(item.fileIndex, 0.92, 1.65);
@@ -767,6 +1058,7 @@
     function playRadio() {
       isPlaying = true;
       lastFrameTime = performance.now();
+      startAmbientFmNoise();
       document.getElementById("play-icon").textContent = "⏸";
       document.getElementById("play-label").textContent = "Pausar Radio";
       animFrameId = requestAnimationFrame(updateAudioLoop);
@@ -776,6 +1068,7 @@
       isPlaying = false;
       clearStaticTimers();
       stopActiveClueSource();
+      stopAmbientFmNoise();
       if (animFrameId) {
         cancelAnimationFrame(animFrameId);
       }
@@ -815,7 +1108,7 @@
           activeInterference = item;
           if (!item.triggered) {
             item.triggered = true;
-            if (playbackSpeed === 0.5 || playbackSpeed === 0.75) {
+            if (playbackSpeed === 0.5 && isReversed) {
               item.heardInSlowMode = true;
             }
             triggerClueAudio(item);
@@ -824,10 +1117,11 @@
         }
       }
 
-      // Activar primero los 3 LEDs y, tras 5 segundos, la pista oculta después de pasar las 3 interrupciones en 0.5x o 0.75x
+      // Activar los 3 LEDs y la pista oculta tras pasar las 3 interrupciones en 0.5x + Reversa activada
       if (
         !isSlowModeDiscovered &&
-        (playbackSpeed === 0.5 || playbackSpeed === 0.75) &&
+        playbackSpeed === 0.5 &&
+        isReversed &&
         INTERFERENCES.every(i => i.heardInSlowMode) &&
         elapsedTime > INTERFERENCES[INTERFERENCES.length - 1].endTime
       ) {
@@ -838,9 +1132,11 @@
       noteTimer -= deltaSec * playbackSpeed;
       if (noteTimer <= 0 && !activeInterference) {
         const note = JINGLE_BELLS[nextNoteIndex];
-        playNote(note.f, note.d / playbackSpeed);
+        playNote(note.f, note.d / playbackSpeed, note.b || 0);
         noteTimer = note.d;
-        nextNoteIndex = (nextNoteIndex + 1) % JINGLE_BELLS.length;
+        nextNoteIndex = isReversed
+          ? (nextNoteIndex - 1 + JINGLE_BELLS.length) % JINGLE_BELLS.length
+          : (nextNoteIndex + 1) % JINGLE_BELLS.length;
       }
 
       updateTimeUI();
@@ -853,9 +1149,64 @@
       const sec = Math.floor(elapsedTime);
       const formatted = `00:${sec < 10 ? "0" : ""}${sec}`;
       document.getElementById("current-time").textContent = formatted;
-      const pct = Math.min(100, (elapsedTime / loopDuration) * 100);
+      const pct = Math.min(100, Math.max(0, (elapsedTime / loopDuration) * 100));
       document.getElementById("progress-fill").style.width = `${pct}%`;
+      const thumb = document.getElementById("progress-thumb");
+      if (thumb) thumb.style.left = `${pct}%`;
+      const track = document.getElementById("progress-track");
+      if (track) track.setAttribute("aria-valuenow", String(sec));
     }
+
+    function seekToRatio(ratio) {
+      const clamped = Math.min(0.999, Math.max(0, ratio));
+      const newTime = clamped * loopDuration;
+      elapsedTime = newTime;
+      clearStaticTimers();
+      stopActiveClueSource();
+
+      INTERFERENCES.forEach(item => {
+        item.triggered = newTime > item.endTime;
+      });
+
+      nextNoteIndex = Math.floor(clamped * JINGLE_BELLS.length) % JINGLE_BELLS.length;
+      noteTimer = 0;
+      updateTimeUI();
+      if (!isPlaying) {
+        drawIdleWave();
+      }
+    }
+
+    (function initProgressScrubber() {
+      const track = document.getElementById("progress-track");
+      if (!track) return;
+      let isScrubbing = false;
+
+      const handlePointer = (clientX) => {
+        const rect = track.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const ratio = (clientX - rect.left) / rect.width;
+        seekToRatio(ratio);
+      };
+
+      track.addEventListener("pointerdown", (e) => {
+        isScrubbing = true;
+        if (track.setPointerCapture) {
+          try { track.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        handlePointer(e.clientX);
+      });
+
+      track.addEventListener("pointermove", (e) => {
+        if (!isScrubbing) return;
+        handlePointer(e.clientX);
+      });
+
+      const stopScrub = () => {
+        isScrubbing = false;
+      };
+      track.addEventListener("pointerup", stopScrub);
+      track.addEventListener("pointercancel", stopScrub);
+    })();
 
     // Visualizador de ondas (compatible con todos los navegadores Android/iOS)
     function resizeVisualizer() {
@@ -957,6 +1308,142 @@
         btnEl.classList.add("bg-lime-500", "hover:bg-lime-400");
       }, 1800);
     }
+
+    // =====================================================================
+    // AJUSTES DEL SITIO (MENSAJE AL CREADOR)
+    // =====================================================================
+    function toggleFooterSettingsMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById("footer-settings-menu");
+      const btn = document.getElementById("footer-settings-btn");
+      if (!menu || !btn) return;
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !isHidden);
+      btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+    }
+
+    function closeFooterSettingsMenu() {
+      const menu = document.getElementById("footer-settings-menu");
+      const btn = document.getElementById("footer-settings-btn");
+      if (menu) menu.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function openReportModal() {
+      closeFooterSettingsMenu();
+      const modal = document.getElementById("report-site-modal");
+      const statusEl = document.getElementById("report-form-status");
+      if (statusEl) {
+        statusEl.className = "hidden text-xs rounded-xl p-2.5 text-center";
+        statusEl.textContent = "";
+      }
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeReportModal() {
+      const modal = document.getElementById("report-site-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    async function submitReportForm(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("report-name-input");
+      const messageInput = document.getElementById("report-message-input");
+      const statusEl = document.getElementById("report-form-status");
+      const submitBtn = document.getElementById("report-submit-btn");
+
+      const name = (nameInput?.value || "").trim();
+      const message = (messageInput?.value || "").trim();
+      if (!name || !message) return;
+
+      if (!REPORT_TARGET_EMAIL || REPORT_TARGET_EMAIL.includes("ejemplo.com")) {
+        if (statusEl) {
+          statusEl.className = "bg-amber-950/80 border border-amber-400/50 text-amber-200 text-xs rounded-xl p-2.5 text-center";
+          statusEl.textContent = "⚠️ Falta configurar el correo destino en REPORT_TARGET_EMAIL.";
+        }
+        return;
+      }
+
+      if (window.location.protocol === "file:") {
+        const mailtoUrl = `mailto:${encodeURIComponent(REPORT_TARGET_EMAIL)}?subject=${encodeURIComponent("Reporte desde Radio del Grinch")}&body=${encodeURIComponent(`Nombre: ${name}\n\nMensaje:\n${message}`)}`;
+        if (statusEl) {
+          statusEl.className = "bg-amber-950/85 border border-amber-400/50 text-amber-200 text-xs rounded-xl p-3 text-center space-y-2";
+          statusEl.innerHTML = `
+            <p>⚠️ El envío directo requiere abrir la página desde un servidor web (http/https). En local puedes enviarlo con tu app de correo:</p>
+            <a href="${mailtoUrl}" class="inline-block bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg">Abrir app de correo</a>
+          `;
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando...";
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(REPORT_TARGET_EMAIL)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            nombre: name,
+            mensaje: message,
+            _subject: "Reporte desde Radio del Grinch"
+          })
+        });
+
+        clearTimeout(timeoutId);
+        const data = await res.json().catch(() => null);
+        if (!res.ok || (data && (data.success === false || data.success === "false"))) {
+          throw new Error((data && data.message) || "Error al enviar");
+        }
+
+        if (statusEl) {
+          statusEl.className = "bg-emerald-950/90 border border-lime-400/60 text-lime-200 text-xs rounded-xl p-2.5 text-center";
+          statusEl.textContent = "✅ ¡Mensaje enviado al creador! Gracias por participar.";
+        }
+        if (nameInput) nameInput.value = "";
+        if (messageInput) messageInput.value = "";
+      } catch (e) {
+        clearTimeout(timeoutId);
+        const mailtoUrl = `mailto:${encodeURIComponent(REPORT_TARGET_EMAIL)}?subject=${encodeURIComponent("Reporte desde Radio del Grinch")}&body=${encodeURIComponent(`Nombre: ${name}\n\nMensaje:\n${message}`)}`;
+        if (statusEl) {
+          statusEl.className = "bg-red-950/85 border border-red-400/60 text-red-200 text-xs rounded-xl p-3 text-center space-y-2";
+          statusEl.innerHTML = `
+            <p>❌ ${e.name === "AbortError" ? "El servidor tardó demasiado en responder." : "No se pudo enviar automáticamente."}</p>
+            <a href="${mailtoUrl}" class="inline-block bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg">Enviar por app de correo</a>
+          `;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Enviar al creador";
+        }
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("footer-settings-menu");
+      const btn = document.getElementById("footer-settings-btn");
+      if (!menu || menu.classList.contains("hidden")) return;
+      if (!menu.contains(e.target) && btn && !btn.contains(e.target)) {
+        closeFooterSettingsMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeFooterSettingsMenu();
+        closeReportModal();
+      }
+    });
   </script>
 </body>
 </html>
