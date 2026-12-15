@@ -919,8 +919,13 @@
         oscMain.frequency.setValueAtTime(f, now);
 
         gainMain.gain.setValueAtTime(0.001, now);
-        gainMain.gain.exponentialRampToValueAtTime(0.11, now + 0.018);
-        gainMain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.94);
+        if (isReversed) {
+          gainMain.gain.exponentialRampToValueAtTime(0.11, now + Math.max(0.03, durationSec * 0.88));
+          gainMain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.98);
+        } else {
+          gainMain.gain.exponentialRampToValueAtTime(0.11, now + 0.018);
+          gainMain.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.94);
+        }
 
         oscMain.connect(gainMain);
         gainMain.connect(targetOut);
@@ -933,8 +938,13 @@
         oscBell.frequency.setValueAtTime(f * 2, now);
 
         gainBell.gain.setValueAtTime(0.001, now);
-        gainBell.gain.exponentialRampToValueAtTime(0.04, now + 0.01);
-        gainBell.gain.exponentialRampToValueAtTime(0.001, now + Math.min(durationSec * 0.65, 0.35));
+        if (isReversed) {
+          gainBell.gain.exponentialRampToValueAtTime(0.045, now + Math.max(0.03, durationSec * 0.85));
+          gainBell.gain.exponentialRampToValueAtTime(0.001, now + durationSec * 0.97);
+        } else {
+          gainBell.gain.exponentialRampToValueAtTime(0.04, now + 0.01);
+          gainBell.gain.exponentialRampToValueAtTime(0.001, now + Math.min(durationSec * 0.65, 0.35));
+        }
 
         oscBell.connect(gainBell);
         gainBell.connect(targetOut);
@@ -948,9 +958,15 @@
         oscBass.type = "sine";
         oscBass.frequency.setValueAtTime(bassFreq * pitchScale, now);
 
+        const bassDur = Math.max(durationSec * 1.4, 0.45);
         gainBass.gain.setValueAtTime(0.001, now);
-        gainBass.gain.exponentialRampToValueAtTime(0.075, now + 0.025);
-        gainBass.gain.exponentialRampToValueAtTime(0.001, now + Math.max(durationSec * 1.4, 0.45));
+        if (isReversed) {
+          gainBass.gain.exponentialRampToValueAtTime(0.075, now + bassDur * 0.85);
+          gainBass.gain.exponentialRampToValueAtTime(0.001, now + bassDur * 0.98);
+        } else {
+          gainBass.gain.exponentialRampToValueAtTime(0.075, now + 0.025);
+          gainBass.gain.exponentialRampToValueAtTime(0.001, now + bassDur);
+        }
 
         oscBass.connect(gainBass);
         gainBass.connect(targetOut);
@@ -1417,7 +1433,7 @@
         if (statusEl) {
           statusEl.className = "bg-red-950/85 border border-red-400/60 text-red-200 text-xs rounded-xl p-3 text-center space-y-2";
           statusEl.innerHTML = `
-            <p>❌ ${e.name === "AbortError" ? "El servidor tardó demasiado en responder." : "No se pudo enviar automáticamente."}</p>
+            <p>❌ ${e.name === "AbortError" ? "El servidor tardó más de 5s en responder." : (e.message || "No se pudo enviar automáticamente.")}</p>
             <a href="${mailtoUrl}" class="inline-block bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg">Enviar por app de correo</a>
           `;
         }
