@@ -33,28 +33,29 @@ Documento maestro de arquitectura, códigos, mecánica, archivos requeridos y pe
 ## 📦 Inventario Detallado de las 3 Páginas Web
 
 ### 1. `index.html` — Tienda *"El Huerto Del Molino"* (Paso 1)
-* **Concepto:** Tienda agrícola ficticia con catálogo de **24 productos** (los 23 sabores reales de los helados de la Tita adaptados a frutas/verduras/raíces/leguminosas + **Níspero**, el único que nunca hizo).
-* **Restricciones:** Límite estricto de **1 artículo por canasta**. Cualquier producto distinto a `nispero` devuelve **HTTP Error 503** al procesar el checkout.
+* **Concepto:** Tienda agrícola ficticia con catálogo de **24 productos** (los 23 sabores reales de los helados de la Tita adaptados a frutas/verduras/raíces/leguminosas + **Níspero**, colocado en la posición **#20**).
+* **Restricciones y UX:** Límite estricto de **1 artículo por canasta**. En móvil y tablet muestra una barra flotante inferior elevada con ícono, nombre/precio, botón rojo quitar y CTA **Comprar**. Cualquier producto distinto a `nispero` devuelve un **HTTP Error 503** genérico (sin pistas); al comprar `nispero`, muestra un modal de éxito (`¡Pago exitoso! ✅`) con el ícono animado del Grinch antes de redirigir a `reto_grinch.html`.
 * **Pista oculta:** En el footer → **Privacy Policy** → Párrafo 3 (*"archivo histórico de recetas y sabores tradicionales"*), se abre un modal con zoom táctil (`2.2x`) y arrastre mostrando **`titahelados.jpg`**.
 * **Texto actual bajo la foto de la Tita:**
-  > *"Los Sabores de los Helados de la Tita siempre serán unicos, bueno tal vez no todos jaja."*
+  > *"La memoria a veces juega trucos: ¿seguro que recuerdas haber probado cada uno de estos?"*
 * **Ofuscación:** El ID `nispero` está validado mediante firma numérica (`SECRET_KEY_SIGNATURE = [881, 847, 818, 826, 890, 978, 986]`) para evitar que se vea en texto plano al inspeccionar el código.
-* **Archivo multimedia requerido en la misma carpeta:** `titahelados.jpg`.
+* **Archivos multimedia requeridos:** `titahelados.jpg` y la carpeta `Iconos-Grinch-Navidad/`.
 
 ---
 
-### 2. `reto_grinch.html` — Búsqueda Física, Interrogatorio y Retos Mentales (Pasos 2 y 3)
+### 2. `reto_grinch.html` — *"La Búsqueda del Regalo de Navidad del Grinch"* (Pasos 2 y 3)
 * **Paso 2A (Acertijo del Parque de la Colina):**
-  * Muestra el verso apuntando al **columpio del parque de la colina** (*“Creíste que todo estaba en tu pantalla...”*).
+  * Inicia con el botón **`Aceptar el desafío del Grinch`**; al tocarlo, despliega el verso apuntando al **columpio del parque de la colina** (*“Creíste que todo estaba en tu pantalla...”*) con máquina de escribir, autoscroll y revelación posterior de la caja de código.
 * **Paso 2B (Físico — Columpio → Video `QR03`):**
   * Debajo del columpio encuentran **`QR03`**, que lleva a un video señalando el segundo punto físico (redondel o resbaladero del otro parque).
 * **Paso 2C (Físico → Web):**
-  * En ese segundo punto físico encuentran el código **`TACUAZINES2026`**, que ingresan en `reto_grinch.html` para liberar el Paso 3A.
+  * En ese segundo punto físico encuentran el código **`TACUAZINES2026`**. Al confirmarlo, el Paso 2 se colapsa en la barra `🎄 Acertijo completado` (`Ver` / `Ocultar`) y abre la sección independiente **`La Emboscada de la Guardiana`** (Paso 3).
 * **Paso 3A (Discurso del Grinch):**
-  * Animación tipo máquina de escribir con toque para acelerar (`finishGrinchTypingImmediately()`).
-  * Envía a los jugadores de vuelta a la **V13** con **la Tita** y deja la clave del abrazo (*"un nudo suave que une dos ritmos distintos"*).
+  * Discurso rimado con máquina de escribir, autoscroll y toque para acelerar (`finishGrinchTypingImmediately()`).
+  * Envía a los jugadores de vuelta a **la cabaña** con **la guardiana paciente** y deja la clave del abrazo (*"un nudo suave que une dos ritmos distintos"*), seguido del botón **`Ya en la cabaña →`**.
 * **Paso 3B (Cuestionario sobre La Tita — 13 preguntas completas en código):**
   * Selecciona **5 preguntas al azar** de un banco de **13 preguntas** reales sobre la historia de la Tita (incluyendo Iglesia San Francisco, Colegio Sagrado Corazón de Jesús, mamá Clara Elisa Cordón, papá Guillermo Efraín González, comadre Ana María Echeverría, orden de hermanos y exnovio Antonio García) y baraja las 4 opciones (`A, B, C, D`) cada vez.
+  * **Persistencia anti-F5 (`localStorage`):** Guarda el progreso (`grinch_reto_progress` y `grinch_quiz_state`), incluyendo las 5 preguntas elegidas, índice actual, reto mental activo y tiempo restante del bloqueo de 30s.
   * **Castigo por fallar:** Lanza **1 de 10 Retos Mentales** sin repetición en la misma sesión:
     1. *#1 Constante Infinita:* Primeros 7 dígitos de $\pi$ (`3.141592`).
     2. *#2 Geometría Triangular:* Triángulo SVG con `48°` y `67°` → `65°`.
@@ -68,7 +69,7 @@ Documento maestro de arquitectura, códigos, mecánica, archivos requeridos y pe
     10. *#10 El Triángulo del Grinch:* SVG triángulo rectángulo (`130°` exterior arriba, `5x` exterior abajo) → `28`.
   * **Mecánicas extra en Retos Mentales:** Cada reto incluye botón **`💡 Ver pista`** (con trolleo del Grinch en el #10) y **reloj de bloqueo de 30 segundos** si fallan dentro del reto mental.
 * **Paso 3C (Cierre):**
-  * Al completar las 5 preguntas aparece *"¡Interrogatorio Superado!"* con botón **`↑ Solicitud del Grinch`** que resalta el mensaje del abrazo.
+  * Al completar las 5 preguntas oculta la advertencia del Grinch y muestra *"¡Interrogatorio Superado!"* con el botón **`↑ Releer el mensaje del Grinch`**, que resalta el mensaje del abrazo.
 
 ---
 
@@ -105,10 +106,8 @@ Cuando abrazan a **la Tita** (Paso 3C), ella entrega esta tarjeta física cuyas 
    * Grabar/elegir el clip de video que se abre al escanear `QR03` debajo del columpio y definir si apunta al **redondel** o al **resbaladero** del otro parque (donde estará escondido el código **`TACUAZINES2026`**).
 2. **Configurar correo destino real en `radio_grinch.html` (Paso 5B):**
    * Reemplazar `const ORGANIZER_EMAIL = "[tu-correo@gmail.com]";` por el correo real donde recibirás la selfie navideña del ganador.
-3. **Revisar copy final de la foto de la Tita en `index.html` (opcional):**
-   * Confirmar si se mantiene *"Los Sabores de los Helados de la Tita siempre serán unicos, bueno tal vez no todos jaja."* o se cambia por una de las variantes institucionales.
-4. **Subir todos los archivos al repositorio `tonocotto96.github.io/Huerto-Del-Molino`:**
-   * `index.html` + `titahelados.jpg`
+3. **Subir todos los archivos al repositorio `tonocotto96.github.io/Huerto-Del-Molino`:**
+   * `index.html` + `titahelados.jpg` + `Iconos-Grinch-Navidad/`
    * `reto_grinch.html`
    * `radio_grinch.html` + `pista1.m4a` (o `.mp3`), `pista2.m4a` (o `.mp3`), `pista3.m4a` (o `.mp3`)
 5. **Preparación física y logística del día del evento:**
