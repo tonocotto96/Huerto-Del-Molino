@@ -61,7 +61,7 @@
 
     <!-- Cierre del Paso 1 y Bienvenida al Reto Navideño -->
     <header class="bg-black/50 backdrop-blur-md border-2 border-lime-500/40 rounded-3xl p-5 sm:p-7 text-center shadow-[0_0_45px_rgba(132,204,22,0.18)] space-y-4">
-      <div class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md">
+      <div id="step-1-completed-tag" class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md">
         <span>🚨</span>
         <span>Paso 1 Completado</span>
       </div>
@@ -171,7 +171,7 @@
         <blockquote
           id="grinch-tita-message"
           onclick="finishGrinchTypingImmediately()"
-          class="bg-black/45 border-l-4 border-amber-400 rounded-xl p-3.5 sm:p-4 font-story text-[15px] sm:text-lg text-stone-100 leading-relaxed space-y-3 transition-all duration-300"
+          class="bg-black/45 border-l-4 border-amber-400 rounded-xl p-3.5 sm:p-4 font-story text-[15px] sm:text-lg text-stone-100 leading-relaxed space-y-3 transition-all duration-300 cursor-pointer"
         >
           <div id="grinch-typed-body" class="space-y-3"></div>
         </blockquote>
@@ -211,6 +211,7 @@
           <div id="quiz-question-view" class="space-y-3">
             <p id="quiz-question-text" class="text-base sm:text-lg font-bold text-white leading-snug"></p>
             <div id="quiz-options-list" class="space-y-2.5"></div>
+            <div id="quiz-correct-feedback" class="hidden bg-emerald-950/85 border border-lime-400/60 text-lime-200 text-xs sm:text-sm font-semibold rounded-xl p-3 text-center animate-fade-in"></div>
           </div>
 
           <!-- Castigo / Reto Mental al equivocarse (bloquea regreso hasta resolverlo) -->
@@ -271,6 +272,9 @@
             <div id="mental-penalty-feedback" class="hidden bg-black/60 border border-amber-400/50 text-amber-200 text-xs rounded-xl p-2.5 text-center animate-fade-in">
               ❌ Incorrecto. No puedes volver a la pregunta hasta superar este reto mental. ¡Inténtalo de nuevo!
             </div>
+
+            <!-- Feedback de éxito dentro del reto mental -->
+            <div id="mental-penalty-success" class="hidden bg-emerald-950/90 border border-lime-400/70 text-lime-200 text-xs sm:text-sm font-semibold rounded-xl p-3 text-center animate-fade-in"></div>
 
             <!-- Reloj de castigo de 30 segundos si falla el reto mental -->
             <div id="mental-lockout-box" class="hidden bg-black/75 border border-red-400/60 rounded-xl p-3.5 text-center space-y-1.5 animate-fade-in">
@@ -340,9 +344,15 @@
     }
 
     function acceptGrinchChallenge() {
+      const currentProgress = localStorage.getItem(GRINCH_PROGRESS_KEY);
+      if (currentProgress !== "step3a" && currentProgress !== "step3b") {
+        localStorage.setItem(GRINCH_PROGRESS_KEY, "step2a");
+      }
+      const step1Tag = document.getElementById("step-1-completed-tag");
       const introBox = document.getElementById("header-intro-box");
       const acceptBox = document.getElementById("accept-challenge-box");
       const riddleSection = document.getElementById("riddle-2a-section");
+      if (step1Tag) step1Tag.classList.add("hidden");
       if (introBox) introBox.classList.add("hidden");
       if (acceptBox) acceptBox.classList.add("hidden");
       if (riddleSection) {
@@ -644,7 +654,7 @@
         id: 13,
         question: "¿Quién era el novio de la Tita cuando el Tito la empezó a cortejar?",
         options: [
-          "Toño Pérez",
+          "Tono Pérez",
           "Adolfo García",
           "Marco Antonio Guzmán",
           "Antonio García"
@@ -820,6 +830,8 @@
     let activeMentalChallenge = null;
     let mentalLockoutInterval = null;
     let isMentalLocked = false;
+    let isTransitioningQuestion = false;
+    let isResolvingMental = false;
 
     function shuffleArray(array) {
       const copy = [...array];
@@ -1075,8 +1087,15 @@
     }
 
     function renderCurrentQuestion() {
+      isTransitioningQuestion = false;
       const current = selectedQuizQuestions[currentQuestionIdx];
       if (!current) return;
+
+      const feedbackBox = document.getElementById("quiz-correct-feedback");
+      if (feedbackBox) {
+        feedbackBox.classList.add("hidden");
+        feedbackBox.textContent = "";
+      }
 
       // Barajar las opciones en orden aleatorio cada vez que se presenta la pregunta
       current.options = shuffleArray(current.options);
@@ -1119,6 +1138,7 @@
     }
 
     function submitQuizAnswer(optionIdx) {
+      if (isTransitioningQuestion) return;
       const current = selectedQuizQuestions[currentQuestionIdx];
       if (!current) return;
 
@@ -1126,13 +1146,48 @@
       if (!chosen) return;
 
       if (chosen.isCorrect) {
+        isTransitioningQuestion = true;
+        const optionsList = document.getElementById("quiz-options-list");
+        const buttons = optionsList ? optionsList.querySelectorAll("button") : [];
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("hover:bg-stone-800", "hover:border-lime-400/70", "cursor-pointer", "active:scale-[0.99]");
+          btn.classList.add("cursor-default");
+          if (idx === optionIdx) {
+            btn.classList.remove("bg-stone-900/90", "border-stone-700", "text-stone-100");
+            btn.classList.add("bg-emerald-950/90", "border-lime-400", "text-lime-200", "ring-2", "ring-lime-400/40");
+            const badge = btn.querySelector("span:first-child");
+            if (badge) {
+              badge.textContent = "✓";
+              badge.classList.remove("bg-stone-800", "border-stone-600", "text-lime-300");
+              badge.classList.add("bg-lime-400", "border-lime-300", "text-stone-950");
+            }
+          } else {
+            btn.classList.add("opacity-45");
+          }
+        });
+
+        const isLastQuestion = currentQuestionIdx + 1 >= selectedQuizQuestions.length;
+        const feedbackBox = document.getElementById("quiz-correct-feedback");
+        if (feedbackBox) {
+          feedbackBox.textContent = isLastQuestion
+            ? "✅ ¡Correcto! Has completado todas las preguntas."
+            : "✅ ¡Correcto! Pasando a la siguiente pregunta...";
+          feedbackBox.classList.remove("hidden");
+          feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
         currentQuestionIdx++;
         saveQuizState();
-        if (currentQuestionIdx >= selectedQuizQuestions.length) {
-          showQuizCompletedView();
-        } else {
-          renderCurrentQuestion();
-        }
+
+        setTimeout(() => {
+          if (currentQuestionIdx >= selectedQuizQuestions.length) {
+            isTransitioningQuestion = false;
+            showQuizCompletedView();
+          } else {
+            renderCurrentQuestion();
+          }
+        }, 2000);
       } else {
         triggerMathPenalty();
       }
@@ -1161,9 +1216,11 @@
 
       clearMentalLockout();
       saveQuizState();
+      const penaltyView = document.getElementById("quiz-math-penalty-view");
       document.getElementById("quiz-question-view").classList.add("hidden");
-      document.getElementById("quiz-math-penalty-view").classList.remove("hidden");
+      penaltyView.classList.remove("hidden");
       renderActiveMentalChallenge();
+      penaltyView.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function toggleMentalTip() {
@@ -1186,6 +1243,7 @@
 
     function renderActiveMentalChallenge() {
       if (!activeMentalChallenge) return;
+      isResolvingMental = false;
 
       document.getElementById("mental-penalty-title").textContent = activeMentalChallenge.title;
       document.getElementById("mental-penalty-prompt").textContent = activeMentalChallenge.prompt;
@@ -1205,9 +1263,14 @@
       const selectForm = document.getElementById("mental-penalty-select-form");
       const zoneSelect = document.getElementById("mental-penalty-select");
       const feedbackBox = document.getElementById("mental-penalty-feedback");
+      const successBox = document.getElementById("mental-penalty-success");
       const lockoutBox = document.getElementById("mental-lockout-box");
 
       feedbackBox.classList.add("hidden");
+      if (successBox) {
+        successBox.classList.add("hidden");
+        successBox.textContent = "";
+      }
       if (lockoutBox) lockoutBox.classList.add("hidden");
 
       if (activeMentalChallenge.visualSvg) {
@@ -1333,14 +1396,68 @@
       }, 1000);
     }
 
+    function showMentalSuccessAndResolve(selectedOptionIdx = null) {
+      if (isResolvingMental) return;
+      isResolvingMental = true;
+      clearMentalLockout();
+      activeMentalChallenge = null;
+      saveQuizState(null);
+
+      const feedbackBox = document.getElementById("mental-penalty-feedback");
+      const successBox = document.getElementById("mental-penalty-success");
+      const optionsBox = document.getElementById("mental-penalty-options");
+      const selectForm = document.getElementById("mental-penalty-select-form");
+      const zoneSelect = document.getElementById("mental-penalty-select");
+      const submitBtn = selectForm ? selectForm.querySelector('button[type="submit"]') : null;
+
+      if (feedbackBox) feedbackBox.classList.add("hidden");
+
+      if (selectedOptionIdx !== null && optionsBox) {
+        const buttons = optionsBox.querySelectorAll("button");
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("hover:bg-black/80", "hover:border-amber-300", "cursor-pointer", "active:scale-[0.99]");
+          btn.classList.add("cursor-default");
+          if (idx === selectedOptionIdx) {
+            btn.classList.remove("bg-black/55", "border-red-400/40", "text-white");
+            btn.classList.add("bg-emerald-950/90", "border-lime-400", "text-lime-200", "ring-2", "ring-lime-400/40");
+            const badge = btn.querySelector("span:first-child");
+            if (badge) {
+              badge.textContent = "✓";
+              badge.classList.remove("bg-red-900/70", "border-red-400/50", "text-amber-300");
+              badge.classList.add("bg-lime-400", "border-lime-300", "text-stone-950");
+            }
+          } else {
+            btn.classList.add("opacity-45");
+          }
+        });
+      }
+
+      if (zoneSelect) zoneSelect.disabled = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-45", "cursor-not-allowed");
+      }
+
+      if (successBox) {
+        successBox.textContent = "😡 ¡Rayos y centellas! Te salvaste de mi trampa...";
+        successBox.classList.remove("hidden");
+        successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      setTimeout(() => {
+        isResolvingMental = false;
+        resolveMathPenalty();
+      }, 2000);
+    }
+
     function submitMentalChoiceAnswer(optionIdx) {
-      if (!activeMentalChallenge || isMentalLocked) return;
+      if (!activeMentalChallenge || isMentalLocked || isResolvingMental) return;
       const chosen = activeMentalChallenge.shuffledOptions[optionIdx];
       if (!chosen) return;
 
       if (chosen.isCorrect) {
-        clearMentalLockout();
-        resolveMathPenalty();
+        showMentalSuccessAndResolve(optionIdx);
       } else {
         const feedbackBox = document.getElementById("mental-penalty-feedback");
         feedbackBox.textContent = "❌ Incorrecto. El Grinch te congeló 30 segundos por fallar el reto mental.";
@@ -1351,7 +1468,7 @@
 
     function submitMentalSelectAnswer(event) {
       event.preventDefault();
-      if (!activeMentalChallenge || isMentalLocked) return;
+      if (!activeMentalChallenge || isMentalLocked || isResolvingMental) return;
 
       const zoneSelect = document.getElementById("mental-penalty-select");
       const feedbackBox = document.getElementById("mental-penalty-feedback");
@@ -1364,8 +1481,7 @@
       }
 
       if (activeMentalChallenge.validNumbers.includes(selectedZone)) {
-        clearMentalLockout();
-        resolveMathPenalty();
+        showMentalSuccessAndResolve();
       } else {
         feedbackBox.textContent =
           activeMentalChallenge.wrongHint ||
@@ -1376,6 +1492,7 @@
     }
 
     function resolveMathPenalty() {
+      isResolvingMental = false;
       clearMentalLockout();
       activeMentalChallenge = null;
       saveQuizState(null);
@@ -1400,8 +1517,9 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const savedStep = localStorage.getItem(GRINCH_PROGRESS_KEY);
-      if (savedStep !== "step3a" && savedStep !== "step3b") return;
+      if (savedStep !== "step2a" && savedStep !== "step3a" && savedStep !== "step3b") return;
 
+      const step1Tag = document.getElementById("step-1-completed-tag");
       const introBox = document.getElementById("header-intro-box");
       const acceptBox = document.getElementById("accept-challenge-box");
       const riddleSection = document.getElementById("riddle-2a-section");
@@ -1411,8 +1529,16 @@
       const collapsedBar = document.getElementById("step-2-collapsed-bar");
       const unlockedBox = document.getElementById("step-3-unlocked-box");
 
+      if (step1Tag) step1Tag.classList.add("hidden");
       if (introBox) introBox.classList.add("hidden");
       if (acceptBox) acceptBox.classList.add("hidden");
+
+      if (savedStep === "step2a") {
+        if (riddleSection) riddleSection.classList.remove("hidden");
+        renderFullRiddle(true);
+        return;
+      }
+
       if (riddleSection) riddleSection.classList.add("hidden");
       if (codeSection) codeSection.classList.add("hidden");
       if (codeHint) codeHint.classList.remove("hidden");
@@ -1483,6 +1609,8 @@
               if (remainingSecs > 0) {
                 startMentalLockout(remainingSecs);
               }
+            } else if (parsed.lockoutUntil) {
+              saveQuizState(null);
             }
             return true;
           }
