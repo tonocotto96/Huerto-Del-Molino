@@ -1,0 +1,120 @@
+# 🎄 Guía Maestra: Reto Navideño del Grinch 2026
+
+Documento maestro de arquitectura, códigos, mecánica, archivos requeridos y pendientes reales del juego de Navidad 2026 en Guatemala (**URL base:** `tonocotto96.github.io/Huerto-Del-Molino`).
+
+---
+
+## 🗺️ Mapa Completo del Recorrido (Pasos 0 al 5)
+
+| Paso | Formato | Ubicación / Archivo | Clave / Acción de Desbloqueo | Siguiente Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| **Paso 0** | Físico + Memes (Drive) | Árbol de Navidad → `pikachu.png` → Meme mono | Caja regalo → `QR01` → zoom en Pikachu (`QR02`) → meme mono con URL | Abre `tonocotto96.github.io/Huerto-Del-Molino` (`index.html`) |
+| **Paso 1** | Web (Tienda falsa) | `index.html` (*El Huerto Del Molino*) | Pista en *Privacy Policy → archivo histórico* (`titahelados.jpg`) → Comprar **`Níspero`** | Redirección automática a `reto_grinch.html` |
+| **Paso 2** | Físico + Video | Columpio parque de la colina → 2.º punto físico | Debajo del columpio: `QR03` (video) → lleva al 2.º punto con código **`TACUAZINES2026`** | Se ingresa en `reto_grinch.html` y libera Paso 3A |
+| **Paso 3A/B** | Presencial + Web | Casa V13 (con **La Tita**) + `reto_grinch.html` | Responder **5 de 13** preguntas al azar (fallar activa **1 de 10** retos mentales + bloqueo 30s) | Habilita cierre (Paso 3C) |
+| **Paso 3C** | Presencial | Casa V13 (con **La Tita**) | Darle un **abrazo** (*"un nudo suave que une dos ritmos distintos"*) | La Tita entrega tarjeta física con **3 coordenadas** |
+| **Paso 4** | Físico (Casa) | Google Maps + 3 muebles en casa | `33.41572, -111.83109` (**Mesa**), `40.45355, -3.87233` (**Nevera**), `14.20167, -89.79192` (**Sofá**) | Armar rompecabezas de 3 piezas (**`QR04`**) hacia `radio_grinch.html` |
+| **Paso 5A** | Llamada + Web | `radio_grinch.html` (Puerta de acceso) | Ubicar `40.75634, -73.33431`, llamar a esa persona y pedir clave: **`CHAPINAENNUEVAYOL`** | Abre reproductor *La Onda Verde 108.9 FM* |
+| **Paso 5B** | Web (Audio) | `radio_grinch.html` (Reproductor FM) | Bajar velocidad en `⋮` a **`0.75x` o `0.5x`**, oír las 3 pistas, dar **3 toques** en `108.9 FM` e ingresar **`TRINEOVERDE26`** | Muestra correo ganador + selfie navideña |
+
+---
+
+## 🎁 Paso 0: Regalo en el Árbol y Cadena de Memes
+
+1. **Caja llamativa debajo del árbol de Navidad** con tarjeta física:
+   * **DE:** *ALGUIEN QUE NO LE GUSTA LA NAVIDAD*
+   * **PARA:** *FAM JUAREZ*
+2. **Debajo del regalo** va pegado **`QR01`** con la nota: *"Escanea bajo tu propio riesgo."*
+3. **`QR01`** lleva en Google Drive a **`pikachu.png`** (*"¡Con que sí lo abrieron!"*) con **`QR02`** escondido en pequeño (requiere hacer zoom).
+4. **`QR02`** lleva en Google Drive al **meme del mono de peluche** (*"Yo viendo cómo escaneas un segundo QR sospechoso..."*) con la URL en texto pequeño hacia **`tonocotto96.github.io/Huerto-Del-Molino`**.
+
+---
+
+## 📦 Inventario Detallado de las 3 Páginas Web
+
+### 1. `index.html` — Tienda *"El Huerto Del Molino"* (Paso 1)
+* **Concepto:** Tienda agrícola ficticia con catálogo de **24 productos** (los 23 sabores reales de los helados de la Tita adaptados a frutas/verduras/raíces/leguminosas + **Níspero**, el único que nunca hizo).
+* **Restricciones:** Límite estricto de **1 artículo por canasta**. Cualquier producto distinto a `nispero` devuelve **HTTP Error 503** al procesar el checkout.
+* **Pista oculta:** En el footer → **Privacy Policy** → Párrafo 3 (*"archivo histórico de recetas y sabores tradicionales"*), se abre un modal con zoom táctil (`2.2x`) y arrastre mostrando **`titahelados.jpg`**.
+* **Texto actual bajo la foto de la Tita:**
+  > *"Los Sabores de los Helados de la Tita siempre serán unicos, bueno tal vez no todos jaja."*
+* **Ofuscación:** El ID `nispero` está validado mediante firma numérica (`SECRET_KEY_SIGNATURE = [881, 847, 818, 826, 890, 978, 986]`) para evitar que se vea en texto plano al inspeccionar el código.
+* **Archivo multimedia requerido en la misma carpeta:** `titahelados.jpg`.
+
+---
+
+### 2. `reto_grinch.html` — Búsqueda Física, Interrogatorio y Retos Mentales (Pasos 2 y 3)
+* **Paso 2A (Acertijo del Parque de la Colina):**
+  * Muestra el verso apuntando al **columpio del parque de la colina** (*“Creíste que todo estaba en tu pantalla...”*).
+* **Paso 2B (Físico — Columpio → Video `QR03`):**
+  * Debajo del columpio encuentran **`QR03`**, que lleva a un video señalando el segundo punto físico (redondel o resbaladero del otro parque).
+* **Paso 2C (Físico → Web):**
+  * En ese segundo punto físico encuentran el código **`TACUAZINES2026`**, que ingresan en `reto_grinch.html` para liberar el Paso 3A.
+* **Paso 3A (Discurso del Grinch):**
+  * Animación tipo máquina de escribir con toque para acelerar (`finishGrinchTypingImmediately()`).
+  * Envía a los jugadores de vuelta a la **V13** con **la Tita** y deja la clave del abrazo (*"un nudo suave que une dos ritmos distintos"*).
+* **Paso 3B (Cuestionario sobre La Tita — 13 preguntas completas en código):**
+  * Selecciona **5 preguntas al azar** de un banco de **13 preguntas** reales sobre la historia de la Tita (incluyendo Iglesia San Francisco, Colegio Sagrado Corazón de Jesús, mamá Clara Elisa Cordón, papá Guillermo Efraín González, comadre Ana María Echeverría, orden de hermanos y exnovio Antonio García) y baraja las 4 opciones (`A, B, C, D`) cada vez.
+  * **Castigo por fallar:** Lanza **1 de 10 Retos Mentales** sin repetición en la misma sesión:
+    1. *#1 Constante Infinita:* Primeros 7 dígitos de $\pi$ (`3.141592`).
+    2. *#2 Geometría Triangular:* Triángulo SVG con `48°` y `67°` → `65°`.
+    3. *#3 Química del Grinch:* `H₂O + Co + Co` → `Agua de Coco`.
+    4. *#4 Zonas Fantasma:* `<select>` con **Zona 1 a Zona 25** de Ciudad de Guatemala → válidas **`Zona 20`**, **`Zona 22`** o **`Zona 23`**.
+    5. *#5 Ecuación:* `3X + 7 = 22` → `X = 5`.
+    6. *#6 Polígonos:* Aristas de un dodecágono → `12`.
+    7. *#7 Serie Alternante:* `2, 10, 4, 20, 6, 30, ___` → `8`.
+    8. *#8 Pesadilla Geométrica:* SVG triángulos cruzados (`40°`, `40°`, `50°`) → ángulo exterior `X = 150°`.
+    9. *#9 Exponente Infernal:* $3^{x^2 - 4} = 9$ → `±√6`.
+    10. *#10 El Triángulo del Grinch:* SVG triángulo rectángulo (`130°` exterior arriba, `5x` exterior abajo) → `28`.
+  * **Mecánicas extra en Retos Mentales:** Cada reto incluye botón **`💡 Ver pista`** (con trolleo del Grinch en el #10) y **reloj de bloqueo de 30 segundos** si fallan dentro del reto mental.
+* **Paso 3C (Cierre):**
+  * Al completar las 5 preguntas aparece *"¡Interrogatorio Superado!"* con botón **`↑ Solicitud del Grinch`** que resalta el mensaje del abrazo.
+
+---
+
+### 3. `radio_grinch.html` — *"La Onda Verde 108.9 FM"* (Paso 5)
+* **Puerta de entrada (Paso 5A):**
+  * Bloquea el reproductor con narrativa neutra (sin revelar género), muestra la coordenada **`40.75634, -73.33431`** con botón **`Copiar`** y pide la **Clave de desencriptación**: **`CHAPINAENNUEVAYOL`**.
+* **Reproductor FM (Paso 5B):**
+  * Reproduce melodía *Jingle Bells* sintetizada en bucle de `24s` e inyecta 3 clips de audio reales en los segundos **`00:04`**, **`00:11`** y **`00:18`**.
+  * Menú discreto **`⋮`** con velocidades **`1.0x`**, **`0.75x`** y **`0.5x`**.
+  * **Desbloqueo de 3 LEDs y 3 Toques:** Al escuchar las 3 pistas en **`0.75x` o `0.5x`** (pasado el segundo `00:21`), se encienden primero los **3 LEDs** junto a `108.9 FM`, y **10 segundos después** aparece abajo con animación suave (`animate-clue-reveal`): *“¿Sin salida? Golpea tres veces la señal.”*
+  * Al dar **3 toques** en el encabezado `📻 108.9 FM`, se abre el campo para ingresar **`TRINEOVERDE26`**.
+* **Pantalla Final de Victoria:**
+  * Muestra correo del organizador y asunto **`EL GRINCH NO PUDO CONMIGO 2026`** (ambos con botón `Copiar`) + requisito de selfie navideña.
+* **Archivos multimedia requeridos en la misma carpeta:** `pista1.m4a` (o `.mp3`), `pista2.m4a` (o `.mp3`) y `pista3.m4a` (o `.mp3`).
+
+---
+
+## 🧩 Paso 4: Tarjeta Física de La Tita (Listo para Imprimir)
+
+Cuando abrazan a **la Tita** (Paso 3C), ella entrega esta tarjeta física cuyas coordenadas apuntan a **Mesa** (Arizona), **La Nevera** (Madrid) y **El Sofá** (Jutiapa) para encontrar las 3 piezas del rompecabezas **`QR04`** hacia `radio_grinch.html`:
+
+> **🎄 TARJETA SECRETA DE LA TITA 🎄**  
+> *“Gracias por ese abrazo. El Grinch dividió en tres pedazos el mapa hacia su guarida secreta y los escondió donde menos lo imaginas. Busca estas coordenadas en el mapa del mundo y descubre en qué rincones de la casa están las piezas:*  
+> 📍 **33.41572, -111.83109**  
+> 📍 **40.45355, -3.87233**  
+> 📍 **14.20167, -89.79192**  
+> *Cuando unas las tres piezas, escanea el código y sintoniza la frecuencia del Grinch.”*
+
+---
+
+## ✅ Lista de Pendientes Antes del Evento
+
+1. **Definir clip de video del `QR03` (Paso 2B):**
+   * Grabar/elegir el clip de video que se abre al escanear `QR03` debajo del columpio y definir si apunta al **redondel** o al **resbaladero** del otro parque (donde estará escondido el código **`TACUAZINES2026`**).
+2. **Configurar correo destino real en `radio_grinch.html` (Paso 5B):**
+   * Reemplazar `const ORGANIZER_EMAIL = "[tu-correo@gmail.com]";` por el correo real donde recibirás la selfie navideña del ganador.
+3. **Revisar copy final de la foto de la Tita en `index.html` (opcional):**
+   * Confirmar si se mantiene *"Los Sabores de los Helados de la Tita siempre serán unicos, bueno tal vez no todos jaja."* o se cambia por una de las variantes institucionales.
+4. **Subir todos los archivos al repositorio `tonocotto96.github.io/Huerto-Del-Molino`:**
+   * `index.html` + `titahelados.jpg`
+   * `reto_grinch.html`
+   * `radio_grinch.html` + `pista1.m4a` (o `.mp3`), `pista2.m4a` (o `.mp3`), `pista3.m4a` (o `.mp3`)
+5. **Preparación física y logística del día del evento:**
+   * **Paso 0:** Armar la caja debajo del árbol (`DE: ALGUIEN QUE NO LE GUSTA LA NAVIDAD` / `PARA: FAM JUAREZ`), pegar `QR01` debajo y verificar los enlaces en Drive de `pikachu.png` (`QR02`) y el meme del mono (`tonocotto96.github.io/Huerto-Del-Molino`).
+   * **Paso 2:** Pegar `QR03` debajo del columpio del parque de la colina y esconder **`TACUAZINES2026`** en el segundo punto del parque.
+   * **Paso 3C / 4:** Entregar a **la Tita** la tarjetita física con las 3 coordenadas, imprimir el **`QR04`** (apuntando a `tonocotto96.github.io/Huerto-Del-Molino/radio_grinch.html`), recortarlo en **3 piezas** y esconder una en **la mesa**, otra en **la nevera** y otra en **el sofá**.
+   * **Paso 5A:** Coordinar con la persona en Nueva York (`40.75634, -73.33431`) para que cuando la llamen a desearle Feliz Navidad les dé la clave **`CHAPINAENNUEVAYOL`**.
+6. **Prueba integral en celular (Android y iPhone):**
+   * Probar toda la cadena desde `QR01` hasta el envío del correo ganador con selfie.
