@@ -45,6 +45,125 @@
       margin-left: 2px;
       animation: cursorBlink 0.8s infinite;
     }
+
+    /* Modo claro navideño */
+    body.light-mode {
+      background: linear-gradient(to bottom, #f0fdf4, #fefce8, #fff1f2) !important;
+      color: #1c1917 !important;
+    }
+    body.light-mode .typing-cursor::after {
+      color: #15803d;
+    }
+    body.light-mode header,
+    body.light-mode #riddle-2a-section,
+    body.light-mode #code-2c-section,
+    body.light-mode #step-3-unlocked-box,
+    body.light-mode #step-2-collapsed-bar,
+    body.light-mode #footer-settings-menu,
+    body.light-mode #report-modal-card,
+    body.light-mode #fail-modal-card {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(22, 163, 74, 0.35) !important;
+      color: #1c1917 !important;
+      box-shadow: 0 12px 32px rgba(20, 83, 45, 0.1) !important;
+    }
+    body.light-mode #tita-quiz-container {
+      background-color: #f8fafc !important;
+      border-color: rgba(22, 163, 74, 0.35) !important;
+    }
+    body.light-mode #header-intro-box,
+    body.light-mode #riddle-blockquote,
+    body.light-mode #grinch-tita-message {
+      background-color: #f1f5f9 !important;
+      border-color: #16a34a !important;
+      color: #1e293b !important;
+    }
+    body.light-mode #grinch-tita-message {
+      border-left-color: #d97706 !important;
+    }
+    body.light-mode #grinch-tita-message .font-bold {
+      color: #0f172a !important;
+    }
+    body.light-mode #code-2c-input,
+    body.light-mode #report-name-input,
+    body.light-mode #report-message-input {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    body.light-mode #quiz-options-list button {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+    body.light-mode #quiz-options-list button:hover {
+      background-color: #f0fdf4 !important;
+      border-color: #16a34a !important;
+    }
+    body.light-mode #quiz-options-list button span:first-child {
+      background-color: #ecfdf5 !important;
+      border-color: #86efac !important;
+      color: #15803d !important;
+    }
+    body.light-mode h1,
+    body.light-mode #quiz-progress-label,
+    body.light-mode .text-lime-400,
+    body.light-mode .text-lime-300 {
+      color: #15803d !important;
+    }
+    body.light-mode #quiz-question-text,
+    body.light-mode #riddle-code-hint,
+    body.light-mode #step-2-collapsed-bar span {
+      color: #1e293b !important;
+    }
+    body.light-mode #grinch-warning-box {
+      background-color: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    body.light-mode #quiz-correct-feedback {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #166534 !important;
+    }
+    body.light-mode #quiz-completed-view {
+      background-color: #ecfdf5 !important;
+      border-color: #16a34a !important;
+    }
+    body.light-mode #quiz-completed-view p,
+    body.light-mode #fail-modal-card p,
+    body.light-mode #report-modal-card p {
+      color: #1e293b !important;
+    }
+    body.light-mode #report-modal-card h2 {
+      color: #15803d !important;
+    }
+    body.light-mode #theme-switch-track {
+      background-color: #cbd5e1 !important;
+    }
+    body.light-mode #theme-switch-thumb {
+      transform: translateX(0) !important;
+    }
+    #light-mode-secret-qr {
+      display: none;
+    }
+    body.light-mode #light-mode-secret-qr {
+      display: inline-flex;
+    }
+    body.light-mode #footer-back-link,
+    body.light-mode #footer-settings-btn {
+      color: #475569 !important;
+    }
+    body.light-mode #footer-back-link:hover,
+    body.light-mode #footer-settings-btn:hover {
+      color: #15803d !important;
+    }
+    body.light-mode #footer-settings-menu button {
+      color: #1e293b !important;
+    }
+    body.light-mode #footer-settings-menu button:hover {
+      background-color: #f1f5f9 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-gradient-to-b from-[#061c10] via-[#0c301c] to-[#1c080c] text-stone-100 antialiased selection:bg-lime-400 selection:text-stone-950 relative overflow-x-hidden">
@@ -67,7 +186,7 @@
       </div>
 
       <img
-        src="Iconos-Grinch-Navidad/icons8-grinch-192.png"
+        src="Images/Iconos-Grinch-Navidad/icons8-grinch-192.png"
         alt="Grinch"
         class="w-20 h-20 sm:w-24 sm:h-24 object-contain mx-auto animate-float drop-shadow-[0_0_18px_rgba(163,230,53,0.45)]"
       />
@@ -279,7 +398,7 @@
             <!-- Reloj de castigo de 30 segundos si falla el reto mental -->
             <div id="mental-lockout-box" class="hidden bg-black/75 border border-red-400/60 rounded-xl p-3.5 text-center space-y-1.5 animate-fade-in">
               <div class="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-300">
-                <img src="Iconos-Grinch-Navidad/icons8-grinch-48.png" alt="" class="w-5 h-5 object-contain" />
+                <img src="Images/Iconos-Grinch-Navidad/icons8-grinch-48.png" alt="" class="w-5 h-5 object-contain" />
                 <span>Congelado por el Grinch</span>
               </div>
               <div id="mental-lockout-timer" class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-amber-300">
@@ -312,15 +431,177 @@
         </div>
     </section>
 
-    <div class="text-center">
-      <a href="index.html" class="inline-block py-2 px-3 text-xs sm:text-sm text-stone-400 hover:text-lime-300 transition-colors">
+    <footer class="flex items-center justify-between gap-3 pt-1">
+      <a
+        id="footer-back-link"
+        href="index.html"
+        class="inline-block py-2 px-3 text-xs sm:text-sm text-stone-400 hover:text-lime-300 transition-colors"
+      >
         ← Volver a El Huerto Del Molino
       </a>
+
+      <div class="flex items-center gap-2.5">
+        <div id="light-mode-secret-qr" class="items-center animate-fade-in">
+          <img
+            src="QRs/QR_Fail.png"
+            onerror="if (!this.dataset.triedJpg) { this.dataset.triedJpg = '1'; this.src = 'QRs/QR_Fail.jpg'; }"
+            alt="QR oculto"
+            class="w-20 h-20 sm:w-24 sm:h-24 object-contain"
+          />
+        </div>
+
+        <div class="relative">
+        <button
+          type="button"
+          id="footer-settings-btn"
+          onclick="toggleFooterSettingsMenu(event)"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-label="Ajustes"
+          title="Opciones del sitio"
+          class="inline-flex items-center justify-center p-2.5 rounded-xl text-stone-400 hover:text-lime-300 hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+
+        <!-- Menú tooltip desplegable hacia arriba -->
+        <div
+          id="footer-settings-menu"
+          class="hidden absolute bottom-full right-0 mb-2 w-60 bg-[#0e1b14]/95 backdrop-blur-md border border-lime-400/35 rounded-2xl p-1.5 shadow-2xl z-30 animate-fade-in"
+        >
+          <button
+            type="button"
+            onclick="openReportModal()"
+            class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm text-stone-200 hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
+          >
+            <span>🚩</span>
+            <span>Reportar esta web</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleSiteTheme()"
+            role="switch"
+            aria-checked="true"
+            id="theme-toggle-btn"
+            class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm text-stone-200 hover:bg-white/10 transition-colors flex items-center justify-between gap-2 cursor-pointer"
+          >
+            <span class="flex items-center gap-2.5">
+              <span id="theme-toggle-icon">🌙</span>
+              <span id="theme-toggle-label">Modo oscuro</span>
+            </span>
+            <span
+              id="theme-switch-track"
+              class="relative inline-flex h-5 w-10 shrink-0 items-center rounded-full bg-lime-500 transition-colors p-0.5"
+            >
+              <span
+                id="theme-switch-thumb"
+                class="inline-block h-4 w-4 rounded-full bg-white shadow transition-transform duration-200 translate-x-5"
+              ></span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openFailPopup()"
+            class="w-full text-left px-3 py-2.5 rounded-xl text-xs sm:text-sm text-stone-200 hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
+          >
+            <span>🔒</span>
+            <span>Saltar reto</span>
+          </button>
+        </div>
+      </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: Reportar esta web (FormSubmit) -->
+  <div
+    id="report-site-modal"
+    onclick="if (event.target === this) closeReportModal()"
+    class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+  >
+    <div id="report-modal-card" class="w-full max-w-md bg-[#0e1b14] border border-lime-400/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-mono-tech text-sm sm:text-base font-bold text-lime-300 uppercase tracking-wider">
+          🚩 Buzón de quejas (o halagos)
+        </h2>
+        <button
+          type="button"
+          onclick="closeReportModal()"
+          class="text-stone-400 hover:text-white text-lg leading-none px-2 py-1 cursor-pointer"
+          aria-label="Cerrar"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+        ¿Quieres enviarle un mensaje al creador del reto? Cuéntale si estuvo demasiado fácil, si te sacó canas verdes o si simplemente crees que está loco.
+      </p>
+
+      <form id="report-site-form" onsubmit="submitReportForm(event)" class="space-y-3">
+        <input
+          type="text"
+          id="report-name-input"
+          required
+          placeholder="Tu nombre"
+          class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400"
+        />
+        <textarea
+          id="report-message-input"
+          rows="3"
+          required
+          placeholder="Ej: ¡Este reto estuvo imposible! / ¡Estuvo buenísimo!..."
+          class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400 resize-none"
+        ></textarea>
+
+        <div id="report-form-status" class="hidden text-xs rounded-xl p-2.5 text-center"></div>
+
+        <button
+          type="submit"
+          id="report-submit-btn"
+          class="w-full bg-lime-500 hover:bg-lime-400 active:scale-[0.99] text-stone-950 font-extrabold py-3 px-4 rounded-xl shadow-md transition-all cursor-pointer text-sm"
+        >
+          Enviar al creador
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal trampa: fail.jpg -->
+  <div
+    id="fail-popup-modal"
+    onclick="if (event.target === this) closeFailPopup()"
+    class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+  >
+    <div id="fail-modal-card" class="w-full max-w-sm bg-[#0e1b14] border-2 border-red-500/60 rounded-3xl p-4 sm:p-5 shadow-2xl text-center space-y-3.5 animate-fade-in">
+      <img
+        src="Images/fail.jpg"
+        alt="¡Caíste en la trampa del Grinch!"
+        class="w-full max-h-[60vh] object-contain rounded-2xl border border-white/10 mx-auto"
+      />
+      <p class="text-sm sm:text-base font-semibold text-stone-200 leading-relaxed">
+        <img src="Images/Iconos-Grinch-Navidad/icons8-grinch-36.png" alt="Grinch" class="inline-block w-6 h-6 align-text-bottom mr-1" />¡Ja, ja, ja! ¿En serio creíste que te iba a dejar saltar el reto así de fácil? ¡Sigue jugando!
+      </p>
+      <button
+        type="button"
+        onclick="closeFailPopup()"
+        class="w-full bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-extrabold py-2.5 px-4 rounded-xl transition-all cursor-pointer text-sm"
+      >
+        Cerrar
+      </button>
     </div>
   </div>
 
   <script>
     const POINT_2C_CODE = "TACUAZINES2026";
+    // Reemplaza por tu correo real para recibir reportes vía FormSubmit.co
+    const REPORT_TARGET_EMAIL = "carloscotto@galileo.edu";
+    const GRINCH_THEME_KEY = "grinch_theme";
     const RIDDLE_LINES = [
       "“Creíste que todo estaba en tu pantalla,",
       "pero el frío de afuera también te acompaña.",
@@ -495,7 +776,7 @@
           { text: "A esta hora debería luchar con mi propio rencor..." },
           { br: true },
           { text: "pero si lo dejo para más noche, aún podemos jugar mejor. " },
-          { img: "Iconos-Grinch-Navidad/icons8-grinch-36.png", alt: "Grinch", cls: "inline-block w-5 h-5 align-text-bottom" }
+          { img: "Images/Iconos-Grinch-Navidad/icons8-grinch-36.png", alt: "Grinch", cls: "inline-block w-5 h-5 align-text-bottom" }
         ]
       },
       {
@@ -1557,6 +1838,179 @@
           handleWithTitaClick();
         }
       }
+    });
+
+    function applySiteTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      const iconEl = document.getElementById("theme-toggle-icon");
+      const labelEl = document.getElementById("theme-toggle-label");
+      const btnEl = document.getElementById("theme-toggle-btn");
+      if (iconEl) iconEl.textContent = "🌙";
+      if (labelEl) labelEl.textContent = "Modo oscuro";
+      if (btnEl) btnEl.setAttribute("aria-checked", isLight ? "false" : "true");
+    }
+
+    function toggleSiteTheme() {
+      const nextTheme = document.body.classList.contains("light-mode") ? "dark" : "light";
+      applySiteTheme(nextTheme);
+      try {
+        localStorage.setItem(GRINCH_THEME_KEY, nextTheme);
+      } catch (e) {}
+    }
+
+    function toggleFooterSettingsMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById("footer-settings-menu");
+      const btn = document.getElementById("footer-settings-btn");
+      if (!menu || !btn) return;
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !isHidden);
+      btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+    }
+
+    function closeFooterSettingsMenu() {
+      const menu = document.getElementById("footer-settings-menu");
+      const btn = document.getElementById("footer-settings-btn");
+      if (menu) menu.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function openReportModal() {
+      closeFooterSettingsMenu();
+      const modal = document.getElementById("report-site-modal");
+      const statusEl = document.getElementById("report-form-status");
+      if (statusEl) {
+        statusEl.className = "hidden text-xs rounded-xl p-2.5 text-center";
+        statusEl.textContent = "";
+      }
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeReportModal() {
+      const modal = document.getElementById("report-site-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    async function submitReportForm(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("report-name-input");
+      const messageInput = document.getElementById("report-message-input");
+      const statusEl = document.getElementById("report-form-status");
+      const submitBtn = document.getElementById("report-submit-btn");
+
+      const name = (nameInput?.value || "").trim();
+      const message = (messageInput?.value || "").trim();
+      if (!name || !message) return;
+
+      if (!REPORT_TARGET_EMAIL || REPORT_TARGET_EMAIL.includes("ejemplo.com")) {
+        if (statusEl) {
+          statusEl.className = "bg-amber-950/80 border border-amber-400/50 text-amber-200 text-xs rounded-xl p-2.5 text-center";
+          statusEl.textContent = "⚠️ Falta configurar el correo destino en REPORT_TARGET_EMAIL.";
+        }
+        return;
+      }
+
+      if (window.location.protocol === "file:") {
+        const mailtoUrl = `mailto:${encodeURIComponent(REPORT_TARGET_EMAIL)}?subject=${encodeURIComponent("Reporte desde Reto del Grinch")}&body=${encodeURIComponent(`Nombre: ${name}\n\nMensaje:\n${message}`)}`;
+        if (statusEl) {
+          statusEl.className = "bg-amber-950/85 border border-amber-400/50 text-amber-200 text-xs rounded-xl p-3 text-center space-y-2";
+          statusEl.innerHTML = `
+            <p>⚠️ El envío directo requiere abrir la página desde un servidor web (http/https). En local puedes enviarlo con tu app de correo:</p>
+            <a href="${mailtoUrl}" class="inline-block bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg">Abrir app de correo</a>
+          `;
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando...";
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(REPORT_TARGET_EMAIL)}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            nombre: name,
+            mensaje: message,
+            _subject: "Reporte desde Reto del Grinch"
+          })
+        });
+
+        clearTimeout(timeoutId);
+        const data = await res.json().catch(() => null);
+        if (!res.ok || (data && (data.success === false || data.success === "false"))) {
+          throw new Error((data && data.message) || "Error al enviar");
+        }
+
+        if (statusEl) {
+          statusEl.className = "bg-emerald-950/90 border border-lime-400/60 text-lime-200 text-xs rounded-xl p-2.5 text-center";
+          statusEl.textContent = "✅ ¡Mensaje enviado al creador! Gracias por participar.";
+        }
+        if (nameInput) nameInput.value = "";
+        if (messageInput) messageInput.value = "";
+      } catch (e) {
+        clearTimeout(timeoutId);
+        const mailtoUrl = `mailto:${encodeURIComponent(REPORT_TARGET_EMAIL)}?subject=${encodeURIComponent("Reporte desde Reto del Grinch")}&body=${encodeURIComponent(`Nombre: ${name}\n\nMensaje:\n${message}`)}`;
+        if (statusEl) {
+          statusEl.className = "bg-red-950/85 border border-red-400/60 text-red-200 text-xs rounded-xl p-3 text-center space-y-2";
+          statusEl.innerHTML = `
+            <p>❌ ${e.name === "AbortError" ? "El servidor tardó demasiado en responder." : "No se pudo enviar automáticamente."}</p>
+            <a href="${mailtoUrl}" class="inline-block bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg">Enviar por app de correo</a>
+          `;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Enviar al creador";
+        }
+      }
+    }
+
+    function openFailPopup() {
+      closeFooterSettingsMenu();
+      const modal = document.getElementById("fail-popup-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeFailPopup() {
+      const modal = document.getElementById("fail-popup-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("footer-settings-menu");
+      const btn = document.getElementById("footer-settings-btn");
+      if (!menu || menu.classList.contains("hidden")) return;
+      if (!menu.contains(e.target) && btn && !btn.contains(e.target)) {
+        closeFooterSettingsMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeFooterSettingsMenu();
+        closeReportModal();
+        closeFailPopup();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedTheme = localStorage.getItem(GRINCH_THEME_KEY);
+        if (savedTheme === "light") {
+          applySiteTheme("light");
+        }
+      } catch (e) {}
     });
 
     function restoreSavedQuizState() {
