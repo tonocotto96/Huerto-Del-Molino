@@ -539,7 +539,7 @@
         </button>
       </div>
 
-      <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+      <p id="report-modal-desc" class="text-xs sm:text-sm text-stone-300 leading-relaxed">
         ¿Quieres enviarle un mensaje al creador del reto? Cuéntale si estuvo demasiado fácil, si te sacó canas verdes o si simplemente crees que está loco.
       </p>
 
@@ -599,8 +599,10 @@
 
   <script>
     const POINT_2C_CODE = "TACUAZINES2026";
-    // Reemplaza por tu correo real para recibir reportes vía FormSubmit.co
     const REPORT_TARGET_EMAIL = "carloscotto@galileo.edu";
+    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScUnJD32fwKoGyCfcNhKMhqdA2Z_2lvMK7tPm_eHq0QWmZTQA/formResponse";
+    const GOOGLE_FORM_ENTRY_NAME = "entry.1970209109";
+    const GOOGLE_FORM_ENTRY_COMMENT = "entry.1664386467";
     const GRINCH_THEME_KEY = "grinch_theme";
     const RIDDLE_LINES = [
       "“Creíste que todo estaba en tu pantalla,",
@@ -1879,7 +1881,15 @@
     function openReportModal() {
       closeFooterSettingsMenu();
       const modal = document.getElementById("report-site-modal");
+      const descEl = document.getElementById("report-modal-desc");
+      const nameInput = document.getElementById("report-name-input");
+      const messageInput = document.getElementById("report-message-input");
+      const submitBtn = document.getElementById("report-submit-btn");
       const statusEl = document.getElementById("report-form-status");
+      if (descEl) descEl.classList.remove("hidden");
+      if (nameInput) nameInput.classList.remove("hidden");
+      if (messageInput) messageInput.classList.remove("hidden");
+      if (submitBtn) submitBtn.classList.remove("hidden");
       if (statusEl) {
         statusEl.className = "hidden text-xs rounded-xl p-2.5 text-center";
         statusEl.textContent = "";
@@ -1911,60 +1921,52 @@
         return;
       }
 
-      if (window.location.protocol === "file:") {
-        const mailtoUrl = `mailto:${encodeURIComponent(REPORT_TARGET_EMAIL)}?subject=${encodeURIComponent("Reporte desde Reto del Grinch")}&body=${encodeURIComponent(`Nombre: ${name}\n\nMensaje:\n${message}`)}`;
-        if (statusEl) {
-          statusEl.className = "bg-amber-950/85 border border-amber-400/50 text-amber-200 text-xs rounded-xl p-3 text-center space-y-2";
-          statusEl.innerHTML = `
-            <p>⚠️ El envío directo requiere abrir la página desde un servidor web (http/https). En local puedes enviarlo con tu app de correo:</p>
-            <a href="${mailtoUrl}" class="inline-block bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg">Abrir app de correo</a>
-          `;
-        }
-        return;
-      }
-
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = "Enviando...";
       }
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
 
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(REPORT_TARGET_EMAIL)}`, {
+        const formData = new URLSearchParams();
+        formData.append(GOOGLE_FORM_ENTRY_NAME, name);
+        formData.append(GOOGLE_FORM_ENTRY_COMMENT, `[Reto Grinch] ${message}`);
+
+        await fetch(GOOGLE_FORM_URL, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
+          mode: "no-cors",
           signal: controller.signal,
-          body: JSON.stringify({
-            nombre: name,
-            mensaje: message,
-            _subject: "Reporte desde Reto del Grinch"
-          })
+          body: formData
         });
 
         clearTimeout(timeoutId);
-        const data = await res.json().catch(() => null);
-        if (!res.ok || (data && (data.success === false || data.success === "false"))) {
-          throw new Error((data && data.message) || "Error al enviar");
+        const descEl = document.getElementById("report-modal-desc");
+        if (descEl) descEl.classList.add("hidden");
+        if (nameInput) {
+          nameInput.value = "";
+          nameInput.classList.add("hidden");
         }
-
+        if (messageInput) {
+          messageInput.value = "";
+          messageInput.classList.add("hidden");
+        }
+        if (submitBtn) submitBtn.classList.add("hidden");
         if (statusEl) {
-          statusEl.className = "bg-emerald-950/90 border border-lime-400/60 text-lime-200 text-xs rounded-xl p-2.5 text-center";
+          statusEl.className = "bg-emerald-950/90 border border-lime-400/60 text-lime-200 text-xs sm:text-sm font-semibold rounded-xl p-3.5 text-center";
           statusEl.textContent = "✅ ¡Mensaje enviado al creador! Gracias por participar.";
         }
-        if (nameInput) nameInput.value = "";
-        if (messageInput) messageInput.value = "";
+        setTimeout(() => {
+          closeReportModal();
+        }, 3000);
       } catch (e) {
         clearTimeout(timeoutId);
         const mailtoUrl = `mailto:${encodeURIComponent(REPORT_TARGET_EMAIL)}?subject=${encodeURIComponent("Reporte desde Reto del Grinch")}&body=${encodeURIComponent(`Nombre: ${name}\n\nMensaje:\n${message}`)}`;
         if (statusEl) {
           statusEl.className = "bg-red-950/85 border border-red-400/60 text-red-200 text-xs rounded-xl p-3 text-center space-y-2";
           statusEl.innerHTML = `
-            <p>❌ ${e.name === "AbortError" ? "El servidor tardó demasiado en responder." : (e.message || "No se pudo enviar automáticamente.")}</p>
+            <p>❌ ${e.name === "AbortError" ? "El servidor tardó demasiado en responder." : "No se pudo enviar automáticamente."}</p>
             <a href="${mailtoUrl}" class="inline-block bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg">Enviar por app de correo</a>
           `;
         }
