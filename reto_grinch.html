@@ -1964,7 +1964,7 @@
         if (statusEl) {
           statusEl.className = "bg-red-950/85 border border-red-400/60 text-red-200 text-xs rounded-xl p-3 text-center space-y-2";
           statusEl.innerHTML = `
-            <p>❌ ${e.name === "AbortError" ? "El servidor tardó demasiado en responder." : "No se pudo enviar automáticamente."}</p>
+            <p>❌ ${e.name === "AbortError" ? "El servidor tardó más de 5s en responder." : (e.message || "No se pudo enviar automáticamente.")}</p>
             <a href="${mailtoUrl}" class="inline-block bg-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg">Enviar por app de correo</a>
           `;
         }
