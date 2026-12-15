@@ -76,7 +76,7 @@
         La Búsqueda del Regalo de Navidad del Grinch
       </h1>
 
-      <div class="bg-white/10 border border-white/15 rounded-2xl p-4 font-story text-sm sm:text-base text-stone-200 leading-relaxed">
+      <div id="header-intro-box" class="bg-white/10 border border-white/15 rounded-2xl p-4 font-story text-[15px] sm:text-lg italic text-stone-100 leading-relaxed">
         Rompiste el primer candado con tu memoria, pero esto era solo la puerta de entrada: el Grinch escondió la verdadera Navidad fuera de esta pantalla.
       </div>
     </header>
@@ -340,8 +340,10 @@
     }
 
     function acceptGrinchChallenge() {
+      const introBox = document.getElementById("header-intro-box");
       const acceptBox = document.getElementById("accept-challenge-box");
       const riddleSection = document.getElementById("riddle-2a-section");
+      if (introBox) introBox.classList.add("hidden");
       if (acceptBox) acceptBox.classList.add("hidden");
       if (riddleSection) {
         riddleSection.classList.remove("hidden");
@@ -987,15 +989,24 @@
 
     function toggleStep2Riddle() {
       const riddleSection = document.getElementById("riddle-2a-section");
+      const codeSection = document.getElementById("code-2c-section");
+      const codeHint = document.getElementById("riddle-code-hint");
+      const codeInput = document.getElementById("code-2c-input");
       const toggleBtn = document.getElementById("toggle-step-2-btn");
       if (!riddleSection || !toggleBtn) return;
 
       const isHidden = riddleSection.classList.contains("hidden");
       if (isHidden) {
         riddleSection.classList.remove("hidden");
+        if (codeHint) codeHint.classList.remove("hidden");
+        if (codeSection) codeSection.classList.remove("hidden");
+        if (codeInput && !codeInput.value) {
+          codeInput.value = POINT_2C_CODE;
+        }
         toggleBtn.textContent = "Ocultar";
       } else {
         riddleSection.classList.add("hidden");
+        if (codeSection) codeSection.classList.add("hidden");
         toggleBtn.textContent = "Ver";
       }
     }
@@ -1012,7 +1023,10 @@
       const cleanValue = input.value.replace(/\s+/g, "").toUpperCase();
 
       if (cleanValue === POINT_2C_CODE) {
-        localStorage.setItem(GRINCH_PROGRESS_KEY, "step3a");
+        if (localStorage.getItem(GRINCH_PROGRESS_KEY) !== "step3b") {
+          localStorage.setItem(GRINCH_PROGRESS_KEY, "step3a");
+        }
+        input.value = POINT_2C_CODE;
         errorBox.classList.add("hidden");
         if (riddleSection) riddleSection.classList.add("hidden");
         if (codeSection) codeSection.classList.add("hidden");
@@ -1388,15 +1402,21 @@
       const savedStep = localStorage.getItem(GRINCH_PROGRESS_KEY);
       if (savedStep !== "step3a" && savedStep !== "step3b") return;
 
+      const introBox = document.getElementById("header-intro-box");
       const acceptBox = document.getElementById("accept-challenge-box");
       const riddleSection = document.getElementById("riddle-2a-section");
       const codeSection = document.getElementById("code-2c-section");
+      const codeHint = document.getElementById("riddle-code-hint");
+      const codeInput = document.getElementById("code-2c-input");
       const collapsedBar = document.getElementById("step-2-collapsed-bar");
       const unlockedBox = document.getElementById("step-3-unlocked-box");
 
+      if (introBox) introBox.classList.add("hidden");
       if (acceptBox) acceptBox.classList.add("hidden");
       if (riddleSection) riddleSection.classList.add("hidden");
       if (codeSection) codeSection.classList.add("hidden");
+      if (codeHint) codeHint.classList.remove("hidden");
+      if (codeInput) codeInput.value = POINT_2C_CODE;
       if (collapsedBar) collapsedBar.classList.remove("hidden");
 
       renderFullRiddle(false);
