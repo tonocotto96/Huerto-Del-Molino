@@ -270,7 +270,12 @@
           onclick="togglePlayPause()"
           class="flex-1 bg-lime-500 hover:bg-lime-400 active:scale-[0.98] text-stone-950 font-extrabold py-3.5 px-4 rounded-2xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 text-sm"
         >
-          <span id="play-icon">▶</span>
+          <svg id="icon-play" class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          <svg id="icon-pause" class="hidden w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+          </svg>
           <span id="play-label">Sintonizar Radio</span>
         </button>
 
@@ -281,18 +286,23 @@
           aria-pressed="false"
           aria-label="Invertir señal"
           title="Invertir señal"
-          class="bg-stone-800 hover:bg-stone-700 active:scale-[0.98] text-stone-200 border border-stone-700 font-semibold py-3.5 px-4 rounded-2xl transition-all cursor-pointer text-sm"
+          class="inline-flex items-center justify-center bg-stone-800 hover:bg-stone-700 active:scale-[0.98] text-stone-200 border border-stone-700 font-semibold py-3.5 px-4 rounded-2xl transition-all cursor-pointer"
         >
-          ⇄
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+          </svg>
         </button>
 
         <button
           type="button"
           onclick="restartRadio()"
           aria-label="Reiniciar pista"
-          class="bg-stone-800 hover:bg-stone-700 active:scale-[0.98] text-stone-200 border border-stone-700 font-semibold py-3.5 px-4 rounded-2xl transition-all cursor-pointer text-sm"
+          title="Reiniciar pista"
+          class="inline-flex items-center justify-center bg-stone-800 hover:bg-stone-700 active:scale-[0.98] text-stone-200 border border-stone-700 font-semibold py-3.5 px-4 rounded-2xl transition-all cursor-pointer"
         >
-          ↺
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" />
+          </svg>
         </button>
       </div>
 
@@ -316,6 +326,7 @@
           type="text"
           id="secret-code-input"
           autocomplete="off"
+          oninput="this.value = this.value.replace(/\s+/g, '')"
           placeholder="Ingresa el código..."
           class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-400 transition-colors"
         />
@@ -1015,13 +1026,7 @@
           btn.classList.add("bg-stone-800", "hover:bg-stone-700", "text-stone-200", "border-stone-700");
         }
       }
-      stopActiveClueSource();
-      INTERFERENCES.forEach(item => {
-        item.heardInSlowMode = false;
-      });
-      if (isPlaying) {
-        startMainTrack(elapsedTime);
-      }
+      pauseAndResetRadio();
     }
 
     function playClueClip(fileIndex, rate, gainValue) {
@@ -1083,7 +1088,8 @@
       lastFrameTime = performance.now();
       startAmbientFmNoise();
       startMainTrack(elapsedTime);
-      document.getElementById("play-icon").textContent = "⏸";
+      document.getElementById("icon-play").classList.add("hidden");
+      document.getElementById("icon-pause").classList.remove("hidden");
       document.getElementById("play-label").textContent = "Pausar Radio";
       animFrameId = requestAnimationFrame(updateAudioLoop);
     }
@@ -1097,7 +1103,8 @@
       if (animFrameId) {
         cancelAnimationFrame(animFrameId);
       }
-      document.getElementById("play-icon").textContent = "▶";
+      document.getElementById("icon-pause").classList.add("hidden");
+      document.getElementById("icon-play").classList.remove("hidden");
       document.getElementById("play-label").textContent = "Sintonizar Radio";
       drawIdleWave();
     }
@@ -1105,7 +1112,6 @@
     function restartRadio() {
       ensureAudioContext();
       pauseAndResetRadio();
-      playRadio();
     }
 
     function updateAudioLoop(now) {
@@ -1293,7 +1299,7 @@
       event.preventDefault();
       const input = document.getElementById("secret-code-input");
       const errorBox = document.getElementById("code-error-box");
-      const typed = input.value.trim().toUpperCase();
+      const typed = (input.value || "").replace(/\s+/g, "").toUpperCase();
 
       if (typed === SECRET_RADIO_CODE) {
         errorBox.classList.add("hidden");
