@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Búsqueda del Regalo de Navidad del Grinch</title>
+  <title>Reto del Grinch</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="Images/Iconos-Grinch-Navidad/icons8-grinch-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="Images/Iconos-Grinch-Navidad/icons8-grinch-96.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="Images/Iconos-Grinch-Navidad/icons8-grinch-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +64,7 @@
     body.light-mode #step-2-collapsed-bar,
     body.light-mode #footer-settings-menu,
     body.light-mode #report-modal-card,
+    body.light-mode #reto2-modal-card,
     body.light-mode #fail-modal-card {
       background-color: rgba(255, 255, 255, 0.92) !important;
       border-color: rgba(22, 163, 74, 0.35) !important;
@@ -86,10 +90,17 @@
     }
     body.light-mode #code-2c-input,
     body.light-mode #report-name-input,
-    body.light-mode #report-message-input {
+    body.light-mode #report-subject-input,
+    body.light-mode #report-message-input,
+    body.light-mode #reto2-modal-card input:not(.border-red-500) {
       background-color: #ffffff !important;
       border-color: #cbd5e1 !important;
       color: #0f172a !important;
+    }
+    body.light-mode #reto2-modal-card input.border-red-500 {
+      background-color: #fef2f2 !important;
+      border-color: #ef4444 !important;
+      color: #991b1b !important;
     }
     body.light-mode #quiz-options-list button {
       background-color: #ffffff !important;
@@ -132,11 +143,19 @@
     }
     body.light-mode #quiz-completed-view p,
     body.light-mode #fail-modal-card p,
-    body.light-mode #report-modal-card p {
+    body.light-mode #report-modal-card p,
+    body.light-mode #reto2-modal-card p,
+    body.light-mode #reto2-modal-card label {
       color: #1e293b !important;
     }
-    body.light-mode #report-modal-card h2 {
+    body.light-mode #report-modal-card h2,
+    body.light-mode #reto2-modal-card h2 {
       color: #15803d !important;
+    }
+    body.light-mode #reto2-badge {
+      background-color: #dcfce7 !important;
+      color: #166534 !important;
+      border-color: #86efac !important;
     }
     body.light-mode #theme-switch-track {
       background-color: #cbd5e1 !important;
@@ -150,11 +169,9 @@
     body.light-mode #light-mode-secret-qr {
       display: inline-flex;
     }
-    body.light-mode #footer-back-link,
     body.light-mode #footer-settings-btn {
       color: #475569 !important;
     }
-    body.light-mode #footer-back-link:hover,
     body.light-mode #footer-settings-btn:hover {
       color: #15803d !important;
     }
@@ -431,15 +448,7 @@
         </div>
     </section>
 
-    <footer class="flex items-center justify-between gap-3 pt-1">
-      <a
-        id="footer-back-link"
-        href="index.html"
-        class="inline-block py-2 px-3 text-xs sm:text-sm text-stone-400 hover:text-lime-300 transition-colors"
-      >
-        ← Volver a El Huerto Del Molino
-      </a>
-
+    <footer class="flex items-center justify-end gap-3 pt-1">
       <div class="flex items-center gap-2.5">
         <div id="light-mode-secret-qr" class="items-center animate-fade-in">
           <img
@@ -547,14 +556,18 @@
         <input
           type="text"
           id="report-name-input"
-          required
           placeholder="Tu nombre"
+          class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400"
+        />
+        <input
+          type="text"
+          id="report-subject-input"
+          placeholder="Asunto"
           class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400"
         />
         <textarea
           id="report-message-input"
           rows="3"
-          required
           placeholder="Ej: ¡Este reto estuvo imposible! / ¡Estuvo buenísimo!..."
           class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-stone-400 resize-none"
         ></textarea>
@@ -567,6 +580,92 @@
           class="w-full bg-lime-500 hover:bg-lime-400 active:scale-[0.99] text-stone-950 font-extrabold py-3 px-4 rounded-xl shadow-md transition-all cursor-pointer text-sm"
         >
           Enviar al creador
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Reto 2 secundario (El Repertorio del Grinch) -->
+  <div
+    id="reto2-modal"
+    onclick="if (event.target === this) closeReto2Modal()"
+    class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+  >
+    <div id="reto2-modal-card" class="w-full max-w-md bg-[#0e1b14] border border-lime-400/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-start justify-between gap-2">
+        <div class="space-y-1">
+          <span id="reto2-badge" class="inline-block text-[10px] font-mono-tech font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-lime-400/15 text-lime-300 border border-lime-400/30">
+            Reto Secundario
+          </span>
+          <h2 class="font-mono-tech text-sm sm:text-base font-bold text-lime-300 uppercase tracking-wider flex items-center gap-2">
+            <img src="Images/Iconos-Grinch-Navidad/icons8-grinch-48.png" alt="Grinch" class="w-5 h-5 object-contain shrink-0" />
+            <span>🎵 El Repertorio del Grinch</span>
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeReto2Modal()"
+          class="text-stone-400 hover:text-white text-lg leading-none px-2 py-1 cursor-pointer"
+          aria-label="Cerrar"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+        Gracias por ser mi fan. En agradecimiento a mi fiel seguidor, si completas abajo los nombres de las canciones de mi repertorio ganarás un premio chiquito pero extra del reto principal.
+      </p>
+
+      <form id="reto2-form" onsubmit="validateReto2Form(event)" class="space-y-2.5">
+        <div>
+          <label for="reto2-song-1" class="block text-[11px] font-mono-tech text-stone-400 mb-1">Canción 1</label>
+          <input
+            type="text"
+            id="reto2-song-1"
+            autocomplete="off"
+            placeholder="Nombre de la canción 1"
+            class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2 text-sm text-white placeholder:text-stone-500 transition-colors"
+          />
+        </div>
+        <div>
+          <label for="reto2-song-2" class="block text-[11px] font-mono-tech text-stone-400 mb-1">Canción 2</label>
+          <input
+            type="text"
+            id="reto2-song-2"
+            autocomplete="off"
+            placeholder="Nombre de la canción 2"
+            class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2 text-sm text-white placeholder:text-stone-500 transition-colors"
+          />
+        </div>
+        <div>
+          <label for="reto2-song-3" class="block text-[11px] font-mono-tech text-stone-400 mb-1">Canción 3</label>
+          <input
+            type="text"
+            id="reto2-song-3"
+            autocomplete="off"
+            placeholder="Nombre de la canción 3"
+            class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2 text-sm text-white placeholder:text-stone-500 transition-colors"
+          />
+        </div>
+        <div>
+          <label for="reto2-song-4" class="block text-[11px] font-mono-tech text-stone-400 mb-1">Canción 4</label>
+          <input
+            type="text"
+            id="reto2-song-4"
+            autocomplete="off"
+            placeholder="Nombre de la canción 4"
+            class="w-full bg-stone-900/90 border border-stone-700 focus:border-lime-400 focus:outline-none rounded-xl px-3.5 py-2 text-sm text-white placeholder:text-stone-500 transition-colors"
+          />
+        </div>
+
+        <div id="reto2-status" class="hidden text-xs sm:text-sm rounded-xl p-3 text-center"></div>
+
+        <button
+          type="submit"
+          id="reto2-submit-btn"
+          class="w-full bg-lime-500 hover:bg-lime-400 active:scale-[0.99] text-stone-950 font-extrabold py-3 px-4 rounded-xl shadow-md transition-all cursor-pointer text-sm mt-1"
+        >
+          Validar repertorio
         </button>
       </form>
     </div>
@@ -1887,11 +1986,13 @@
       const modal = document.getElementById("report-site-modal");
       const descEl = document.getElementById("report-modal-desc");
       const nameInput = document.getElementById("report-name-input");
+      const subjectInput = document.getElementById("report-subject-input");
       const messageInput = document.getElementById("report-message-input");
       const submitBtn = document.getElementById("report-submit-btn");
       const statusEl = document.getElementById("report-form-status");
       if (descEl) descEl.classList.remove("hidden");
       if (nameInput) nameInput.classList.remove("hidden");
+      if (subjectInput) subjectInput.classList.remove("hidden");
       if (messageInput) messageInput.classList.remove("hidden");
       if (submitBtn) submitBtn.classList.remove("hidden");
       if (statusEl) {
@@ -1906,16 +2007,164 @@
       if (modal) modal.classList.add("hidden");
     }
 
+    const RETO2_STORAGE_KEY = "grinch_reto2_completed_songs";
+    const RETO2_EXPECTED_SONGS = [
+      "que lloro",
+      "ya superame",
+      "sin miedo a nada",
+      "mi ultimo deseo"
+    ];
+
+    function normalizeReto2Text(value) {
+      return (value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getSavedReto2Songs() {
+      try {
+        const raw = localStorage.getItem(RETO2_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length === RETO2_EXPECTED_SONGS.length) {
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function applyReto2CompletedState(savedSongs) {
+      const statusEl = document.getElementById("reto2-status");
+      const submitBtn = document.getElementById("reto2-submit-btn");
+
+      RETO2_EXPECTED_SONGS.forEach((_, index) => {
+        const input = document.getElementById(`reto2-song-${index + 1}`);
+        if (!input) return;
+        input.value = savedSongs[index] || "";
+        input.readOnly = true;
+        input.classList.remove("border-stone-700", "border-red-500", "bg-red-950/50");
+        input.classList.add("border-lime-400", "bg-stone-900/90");
+      });
+
+      if (submitBtn) submitBtn.classList.add("hidden");
+      if (statusEl) {
+        statusEl.className = "bg-emerald-950/90 border border-lime-400/60 text-lime-200 text-xs sm:text-sm font-semibold rounded-xl p-3.5 text-center";
+        statusEl.textContent = "🎉 ¡Reto superado! Toma screenshot y muéstraselo a Antonio.";
+      }
+    }
+
+    function resetReto2Modal() {
+      const savedSongs = getSavedReto2Songs();
+      if (savedSongs) {
+        applyReto2CompletedState(savedSongs);
+        return;
+      }
+
+      const statusEl = document.getElementById("reto2-status");
+      const submitBtn = document.getElementById("reto2-submit-btn");
+      if (submitBtn) submitBtn.classList.remove("hidden");
+      if (statusEl) {
+        statusEl.className = "hidden text-xs sm:text-sm rounded-xl p-3 text-center";
+        statusEl.textContent = "";
+      }
+      RETO2_EXPECTED_SONGS.forEach((_, index) => {
+        const input = document.getElementById(`reto2-song-${index + 1}`);
+        if (!input) return;
+        input.value = "";
+        input.readOnly = false;
+        input.classList.remove("border-red-500", "bg-red-950/50", "border-lime-400");
+        input.classList.add("border-stone-700", "bg-stone-900/90");
+      });
+    }
+
+    function openReto2Modal() {
+      resetReto2Modal();
+      const modal = document.getElementById("reto2-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeReto2Modal() {
+      const modal = document.getElementById("reto2-modal");
+      if (modal) modal.classList.add("hidden");
+      resetReto2Modal();
+    }
+
+    function validateReto2Form(event) {
+      event.preventDefault();
+      if (getSavedReto2Songs()) return;
+
+      const statusEl = document.getElementById("reto2-status");
+      const remainingSongs = new Set(RETO2_EXPECTED_SONGS);
+      const enteredSongs = [];
+      let allCorrect = true;
+
+      RETO2_EXPECTED_SONGS.forEach((_, index) => {
+        const input = document.getElementById(`reto2-song-${index + 1}`);
+        if (!input) return;
+        const rawValue = input.value.trim();
+        enteredSongs.push(rawValue);
+        const normalized = normalizeReto2Text(rawValue);
+        const isMatch = remainingSongs.has(normalized);
+        if (isMatch) {
+          remainingSongs.delete(normalized);
+        }
+
+        input.classList.remove(
+          "border-stone-700",
+          "border-red-500",
+          "bg-red-950/50",
+          "border-lime-400",
+          "bg-stone-900/90"
+        );
+
+        if (isMatch) {
+          input.classList.add("border-lime-400", "bg-stone-900/90");
+        } else {
+          allCorrect = false;
+          input.classList.add("border-red-500", "bg-red-950/50");
+        }
+      });
+
+      if (allCorrect) {
+        try {
+          localStorage.setItem(RETO2_STORAGE_KEY, JSON.stringify(enteredSongs));
+        } catch (e) {}
+        applyReto2CompletedState(enteredSongs);
+      } else if (statusEl) {
+        statusEl.className = "bg-red-950/85 border border-red-400/60 text-red-200 text-xs rounded-xl p-2.5 text-center";
+        statusEl.textContent = "❌ Algunas canciones no coinciden. Revisa las marcadas en rojo.";
+      }
+    }
+
     async function submitReportForm(event) {
       event.preventDefault();
       const nameInput = document.getElementById("report-name-input");
+      const subjectInput = document.getElementById("report-subject-input");
       const messageInput = document.getElementById("report-message-input");
       const statusEl = document.getElementById("report-form-status");
       const submitBtn = document.getElementById("report-submit-btn");
 
       const name = (nameInput?.value || "").trim();
+      const subject = (subjectInput?.value || "").trim();
       const message = (messageInput?.value || "").trim();
-      if (!name || !message) return;
+
+      if (subject.toUpperCase() === "RETO2" && message === "") {
+        if (subjectInput) subjectInput.value = "";
+        closeReportModal();
+        openReto2Modal();
+        return;
+      }
+
+      if (!name || !message) {
+        if (statusEl) {
+          statusEl.className = "bg-amber-950/80 border border-amber-400/50 text-amber-200 text-xs rounded-xl p-2.5 text-center";
+          statusEl.textContent = "⚠️ Por favor escribe tu nombre y tu mensaje.";
+        }
+        return;
+      }
 
       if (!REPORT_TARGET_EMAIL || REPORT_TARGET_EMAIL.includes("ejemplo.com")) {
         if (statusEl) {
@@ -1936,7 +2185,7 @@
       try {
         const formData = new URLSearchParams();
         formData.append(GOOGLE_FORM_ENTRY_NAME, name);
-        formData.append(GOOGLE_FORM_ENTRY_COMMENT, `[Reto Grinch] ${message}`);
+        formData.append(GOOGLE_FORM_ENTRY_COMMENT, `[Reto Grinch]${subject ? ` [${subject}]` : ""} ${message}`);
 
         await fetch(GOOGLE_FORM_URL, {
           method: "POST",
@@ -1951,6 +2200,10 @@
         if (nameInput) {
           nameInput.value = "";
           nameInput.classList.add("hidden");
+        }
+        if (subjectInput) {
+          subjectInput.value = "";
+          subjectInput.classList.add("hidden");
         }
         if (messageInput) {
           messageInput.value = "";
