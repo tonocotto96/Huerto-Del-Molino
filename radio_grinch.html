@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Radio Grinchera 95.7 FM</title>
+  <title>Señal desconocida</title>
   <link rel="icon" type="image/png" sizes="48x48" href="Images/Iconos-Grinch-Navidad/icons8-grinch-48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="Images/Iconos-Grinch-Navidad/icons8-grinch-96.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="Images/Iconos-Grinch-Navidad/icons8-grinch-192.png" />
@@ -48,6 +48,16 @@
     .animate-clue-reveal {
       animation: clueAttention 0.85s ease-out forwards;
     }
+    @keyframes glitchShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px) skewX(-2deg); }
+      40% { transform: translateX(4px) skewX(2deg); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .animate-glitch {
+      animation: glitchShake 0.35s ease-in-out 2;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-gradient-to-b from-[#06160d] via-[#0b2617] to-[#19070b] text-stone-100 antialiased selection:bg-lime-400 selection:text-stone-950">
@@ -75,47 +85,94 @@
         <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
         <span>Señal Interceptada</span>
       </div>
-      <h1 class="font-christmas text-4xl sm:text-5xl text-lime-400 leading-snug tracking-wide drop-shadow">
+      <h1 id="header-radio-title" class="hidden font-christmas text-4xl sm:text-5xl text-lime-400 leading-snug tracking-wide drop-shadow animate-fade-in">
         Radio Grinchera 95.7 FM
       </h1>
-      <p class="font-story italic text-sm sm:text-base text-amber-300/90">
+      <p id="header-radio-subtitle" class="hidden font-story italic text-sm sm:text-base text-amber-300/90 animate-fade-in">
         ¡La mera mera del Monte Crumpit!
       </p>
     </header>
 
     <!-- =====================================================================
+         MÓDULO -1: SINTONÍA INICIAL FM FALLIDA (OPCIÓN B - DESBLOQUEA AUDIO)
+         ===================================================================== -->
+    <section id="radio-intro-section" class="bg-[#0e1b14]/95 border-2 border-red-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 animate-fade-in text-center">
+      <!-- Estado 1: Esperando toque para desbloquear audio -->
+      <div id="intro-prompt-state" class="space-y-4 py-2">
+        <div class="w-16 h-16 mx-auto rounded-full bg-red-950/70 border border-red-500/40 flex items-center justify-center relative">
+          <span class="absolute inset-0 rounded-full border border-red-400/30 animate-ping"></span>
+          <span class="text-2xl" aria-hidden="true">📡</span>
+        </div>
+        <div class="space-y-1.5">
+          <p class="font-mono-tech text-xs uppercase tracking-widest text-amber-300 font-bold">
+            Portadora desconocida detectada
+          </p>
+          <p class="font-story text-sm sm:text-base text-stone-300 leading-relaxed max-w-sm mx-auto">
+            Se detectó una transmisión anómala en el éter. Sube el volumen e intenta enganchar la frecuencia FM.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="startIntroTuningSequence()"
+          class="w-full bg-amber-500/20 hover:bg-amber-500/30 active:scale-[0.99] border border-amber-400/50 text-amber-200 font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition-all cursor-pointer text-sm sm:text-base flex items-center justify-center gap-2"
+        >
+          <span>🔊</span>
+          <span>Sintonizar frecuencia</span>
+        </button>
+      </div>
+
+      <!-- Estado 2: Animación de barrido FM + fallo por encriptación -->
+      <div id="intro-tuning-state" class="hidden space-y-4 py-1">
+        <div class="flex items-center justify-between text-[11px] font-mono-tech text-stone-400 uppercase tracking-wider">
+          <span>Escaneando banda FM</span>
+          <span id="intro-freq-readout" class="text-amber-300 font-bold text-sm">88.1 MHz</span>
+        </div>
+
+        <div class="bg-[#060d09] border border-stone-800 rounded-2xl p-3 space-y-2.5">
+          <canvas id="intro-wave-canvas" class="w-full h-20 block rounded-xl bg-black/50"></canvas>
+          <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden">
+            <div id="intro-dial-bar" class="h-full bg-amber-400 w-0 transition-all duration-150 rounded-full"></div>
+          </div>
+        </div>
+
+        <div id="intro-status-banner" class="bg-stone-900/90 border border-stone-700 rounded-xl px-3.5 py-2.5 font-mono-tech text-xs text-stone-300 transition-colors">
+          Buscando portadora estable...
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
          MÓDULO 0: PUERTA DE ACCESO (ALIADO DEL GRINCH - COORDENADA 4)
          ===================================================================== -->
-    <section id="radio-gate-section" class="bg-[#0e1b14]/95 border-2 border-lime-500/45 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-in">
-      <div class="flex items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1.5 bg-lime-500/15 border border-lime-400/40 text-lime-300 text-[11px] font-mono-tech font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+    <section id="radio-gate-section" class="hidden bg-[#0e1b14]/95 border-2 border-lime-500/45 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-center">
+        <span class="inline-flex items-center gap-2 bg-lime-500/15 border border-lime-400/45 text-lime-300 text-xs sm:text-sm font-mono-tech font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm">
           <span>🔒</span>
           <span>Frecuencia Encriptada</span>
         </span>
-        <span class="text-xl" aria-hidden="true">📞🎄</span>
       </div>
 
       <blockquote class="bg-black/50 border-l-4 border-amber-400 rounded-2xl p-4 font-story text-[15px] sm:text-lg text-stone-100 leading-relaxed space-y-3">
         <p>
-          <strong class="text-lime-300">¡Transmisión encriptada!</strong> Si quieres llegar al último reto de esta jornada, tendrás que dar con alguien muy especial: una mente brillante que desafió al Grinch, no tardó ni un suspiro en hackear su señal, y guarda en secreto la clave final.
+          Si al último reto quieres llegar, a <strong class="text-lime-300">una mente brillante</strong> tendrás que encontrar. Al mismísimo Grinch logró desafiar, ¡y tiene la clave para su señal desencriptar!
         </p>
         <p>
-          Rastrea su morada en esta coordenada y si el punto exacto te deja en nada, <strong class="text-amber-300">mira las moradas</strong> hasta dar con quien buscabas:
+          Sigue la coordenada y busca su morada; si el punto no te lleva a nada, <strong class="text-amber-300">¡explora hasta encontrar a quien buscabas!</strong>
         </p>
-        <div id="gate-coord-box" class="bg-stone-950/90 border border-stone-700 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 font-sans">
-          <span class="font-mono-tech text-sm sm:text-base font-extrabold text-lime-300 tracking-wide">
+        <div id="gate-coord-box" class="bg-stone-950/90 border border-stone-700 rounded-xl px-3 sm:px-3.5 py-2 flex items-center justify-between gap-2 font-sans">
+          <span class="font-mono-tech text-xs sm:text-base font-extrabold text-lime-300 tracking-tight sm:tracking-wide whitespace-nowrap">
             📍 <span id="gate-coord-text" class="select-all">40.75634, -73.33431</span>
           </span>
           <button
             type="button"
             onclick="copyFieldText('gate-coord-text', this)"
-            class="shrink-0 bg-lime-500 hover:bg-lime-400 active:scale-95 text-stone-950 text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg transition-all cursor-pointer"
+            class="shrink-0 min-w-[72px] text-center bg-lime-500 hover:bg-lime-400 active:scale-95 text-stone-950 text-[11px] font-extrabold px-2 py-1.5 rounded-lg transition-all cursor-pointer"
           >
             Copiar
           </button>
         </div>
         <p class="text-stone-300">
-          ¿Adivinaste ya? <strong>¡Corre a marcarle sin esperar!</strong> Deséale una muy Feliz Navidad, pídele la frase secreta y prométele que compartirás el premio... <em class="text-amber-200">aunque no sea verdad JAJA</em> 🎄✨.
+          ¿Adivinaste? <strong class="text-stone-100">¡No lo hagas esperar!</strong> Deséale una Feliz Navidad y pídele la clave para el premio reclamar. <em class="text-amber-200">¡Prométele compartirlo, aunque no sea verdad!</em>
         </p>
       </blockquote>
 
@@ -142,10 +199,51 @@
           type="submit"
           class="w-full bg-lime-500 hover:bg-lime-400 active:scale-[0.99] text-stone-950 font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition-all cursor-pointer text-sm sm:text-base"
         >
-          Sintonizar Radio Grinchera
+          Desencriptar Señal
         </button>
       </form>
     </section>
+
+    <!-- =====================================================================
+         MÓDULO 0.5: ANIMACIÓN DE DESENCRIPTADO EXITOSO
+         ===================================================================== -->
+    <section id="radio-decrypt-section" class="hidden bg-[#0e1b14]/95 border-2 border-lime-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 animate-fade-in text-center">
+      <div class="inline-flex items-center gap-2 bg-lime-500/15 border border-lime-400/40 text-lime-300 text-xs font-mono-tech font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+        <span>🔓</span>
+        <span>Desencriptando Transmisión</span>
+      </div>
+
+      <div class="bg-[#060d09] border border-stone-800 rounded-2xl p-3.5 space-y-3">
+        <canvas id="decrypt-wave-canvas" class="w-full h-24 block rounded-xl bg-black/50"></canvas>
+        <div class="space-y-1.5">
+          <div class="w-full h-2 bg-stone-800 rounded-full overflow-hidden">
+            <div id="decrypt-progress-bar" class="h-full bg-lime-400 w-0 transition-all duration-100 rounded-full"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono-tech text-stone-400">
+            <span id="decrypt-status-text">Verificando clave...</span>
+            <span id="decrypt-percent-text" class="text-lime-300 font-bold">0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra colapsada de la Radio (aparece al validar el código final) -->
+    <div id="radio-collapsed-bar" class="hidden bg-emerald-950/70 border border-lime-400/40 rounded-2xl px-4 py-3 flex items-center justify-between gap-2 animate-fade-in">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-base shrink-0" aria-hidden="true">📻</span>
+        <span class="text-xs sm:text-sm font-semibold text-stone-200 truncate">
+          Señal de radio descifrada
+        </span>
+      </div>
+      <button
+        type="button"
+        id="toggle-radio-btn"
+        onclick="toggleRadioPlayerCollapse()"
+        class="text-xs font-bold text-lime-300 hover:text-lime-200 bg-white/5 hover:bg-white/10 border border-white/10 px-3.5 py-1.5 rounded-xl transition-colors shrink-0 cursor-pointer"
+      >
+        Ver
+      </button>
+    </div>
 
     <!-- =====================================================================
          MÓDULO 1: REPRODUCTOR DE RADIO CON MENÚ OCULTO (⋮)
@@ -353,7 +451,14 @@
           <span>🏆</span>
           <span>¡Código Verificado!</span>
         </div>
-        <div class="text-5xl mb-3">💚🎄</div>
+        <div class="flex items-center justify-center gap-2.5 mb-3">
+          <img
+            src="Images/Iconos-Grinch-Navidad/icons8-grinch-144.png"
+            alt="Grinch"
+            class="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-[0_0_12px_rgba(163,230,53,0.35)]"
+          />
+          <span class="text-4xl sm:text-5xl leading-none" aria-hidden="true">❤️</span>
+        </div>
         <h2 class="font-christmas text-3xl sm:text-4xl text-lime-300 leading-tight mb-2">
           ¡Maldición! Mi corazón acaba de crecer tres tallas...
         </h2>
@@ -368,14 +473,14 @@
         <!-- Correo destinatario con botón Copiar -->
         <div>
           <span class="block text-[11px] font-mono-tech uppercase text-stone-400 mb-1">Enviar correo a:</span>
-          <div class="flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5">
-            <span id="display-email" class="font-mono-tech text-xs sm:text-sm text-lime-300 font-bold break-all">
+          <div class="flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-xl px-3 sm:px-3.5 py-2.5">
+            <span id="display-email" class="font-mono-tech text-xs sm:text-sm text-lime-300 font-bold break-all min-w-0">
               carloscotto@galileo.edu
             </span>
             <button
               type="button"
               onclick="copyFieldText('display-email', this)"
-              class="shrink-0 bg-lime-500 hover:bg-lime-400 text-stone-950 text-xs font-extrabold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+              class="shrink-0 min-w-[72px] text-center bg-lime-500 hover:bg-lime-400 active:scale-95 text-stone-950 text-[11px] font-extrabold px-2 py-1.5 rounded-lg transition-all cursor-pointer"
             >
               Copiar
             </button>
@@ -385,14 +490,14 @@
         <!-- Asunto exacto con botón Copiar -->
         <div>
           <span class="block text-[11px] font-mono-tech uppercase text-stone-400 mb-1">Asunto exacto:</span>
-          <div class="flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5">
-            <span id="display-subject" class="font-mono-tech text-xs sm:text-sm text-white font-bold break-words">
+          <div class="flex items-center justify-between gap-2 bg-stone-900 border border-stone-700 rounded-xl px-3 sm:px-3.5 py-2.5">
+            <span id="display-subject" class="font-mono-tech text-xs sm:text-sm text-white font-bold break-words min-w-0">
               EL GRINCH NO PUDO CONMIGO 2026
             </span>
             <button
               type="button"
               onclick="copyFieldText('display-subject', this)"
-              class="shrink-0 bg-lime-500 hover:bg-lime-400 text-stone-950 text-xs font-extrabold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+              class="shrink-0 min-w-[72px] text-center bg-lime-500 hover:bg-lime-400 active:scale-95 text-stone-950 text-[11px] font-extrabold px-2 py-1.5 rounded-lg transition-all cursor-pointer"
             >
               Copiar
             </button>
@@ -405,14 +510,7 @@
       </div>
     </section>
 
-    <footer class="flex items-center justify-between gap-3 pt-1">
-      <a
-        id="footer-back-link"
-        href="index.html"
-        class="inline-block py-2 px-3 text-xs sm:text-sm text-stone-400 hover:text-lime-300 transition-colors"
-      >
-        ← Volver a El Huerto Del Molino
-      </a>
+    <footer class="flex items-center justify-end gap-3 pt-1">
 
       <div class="relative">
         <button
@@ -509,13 +607,364 @@
        ===================================================================== -->
   <script>
     const RADIO_GATE_UNLOCKED_KEY = "grinch_radio_unlocked";
+    const RADIO_VICTORY_UNLOCKED_KEY = "grinch_radio_victory_unlocked";
+
+    function revealVictoryState(shouldScroll = false) {
+      const playerSection = document.getElementById("radio-player-section");
+      const codeSection = document.getElementById("code-verification-section");
+      const codeInput = document.getElementById("secret-code-input");
+      const collapsedBar = document.getElementById("radio-collapsed-bar");
+      const toggleBtn = document.getElementById("toggle-radio-btn");
+      const victorySection = document.getElementById("final-victory-section");
+
+      if (playerSection) playerSection.classList.add("hidden");
+      if (codeSection) codeSection.classList.add("hidden");
+      if (codeInput && !codeInput.value) codeInput.value = SECRET_RADIO_CODE;
+      if (collapsedBar) collapsedBar.classList.remove("hidden");
+      if (toggleBtn) toggleBtn.textContent = "Ver";
+      if (victorySection) {
+        victorySection.classList.remove("hidden");
+        if (shouldScroll) {
+          victorySection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    function revealUnlockedRadioState() {
+      document.title = "Radio Grinchera 95.7 FM";
+      const titleEl = document.getElementById("header-radio-title");
+      const subtitleEl = document.getElementById("header-radio-subtitle");
+      const introSection = document.getElementById("radio-intro-section");
+      const gateSection = document.getElementById("radio-gate-section");
+      const decryptSection = document.getElementById("radio-decrypt-section");
+      const playerSection = document.getElementById("radio-player-section");
+
+      if (titleEl) titleEl.classList.remove("hidden");
+      if (subtitleEl) subtitleEl.classList.remove("hidden");
+      if (introSection) introSection.classList.add("hidden");
+      if (gateSection) gateSection.classList.add("hidden");
+      if (decryptSection) decryptSection.classList.add("hidden");
+
+      let isVictoryDone = false;
+      try {
+        isVictoryDone = localStorage.getItem(RADIO_VICTORY_UNLOCKED_KEY) === "1";
+      } catch (e) {}
+
+      if (isVictoryDone) {
+        revealVictoryState(false);
+      } else {
+        if (playerSection) playerSection.classList.remove("hidden");
+        resizeVisualizer();
+        drawIdleWave();
+      }
+    }
+
+    function sizeCanvasToDisplay(canvas) {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    }
+
+    function playIntroFmSweepAudio() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      // 1. Estática FM barriendo frecuencias (0s -> 1.95s)
+      const noiseDur = 1.95;
+      const bufSize = Math.floor(audioCtx.sampleRate * noiseDur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        ch[i] = Math.random() * 2 - 1;
+      }
+
+      const noiseSrc = audioCtx.createBufferSource();
+      noiseSrc.buffer = buf;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.setValueAtTime(2.4, now);
+      filter.frequency.setValueAtTime(500, now);
+      filter.frequency.exponentialRampToValueAtTime(2400, now + 0.9);
+      filter.frequency.exponentialRampToValueAtTime(1150, now + 1.6);
+      filter.frequency.exponentialRampToValueAtTime(1750, now + noiseDur);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.01, now);
+      noiseGain.gain.linearRampToValueAtTime(0.14, now + 0.2);
+      noiseGain.gain.setValueAtTime(0.12, now + 1.65);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + noiseDur);
+
+      noiseSrc.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noiseSrc.start(now);
+
+      // 2. Breve silbido de portadora inestable al acercarse a 95.7 MHz
+      const carrier = audioCtx.createOscillator();
+      carrier.type = "sine";
+      carrier.frequency.setValueAtTime(1420, now + 1.15);
+      carrier.frequency.linearRampToValueAtTime(980, now + 1.85);
+      const carrierGain = audioCtx.createGain();
+      carrierGain.gain.setValueAtTime(0.0001, now);
+      carrierGain.gain.setValueAtTime(0.0001, now + 1.14);
+      carrierGain.gain.linearRampToValueAtTime(0.035, now + 1.35);
+      carrierGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+      carrier.connect(carrierGain);
+      carrierGain.connect(audioCtx.destination);
+      carrier.start(now + 1.14);
+      carrier.stop(now + 1.92);
+
+      // 3. Tonos descendentes de bloqueo/error al detectar encriptación (1.95s -> 2.35s)
+      const beep1 = audioCtx.createOscillator();
+      const beep1Gain = audioCtx.createGain();
+      beep1.type = "square";
+      beep1.frequency.setValueAtTime(420, now + 1.95);
+      beep1Gain.gain.setValueAtTime(0.055, now + 1.95);
+      beep1Gain.gain.exponentialRampToValueAtTime(0.001, now + 2.11);
+      beep1.connect(beep1Gain);
+      beep1Gain.connect(audioCtx.destination);
+      beep1.start(now + 1.95);
+      beep1.stop(now + 2.12);
+
+      const beep2 = audioCtx.createOscillator();
+      const beep2Gain = audioCtx.createGain();
+      beep2.type = "square";
+      beep2.frequency.setValueAtTime(240, now + 2.13);
+      beep2Gain.gain.setValueAtTime(0.06, now + 2.13);
+      beep2Gain.gain.exponentialRampToValueAtTime(0.001, now + 2.38);
+      beep2.connect(beep2Gain);
+      beep2Gain.connect(audioCtx.destination);
+      beep2.start(now + 2.13);
+      beep2.stop(now + 2.4);
+    }
+
+    function startIntroTuningSequence() {
+      ensureAudioContext();
+      const promptState = document.getElementById("intro-prompt-state");
+      const tuningState = document.getElementById("intro-tuning-state");
+      const freqReadout = document.getElementById("intro-freq-readout");
+      const dialBar = document.getElementById("intro-dial-bar");
+      const statusBanner = document.getElementById("intro-status-banner");
+      const canvas = document.getElementById("intro-wave-canvas");
+
+      if (promptState) promptState.classList.add("hidden");
+      if (tuningState) tuningState.classList.remove("hidden");
+      sizeCanvasToDisplay(canvas);
+
+      playIntroFmSweepAudio();
+
+      const totalMs = 2850;
+      const failAtMs = 1950;
+      const startTime = performance.now();
+      let failShown = false;
+
+      function animateIntroFrame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / totalMs);
+        const sweepProgress = Math.min(1, elapsed / failAtMs);
+
+        // Frecuencia subiendo de 88.1 a 95.7 MHz
+        const freq = 88.1 + sweepProgress * (95.7 - 88.1);
+        if (freqReadout) {
+          freqReadout.textContent = `${freq.toFixed(1)} MHz`;
+        }
+        if (dialBar) {
+          dialBar.style.width = `${Math.round(sweepProgress * 100)}%`;
+        }
+
+        if (elapsed >= failAtMs && !failShown) {
+          failShown = true;
+          if (freqReadout) {
+            freqReadout.classList.remove("text-amber-300");
+            freqReadout.classList.add("text-red-400");
+          }
+          if (dialBar) {
+            dialBar.classList.remove("bg-amber-400");
+            dialBar.classList.add("bg-red-500");
+          }
+          if (statusBanner) {
+            statusBanner.className = "bg-red-950/90 border border-red-500/60 rounded-xl px-3.5 py-2.5 font-mono-tech text-xs font-bold text-red-200 animate-glitch";
+            statusBanner.textContent = "⚠️ SEÑAL ENCRIPTADA — INTERFERENCIA DETECTADA";
+          }
+        } else if (elapsed > 1050 && elapsed < failAtMs && statusBanner) {
+          statusBanner.textContent = "Portadora detectada en 95.7 MHz... intentando fijar...";
+        }
+
+        // Dibujar onda de estática FM
+        if (canvas) {
+          const ctx = canvas.getContext("2d");
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          ctx.lineWidth = Math.max(2, w * 0.004);
+          ctx.strokeStyle = failShown ? "#ef4444" : "#fbbf24";
+          ctx.beginPath();
+          const steps = 48;
+          for (let i = 0; i <= steps; i++) {
+            const x = (i / steps) * w;
+            const jitter = failShown
+              ? (Math.random() - 0.5) * h * 0.78
+              : (Math.random() - 0.5) * h * (0.28 + sweepProgress * 0.35);
+            const y = h / 2 + jitter;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animateIntroFrame);
+        } else {
+          const introSection = document.getElementById("radio-intro-section");
+          const gateSection = document.getElementById("radio-gate-section");
+          if (introSection) introSection.classList.add("hidden");
+          if (gateSection) gateSection.classList.remove("hidden");
+        }
+      }
+
+      requestAnimationFrame(animateIntroFrame);
+    }
+
+    function playDecryptionSuccessAudio() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      // Tonos cortos de decodificación ascendente
+      const notes = [440, 554.37, 659.25, 880];
+      notes.forEach((freq, idx) => {
+        const t = now + idx * 0.24;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.08, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.24);
+      });
+
+      // Estática breve que se limpia hacia el final
+      const noiseDur = 1.25;
+      const bufSize = Math.floor(audioCtx.sampleRate * noiseDur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        ch[i] = Math.random() * 2 - 1;
+      }
+      const noiseSrc = audioCtx.createBufferSource();
+      noiseSrc.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1600, now);
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.06, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0005, now + noiseDur);
+      noiseSrc.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noiseSrc.start(now);
+
+      // Chime final de señal estabilizada (1.35s -> 2.1s)
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const t = now + 1.32 + idx * 0.06;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.07, t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.68);
+      });
+    }
+
+    function startDecryptionSequence() {
+      ensureAudioContext();
+      const gateSection = document.getElementById("radio-gate-section");
+      const decryptSection = document.getElementById("radio-decrypt-section");
+      const progressBar = document.getElementById("decrypt-progress-bar");
+      const statusText = document.getElementById("decrypt-status-text");
+      const percentText = document.getElementById("decrypt-percent-text");
+      const canvas = document.getElementById("decrypt-wave-canvas");
+
+      if (gateSection) gateSection.classList.add("hidden");
+      if (decryptSection) decryptSection.classList.remove("hidden");
+      sizeCanvasToDisplay(canvas);
+
+      playDecryptionSuccessAudio();
+
+      const totalMs = 2200;
+      const startTime = performance.now();
+
+      function animateDecryptFrame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / totalMs);
+        const pct = Math.round(progress * 100);
+
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (percentText) percentText.textContent = `${pct}%`;
+
+        if (statusText) {
+          if (progress < 0.35) {
+            statusText.textContent = "Clave aceptada • Rompiendo cifrado...";
+          } else if (progress < 0.78) {
+            statusText.textContent = "Limpiando interferencia FM...";
+          } else {
+            statusText.textContent = "Frecuencia 95.7 FM estabilizada ✓";
+          }
+        }
+
+        // Onda pasando de ruido caótico a onda sinusoidal verde lima limpia
+        if (canvas) {
+          const ctx = canvas.getContext("2d");
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          ctx.lineWidth = Math.max(2, w * 0.005);
+          ctx.strokeStyle = progress < 0.45 ? "#fbbf24" : "#a3e635";
+          ctx.beginPath();
+
+          const steps = 64;
+          const noiseAmp = (1 - progress) * h * 0.34;
+          const cleanAmp = progress * h * 0.28;
+          const phase = elapsed * 0.008;
+
+          for (let i = 0; i <= steps; i++) {
+            const x = (i / steps) * w;
+            const sineY = Math.sin((i / steps) * Math.PI * 4 + phase) * cleanAmp;
+            const noiseY = (Math.random() - 0.5) * 2 * noiseAmp;
+            const y = h / 2 + sineY + noiseY;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animateDecryptFrame);
+        } else {
+          revealUnlockedRadioState();
+        }
+      }
+
+      requestAnimationFrame(animateDecryptFrame);
+    }
 
     function verifyRadioGatePhrase(event) {
       event.preventDefault();
       const input = document.getElementById("radio-gate-input");
       const errorBox = document.getElementById("radio-gate-error");
-      const gateSection = document.getElementById("radio-gate-section");
-      const playerSection = document.getElementById("radio-player-section");
       const cleanPhrase = (input.value || "").replace(/\s+/g, "").toUpperCase();
 
       if (cleanPhrase === RADIO_ENTRY_PHRASE) {
@@ -523,10 +972,7 @@
           localStorage.setItem(RADIO_GATE_UNLOCKED_KEY, "1");
         } catch (e) {}
         errorBox.classList.add("hidden");
-        gateSection.classList.add("hidden");
-        playerSection.classList.remove("hidden");
-        resizeVisualizer();
-        drawIdleWave();
+        startDecryptionSequence();
       } else {
         errorBox.classList.remove("hidden");
       }
@@ -748,10 +1194,7 @@
 
       try {
         if (localStorage.getItem(RADIO_GATE_UNLOCKED_KEY) === "1") {
-          const gateSection = document.getElementById("radio-gate-section");
-          const playerSection = document.getElementById("radio-player-section");
-          if (gateSection) gateSection.classList.add("hidden");
-          if (playerSection) playerSection.classList.remove("hidden");
+          revealUnlockedRadioState();
         }
       } catch (e) {}
 
@@ -1295,6 +1738,27 @@
     // =====================================================================
     // VALIDACIÓN DEL CÓDIGO FINAL Y COPIA DE DATOS
     // =====================================================================
+    function toggleRadioPlayerCollapse() {
+      const playerSection = document.getElementById("radio-player-section");
+      const codeSection = document.getElementById("code-verification-section");
+      const toggleBtn = document.getElementById("toggle-radio-btn");
+      if (!playerSection || !toggleBtn) return;
+
+      const isHidden = playerSection.classList.contains("hidden");
+      if (isHidden) {
+        playerSection.classList.remove("hidden");
+        if (codeSection) codeSection.classList.remove("hidden");
+        resizeVisualizer();
+        if (!isPlaying) drawIdleWave();
+        toggleBtn.textContent = "Ocultar";
+      } else {
+        if (isPlaying) pauseRadio();
+        playerSection.classList.add("hidden");
+        if (codeSection) codeSection.classList.add("hidden");
+        toggleBtn.textContent = "Ver";
+      }
+    }
+
     function verifySecretCode(event) {
       event.preventDefault();
       const input = document.getElementById("secret-code-input");
@@ -1302,12 +1766,12 @@
       const typed = (input.value || "").replace(/\s+/g, "").toUpperCase();
 
       if (typed === SECRET_RADIO_CODE) {
+        try {
+          localStorage.setItem(RADIO_VICTORY_UNLOCKED_KEY, "1");
+        } catch (e) {}
         errorBox.classList.add("hidden");
         pauseRadio();
-        document.getElementById("code-verification-section").classList.add("hidden");
-        const victorySection = document.getElementById("final-victory-section");
-        victorySection.classList.remove("hidden");
-        victorySection.scrollIntoView({ behavior: "smooth", block: "start" });
+        revealVictoryState(true);
       } else {
         errorBox.textContent = "❌ Código incorrecto. Escucha con atención las 3 señales de Radio Grinchera 95.7 FM.";
         errorBox.classList.remove("hidden");
