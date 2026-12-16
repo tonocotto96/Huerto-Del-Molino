@@ -1779,21 +1779,22 @@
       }
     }
 
-    function copyFieldText(elementId, btnEl) {
+    async function copyFieldText(elementId, btnEl) {
       const text = document.getElementById(elementId).textContent.trim();
-      const tempInput = document.createElement("textarea");
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand("copy");
-      document.body.removeChild(tempInput);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        }
+      } catch (e) {}
 
-      const originalLabel = btnEl.textContent;
+      const originalLabel = btnEl.dataset.originalLabel || btnEl.textContent.trim();
+      btnEl.dataset.originalLabel = originalLabel;
       btnEl.textContent = "¡Copiado!";
       btnEl.classList.remove("bg-lime-500", "hover:bg-lime-400");
       btnEl.classList.add("bg-white", "text-stone-950");
 
-      setTimeout(() => {
+      clearTimeout(btnEl._copyTimer);
+      btnEl._copyTimer = setTimeout(() => {
         btnEl.textContent = originalLabel;
         btnEl.classList.remove("bg-white");
         btnEl.classList.add("bg-lime-500", "hover:bg-lime-400");
