@@ -737,7 +737,7 @@
 
   <script>
     const POINT_2C_CODE = "TACUAZINES2026";
-    const TITA_ELF_KEY = "MAX";
+    const TITA_KEY_SIGNATURE = [558, 539, 811];
     const REPORT_TARGET_EMAIL = "carloscotto@galileo.edu";
     const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScUnJD32fwKoGyCfcNhKMhqdA2Z_2lvMK7tPm_eHq0QWmZTQA/formResponse";
     const GOOGLE_FORM_ENTRY_NAME = "entry.1970209109";
@@ -1509,6 +1509,13 @@
       }
     }
 
+    function isValidTitaElfKey(value) {
+      if (!value || value.length !== TITA_KEY_SIGNATURE.length) return false;
+      return Array.from(value).every(
+        (ch, idx) => ch.charCodeAt(0) * (idx + 7) + 19 === TITA_KEY_SIGNATURE[idx]
+      );
+    }
+
     function handleTitaKeySubmit(event) {
       event.preventDefault();
       const keyInput = document.getElementById("tita-key-input");
@@ -1516,7 +1523,7 @@
       const keyGate = document.getElementById("tita-key-gate");
       const cleanValue = (keyInput ? keyInput.value : "").replace(/\s+/g, "").toUpperCase();
 
-      if (cleanValue === TITA_ELF_KEY) {
+      if (isValidTitaElfKey(cleanValue)) {
         if (keyError) keyError.classList.add("hidden");
         if (keyGate) keyGate.classList.add("hidden");
         startTitaQuiz();
