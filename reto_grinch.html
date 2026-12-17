@@ -71,7 +71,8 @@
       color: #1c1917 !important;
       box-shadow: 0 12px 32px rgba(20, 83, 45, 0.1) !important;
     }
-    body.light-mode #tita-quiz-container {
+    body.light-mode #tita-quiz-container,
+    body.light-mode #tita-key-gate {
       background-color: #f8fafc !important;
       border-color: rgba(22, 163, 74, 0.35) !important;
     }
@@ -89,6 +90,7 @@
       color: #0f172a !important;
     }
     body.light-mode #code-2c-input,
+    body.light-mode #tita-key-input,
     body.light-mode #report-name-input,
     body.light-mode #report-subject-input,
     body.light-mode #report-message-input,
@@ -124,6 +126,7 @@
     }
     body.light-mode #quiz-question-text,
     body.light-mode #riddle-code-hint,
+    body.light-mode #tita-key-prompt,
     body.light-mode #step-2-collapsed-bar span {
       color: #1e293b !important;
     }
@@ -323,6 +326,42 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
           </svg>
         </button>
+
+        <!-- Compuerta de clave de la Elfa Mágica antes de liberar el cuestionario -->
+        <div id="tita-key-gate" class="hidden bg-black/55 border border-lime-400/35 rounded-2xl p-4 sm:p-5 space-y-3.5 animate-fade-in">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono-tech uppercase tracking-wider text-lime-400 font-bold">
+              🧝‍♀️ Permiso de la Elfa Mágica
+            </span>
+            <span class="text-lg" aria-hidden="true">🔐</span>
+          </div>
+
+          <p id="tita-key-prompt" class="text-sm sm:text-base text-stone-200 leading-relaxed">
+            Para liberar el interrogatorio a la guardiana, debes solicitar la clave secreta con su elfa mágica.
+          </p>
+
+          <form onsubmit="handleTitaKeySubmit(event)" class="space-y-3">
+            <input
+              type="text"
+              id="tita-key-input"
+              autocomplete="off"
+              oninput="this.value = this.value.replace(/\s+/g, '')"
+              placeholder="INGRESA LA CLAVE"
+              class="w-full bg-stone-900/90 border-2 border-stone-700 focus:border-lime-400 focus:outline-none rounded-2xl px-4 py-3.5 text-center font-mono-tech text-base sm:text-lg font-bold uppercase tracking-widest text-white placeholder:text-stone-400 transition-colors"
+            />
+
+            <div id="tita-key-error" class="hidden bg-red-950/80 border border-red-500/50 text-red-200 text-xs rounded-xl p-3 text-center animate-fade-in">
+              Esa no es la clave correcta. Solicítala con la elfa mágica e inténtalo de nuevo.
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-lime-500 hover:bg-lime-400 active:scale-[0.99] text-stone-950 font-extrabold py-3.5 px-5 rounded-2xl shadow-lg transition-all cursor-pointer text-sm sm:text-base"
+            >
+              Liberar interrogatorio
+            </button>
+          </form>
+        </div>
 
         <!-- Paso 3B: Cuestionario sobre La Tita (5 de 13 al azar + Retos Mentales) -->
         <div id="tita-quiz-container" class="hidden bg-black/55 border border-lime-400/35 rounded-2xl p-3.5 sm:p-5 space-y-4 animate-fade-in">
@@ -698,6 +737,7 @@
 
   <script>
     const POINT_2C_CODE = "TACUAZINES2026";
+    const TITA_ELF_KEY = "MAX";
     const REPORT_TARGET_EMAIL = "carloscotto@galileo.edu";
     const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScUnJD32fwKoGyCfcNhKMhqdA2Z_2lvMK7tPm_eHq0QWmZTQA/formResponse";
     const GOOGLE_FORM_ENTRY_NAME = "entry.1970209109";
@@ -727,7 +767,7 @@
 
     function acceptGrinchChallenge() {
       const currentProgress = localStorage.getItem(GRINCH_PROGRESS_KEY);
-      if (currentProgress !== "step3a" && currentProgress !== "step3b") {
+      if (currentProgress !== "step3a" && currentProgress !== "step3_gate" && currentProgress !== "step3b") {
         localStorage.setItem(GRINCH_PROGRESS_KEY, "step2a");
       }
       const step1Tag = document.getElementById("step-1-completed-tag");
@@ -1229,6 +1269,7 @@
     function renderFullGrinchSpeech() {
       const container = document.getElementById("grinch-typed-body");
       const btnWithTita = document.getElementById("btn-with-tita");
+      const keyGate = document.getElementById("tita-key-gate");
       const quizContainer = document.getElementById("tita-quiz-container");
       if (!container) return;
 
@@ -1244,7 +1285,11 @@
         return `<p>${inner}</p>`;
       }).join("");
 
-      if (btnWithTita && (!quizContainer || quizContainer.classList.contains("hidden"))) {
+      if (
+        btnWithTita &&
+        (!quizContainer || quizContainer.classList.contains("hidden")) &&
+        (!keyGate || keyGate.classList.contains("hidden"))
+      ) {
         btnWithTita.classList.remove("hidden");
         btnWithTita.classList.add("flex");
       }
@@ -1419,7 +1464,8 @@
       const cleanValue = input.value.replace(/\s+/g, "").toUpperCase();
 
       if (cleanValue === POINT_2C_CODE) {
-        if (localStorage.getItem(GRINCH_PROGRESS_KEY) !== "step3b") {
+        const currentProgress = localStorage.getItem(GRINCH_PROGRESS_KEY);
+        if (currentProgress !== "step3b" && currentProgress !== "step3_gate") {
           localStorage.setItem(GRINCH_PROGRESS_KEY, "step3a");
         }
         input.value = POINT_2C_CODE;
@@ -1442,8 +1488,47 @@
     }
 
     function handleWithTitaClick() {
+      localStorage.setItem(GRINCH_PROGRESS_KEY, "step3_gate");
+      const btnWithTita = document.getElementById("btn-with-tita");
+      const keyGate = document.getElementById("tita-key-gate");
+      const keyInput = document.getElementById("tita-key-input");
+      const keyError = document.getElementById("tita-key-error");
+
+      if (btnWithTita) {
+        btnWithTita.classList.add("hidden");
+        btnWithTita.classList.remove("flex");
+      }
+      if (keyError) keyError.classList.add("hidden");
+      if (keyInput) keyInput.value = "";
+      if (keyGate) {
+        keyGate.classList.remove("hidden");
+        keyGate.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (keyInput) {
+        setTimeout(() => keyInput.focus({ preventScroll: true }), 250);
+      }
+    }
+
+    function handleTitaKeySubmit(event) {
+      event.preventDefault();
+      const keyInput = document.getElementById("tita-key-input");
+      const keyError = document.getElementById("tita-key-error");
+      const keyGate = document.getElementById("tita-key-gate");
+      const cleanValue = (keyInput ? keyInput.value : "").replace(/\s+/g, "").toUpperCase();
+
+      if (cleanValue === TITA_ELF_KEY) {
+        if (keyError) keyError.classList.add("hidden");
+        if (keyGate) keyGate.classList.add("hidden");
+        startTitaQuiz();
+      } else {
+        if (keyError) keyError.classList.remove("hidden");
+      }
+    }
+
+    function startTitaQuiz() {
       localStorage.setItem(GRINCH_PROGRESS_KEY, "step3b");
       const btnWithTita = document.getElementById("btn-with-tita");
+      const keyGate = document.getElementById("tita-key-gate");
       const quizContainer = document.getElementById("tita-quiz-container");
       if (!quizContainer) return;
 
@@ -1459,6 +1544,9 @@
       if (btnWithTita) {
         btnWithTita.classList.add("hidden");
         btnWithTita.classList.remove("flex");
+      }
+      if (keyGate) {
+        keyGate.classList.add("hidden");
       }
 
       document.getElementById("quiz-completed-view").classList.add("hidden");
@@ -1901,7 +1989,14 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const savedStep = localStorage.getItem(GRINCH_PROGRESS_KEY);
-      if (savedStep !== "step2a" && savedStep !== "step3a" && savedStep !== "step3b") return;
+      if (
+        savedStep !== "step2a" &&
+        savedStep !== "step3a" &&
+        savedStep !== "step3_gate" &&
+        savedStep !== "step3b"
+      ) {
+        return;
+      }
 
       const step1Tag = document.getElementById("step-1-completed-tag");
       const introBox = document.getElementById("header-intro-box");
@@ -1935,12 +2030,21 @@
 
       if (unlockedBox) {
         unlockedBox.classList.remove("hidden");
+        if (savedStep === "step3_gate") {
+          const btnWithTita = document.getElementById("btn-with-tita");
+          const keyGate = document.getElementById("tita-key-gate");
+          if (btnWithTita) {
+            btnWithTita.classList.add("hidden");
+            btnWithTita.classList.remove("flex");
+          }
+          if (keyGate) keyGate.classList.remove("hidden");
+        }
         renderFullGrinchSpeech();
       }
 
       if (savedStep === "step3b") {
         if (!restoreSavedQuizState()) {
-          handleWithTitaClick();
+          startTitaQuiz();
         }
       }
     });
